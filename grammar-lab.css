@@ -31,7 +31,7 @@
 .screen-grid article>div {margin-top:auto}
 .screen-grid [data-lab=save] {border:0;background:transparent;color:#74243f;font-weight:650;padding:7px}
 .screen-quote {
-  background:linear-gradient(120deg,#361723c7,#441427bd),url(assets/journal-railway.jpg) center/cover;
+  background:linear-gradient(120deg,#361723c7,#441427bd),url(assets/jp-library.jpg) center/cover;
   margin:16px 0;padding:24px;border-radius:16px;color:#fff8ec
 }
 .screen-quote blockquote {margin:10px 0;font:500 clamp(23px,2.4vw,36px)/1.35 Georgia,serif}

@@ -387,7 +387,7 @@ header {max-width:1450px;margin:auto;gap:clamp(14px,3vw,48px)}
 @media(max-width:600px) { .vocab-list-entry { align-items:flex-start; flex-direction:column; }.vocab-list-entry button { align-self:flex-start; }.vocab-collections h2 { font-size:32px; } }
 
 /* Illustrated landscape across chapter headers. */
-.welcome { position:relative; isolation:isolate; display:flex; align-items:flex-end; min-height:270px; margin:0 0 30px; padding:clamp(28px,4vw,54px); overflow:hidden; border:1px solid #5d6753; background:#344739 url('assets/chapter-landscape.png') center 53% / cover no-repeat; box-shadow:0 5px 16px #403b2c2e; }
+.welcome { position:relative; isolation:isolate; display:flex; align-items:flex-end; min-height:270px; margin:0 0 30px; padding:clamp(28px,4vw,54px); overflow:hidden; border:1px solid #5d6753; background:#344739 var(--panorama, url(assets/jp-fuji.jpg)) center 53% / cover no-repeat; box-shadow:0 5px 16px #403b2c2e; }
 .welcome::before { content:''; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg,rgba(18,37,29,.92) 0%,rgba(25,44,34,.84) 37%,rgba(31,47,38,.22) 75%,rgba(31,47,38,.12)); pointer-events:none; }
 .welcome > div { max-width:min(760px,85%); }
 .welcome h1 { margin:13px 0 12px; color:#fff9eb; text-shadow:0 2px 6px #172a2070; font-size:clamp(43px,5vw,75px); overflow-wrap:anywhere; }

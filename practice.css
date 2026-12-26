@@ -47,7 +47,7 @@
   overflow: hidden;
   background:
     linear-gradient(95deg, #4a1729 0%, #71203ef5 46%, #70274740 100%),
-    url(assets/journal-railway.jpg) center 52% / cover;
+    url(assets/jp-bamboo.jpg) center 52% / cover;
   color: #fffbef;
   display: flex;
   align-items: center;
@@ -248,7 +248,7 @@
 .lex-top {
   background-image:
     linear-gradient(95deg, #481724de, #7528448c 45%, #38131edb),
-    url(assets/journal-railway.jpg);
+    url(assets/jp-canal.jpg);
   margin-top: 0;
 }
 .lex-top h1 {
@@ -506,7 +506,7 @@ body:has(.lex) #corgi-pet {
   .gym-start {
     background-image:
       linear-gradient(90deg, #4a1729f5, #621b36c4),
-      url(assets/journal-railway.jpg);
+      url(assets/jp-bamboo.jpg);
   }
 }
 

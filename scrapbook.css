@@ -497,25 +497,6 @@ header .top-categories button[data-page].active {
   #theme-grid .theme-card small {padding-right:34px}
 }
 
-/* A different stamp for each chapter, with a circular cancellation mark. */
-#content .postmark {
-  pointer-events:none;position:absolute;top:17%;right:5%;width:clamp(84px,8vw,130px);
-  filter:drop-shadow(3px 6px 5px #36172652);
-  rotate:10deg;
-}
-.postmark .postal {padding:10%;rotate:none;outline-offset:-7px;background:#fffae8}
-.postmark svg {display:block;width:100%;stroke:#462139;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;background:#cedeee}
-#content .postmark span {
-  position:absolute;display:grid;place-items:center;bottom:-16%;left:-46%;
-  width:78%;aspect-ratio:1;border:3px double;border-radius:50%;
-  color:#421531;opacity:.82;
-  font:700 clamp(10px,1vw,16px)/1 Georgia;letter-spacing:.08em;
-  rotate:-30deg;background:#fff3d74a;
-}
-.postmark span:before,.postmark span:after {
-  content:"✦";position:absolute;top:11%;font-size:.8em;
-}
-.postmark span:after {top:auto;bottom:11%}
 #content .bk-cover:after {clip-path:none}
 #content .player-box:has(.empty-player) {background:#271829}
 #content .empty-player {width:100%;box-sizing:border-box}
@@ -525,9 +506,6 @@ header .top-categories button[data-page].active {
 #content .sheet-heading>div {min-width:0;overflow-wrap:anywhere}
 #content .sheet-heading .topic-stamp {flex-shrink:0}
 #content .album-cover h2 {text-align:center}
-@media(max-width:850px) {
-  #content .postmark {display:none}
-}
 @media(max-width:480px) {
   #content .sheet-heading {padding:12px;gap:8px;flex-wrap:wrap}
   #content .sheet-heading>div:first-child {flex:1 1 124px}
@@ -883,4 +861,52 @@ dialog.access-picker {padding:24px;overflow:auto}
 @media(max-width:380px) {
   #content .bk-cover .bk-tools button {flex:1;padding:6px;min-width:0;white-space:normal}
   #content .st-folder span {font-size:11px}
+}
+
+/* Japanese studio postcards. Keep the focal point clear of chapter text. */
+#content[data-chapter="watch"] {--panorama:url(assets/jp-studio.jpg)}
+#content[data-chapter="words"] {--panorama:url(assets/jp-owl.jpg)}
+#content[data-chapter="vocab"] {--panorama:url(assets/jp-canal.jpg)}
+#content[data-chapter="sheets"] {--panorama:url(assets/jp-garden.jpg)}
+#content[data-chapter="lessons"] {--panorama:url(assets/jp-fuji.jpg)}
+#content[data-chapter="grammar"] {--panorama:url(assets/jp-library.jpg)}
+#content .welcome:before {
+  background:linear-gradient(95deg,#390f20f7,#64182fe6 30%,#421122a6 48%,transparent 73%);
+}
+#content .welcome>div:first-child {max-width:58%}
+#content .welcome h1 {font-size:clamp(36px,4.4vw,65px);text-wrap:balance}
+#content .welcome .subtitle {text-shadow:0 1px 4px #280c16}
+#content :is(.gym-start,.bk-cover,.welcome,.lex-top) {background-position:68% 50%}
+#content .gym-postcard {margin-right:1%;rotate:4deg}
+#content .gym-start>div:first-child {max-width:54%}
+@media(max-width:760px) {
+  #content :is(.gym-start,.bk-cover,.welcome,.lex-top) {background-position:76% 50%}
+  #content .welcome>div:first-child,#content .gym-start>div:first-child {max-width:100%}
+  #content .welcome:before {
+    background:linear-gradient(0deg,#360e20f7,#541329c9 46%,#5413290a 96%),linear-gradient(95deg,#401124a6,transparent 85%);
+  }
+  #content .welcome {padding:65px 20px 20px}
+  #content .welcome h1 {font-size:clamp(32px,7vw,43px);margin:8px 0}
+  #content .gym-postcard {display:none}
+  #content .gym-start {background-image:linear-gradient(90deg,#421025ee,#51132793 72%,#51132745),url(assets/jp-bamboo.jpg)}
+  #content .bk-cover {background-image:linear-gradient(90deg,#360e20ed,#5113279c 74%,#51132744),url(assets/jp-torii.jpg)}
+}
+@media(min-width:761px) {
+  #content .gym-start {
+    background-image:linear-gradient(95deg,#421025fa,#621631d9 35%,transparent 68%),url(assets/jp-bamboo.jpg);
+    background-position:center,center 18%;
+  }
+  #content .bk-cover {background-position:center,center 17%}
+}
+@media(max-width:600px) {
+  #content .welcome {
+    background-color:#421125;
+    background-size:auto 155px;
+    background-position:73% top;
+    padding-top:88px;
+  }
+  #content .welcome:before {
+    background:linear-gradient(#42112500 45px,#42112599 100px,#421125 154px);
+  }
+  #content .bk-cover~.welcome {padding-top:78px}
 }
