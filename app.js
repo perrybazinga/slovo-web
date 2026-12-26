@@ -41,7 +41,7 @@ window.addEventListener('storage', e=>{
 });
 function updateWordCount() { $('#word-count').textContent = words.length; if($('#ed-count')) $('#ed-count').textContent=words.length; }
 function heading(eyebrow, title, description) { return `<div class="welcome"><div><div class="eyebrow">${eyebrow}</div><h1>${title}</h1><p class="subtitle">${description}</p></div></div>`; }
-function go(next, keepBook=false) { if(page==='words'&&next==='practice'&&wordFolders.items().length)study.selectPersonalSource(); if(!keepBook) workbook.reset(); study.reset(); if (next === 'lessons' && page !== 'lessons') { thematicLessonId=null; thematicAnswer=null; } if (next === 'vocab') vocabularyListCategory = null; if (next === 'practice' && page !== 'practice') grammarQuiz = null; page = next; $('#crumb').textContent = ({home:'ГЛАВНАЯ',watch:'ПРОСМОТР',words:'МОЙ СЛОВАРЬ',practice:'ТРЕНАЖЁРЫ',grammar:'ГРАММАТИКА',vocab:'ПОПУЛЯРНЫЕ СЛОВА',sheets:'ШПАРГАЛКИ',lessons:'УРОКИ'})[page]; render(); window.scrollTo(0, 0); }
+function go(next, keepBook=false) { if(page==='words'&&next==='practice'&&wordFolders.items().length)study.selectPersonalSource(); if(!keepBook) workbook.reset(); study.reset(); if (next === 'lessons' && page !== 'lessons') { thematicLessonId=null; thematicAnswer=null; } if (next === 'vocab') vocabularyListCategory = null; if (next === 'practice' && page !== 'practice') grammarQuiz = null; page = next; render(); window.scrollTo(0, 0); }
 function flash(message) { const el = $('.toast'); el.textContent = message; el.classList.add('show'); clearTimeout(flash.timer); flash.timer = setTimeout(() => el.classList.remove('show'), 2600); }
 function home() {
   return `<section class="reference-home" aria-labelledby="home-title">
@@ -223,7 +223,45 @@ function lessonsPage() {
 }
 
 let watchPosition=0;
+// History state is scoped to this tab and entry. Shared links stay free of personal data.
+function rememberSection() {
+  const view = {page};
+  if(page==='lessons') Object.assign(view,{book:workbook.current,lesson:thematicLessonId});
+  if(page==='grammar') Object.assign(view,{level:grammarLevel,lesson:grammarLessonId});
+  if(page==='sheets') view.sheet=sheetPage;
+  if(page==='words') view.folder=wordFolders.active;
+  if(page==='vocab') Object.assign(view,{size:study.size,topic:study.topic,list:vocabularyListCategory,category:vocabularyCategory,index:vocabularyIndex});
+  try {
+    if(JSON.stringify(history.state?.slovo)!==JSON.stringify(view))
+      history.replaceState({...history.state,slovo:view},'');
+  } catch { /* Navigation still works when storage is restricted. */ }
+}
+function initialSection() {
+  const saved=history.state?.slovo;
+  if(!saved || !chapters.sections.some(section=>section.id===saved.page)) return go('home');
+  page=saved.page;
+  if(page==='lessons'){
+    if(Number.isInteger(saved.book) && saved.book && saved.book>=-6 && saved.book<=bookLessons.length)
+      return workbook.open(saved.book);
+    if(thematicLessons.some(l=>l.id===saved.lesson)) thematicLessonId=saved.lesson;
+  }
+  if(page==='grammar'){
+    if(grammarLevels.some(l=>l.id===saved.level)) grammarLevel=saved.level;
+    if(grammarLessons.some(l=>l.id===saved.lesson)) grammarLessonId=saved.lesson;
+  }
+  if(page==='words') wordFolders.restoreSelection(saved.folder);
+  if(page==='sheets' && Number.isInteger(saved.sheet) && sheets[saved.sheet]) sheetPage=saved.sheet;
+  if(page==='vocab'){
+    study.restoreList(saved);
+    if(usefulWords.some(w=>w.category===saved.list)) vocabularyListCategory=saved.list;
+    if(usefulWords.some(w=>w.category===saved.category)) vocabularyCategory=saved.category;
+    if(Number.isSafeInteger(saved.index) && saved.index>=0) vocabularyIndex=saved.index;
+  }
+  render();
+}
 function render() {
+  $('#crumb').textContent = ({home:'ГЛАВНАЯ',watch:'ПРОСМОТР',words:'МОЙ СЛОВАРЬ',practice:'ТРЕНАЖЁРЫ',grammar:'ГРАММАТИКА',vocab:'ПОПУЛЯРНЫЕ СЛОВА',sheets:'ШПАРГАЛКИ',lessons:'УРОКИ'})[page];
+  rememberSection();
   const priorPlayer=$('#player');
   if(priorPlayer && priorPlayer.currentSrc===videoURL && priorPlayer.readyState) {
     watchPosition=priorPlayer.ended ? 0 : priorPlayer.currentTime;
@@ -320,7 +358,7 @@ if(page==='words')render();
 else if(page==='vocab'&&study.size)study.refresh();
 flash('Сохранено · '+(folder||'Без папки'));
 });
-go('home');
+initialSection();
 
 // Filter only the visible list so the search field keeps focus while typing.
 document.addEventListener('input', event => {

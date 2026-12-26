@@ -115,6 +115,7 @@ const wordFolders=(()=>{
   }
   return {panel,prepare,items,inFolder,options,names,restore,
     get active(){return current},
+    restoreSelection(name){current=name===''||names().includes(name)?name:null},
     reset(){current=null},
     saved(w){lastChoice=clean(w.folder);if(page==='words'&&current!==null)current=lastChoice},
     sources(opt){return ['',...names()].map(n=>{

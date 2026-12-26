@@ -1745,6 +1745,12 @@ ${example(w)}
     savedPage,
     syncSaved,
     updatePlan,
+    get topic() { return topic; },
+    restoreList(saved) {
+      if (![1000,3000,5000].includes(saved.size)) return;
+      size = range = saved.size;
+      if (themes.some(([name])=>name===saved.topic)) topic = saved.topic;
+    },
     get size() {
       return size;
     },

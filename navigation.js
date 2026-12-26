@@ -22,9 +22,7 @@ const navigatorSlovo=(()=>{
     const data=JSON.parse(localStorage.getItem(key));
     if(Array.isArray(data)) recent=data.filter(v=>typeof v==='string').slice(0,4);
   } catch {}
-  const sections=[...document.querySelector('#chapter-picker').options].map(o=>({
-    label:o.textContent,kind:'Раздел',id:o.value
-  }));
+  const sections=chapters.sections;
   function lessons(){
     return [
       ...bookLessons.map(l=>({id:"b/"+l.n,kind:"Курс · "+l.level,label:l.n+". "+l.title,more:[l.rule,l.tip,l.example,l.q,l.reply,l.ar].join(" ")})),

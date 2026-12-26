@@ -1,17 +1,14 @@
-// The folder strip stays scrollable on phones. A native picker exposes every chapter.
 const chapters = (() => {
   slovoVoice.settings(document.querySelector('.voice-open'));
   const tabs = [...document.querySelectorAll('.top-categories [data-page]')];
-  const picker = document.querySelector('#chapter-picker');
-  for (const tab of tabs) {
-    const name = [...tab.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join('').trim();
-    picker.add(new Option(name, tab.dataset.page));
-  }
-  picker.onchange = () => tabs.find(t => t.dataset.page === picker.value)?.click();
+  const sections = tabs.map(tab => ({
+    id:tab.dataset.page,
+    label:[...tab.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join('').trim(),
+    kind:'Раздел'
+  }));
   function sync() {
     const tab = document.querySelector('.top-categories .active');
     if (!tab) return;
-    picker.value = tab.dataset.page;
     const strip = tab.parentElement;
     const active = tab.getBoundingClientRect(), box = strip.getBoundingClientRect();
     if (active.right > box.right || active.left < box.left)
@@ -62,5 +59,5 @@ const chapters = (() => {
     const next = e.target.closest('[data-next-topic]');
     if (next) showGrammarLesson(next.dataset.nextTopic);
   });
-  return {sync, grammarIndex};
+  return {sections, sync, grammarIndex};
 })();
