@@ -505,7 +505,7 @@ const study = (() => {
       })
       .join(
         '',
-      )}</div><details><summary>Как устроены подборки и откуда слова</summary><p>Каждая следующая папка включает предыдущую. Прогресс общий. Порядок Slovo основан на частоте в субтитрах OpenSubtitles, а не на рейтинге Cambridge. Уровень соответствует самому раннему значению в English Vocabulary Profile. У перевода он может отличаться.</p><p>Слова из <a href="https://github.com/yuchen-lea/english-wordlists/blob/main/CEFR-EVP-British-English.csv">EVP</a>, частота из <a href="https://github.com/hermitdave/FrequencyWords">FrequencyWords</a>. Переводы <a href="https://freedict.org/">FreeDict</a> © Wiktionary contributors и Karl Bartel (WikDict), отобраны автоматически и частично исправлены. <a href="FREQUENCY.md">Источники и изменения</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p></details></section>`;
+      )}</div><details><summary>Как устроены подборки и откуда слова</summary><p>Каждая следующая папка включает предыдущую. Прогресс общий. Порядок YapSlay основан на частоте в субтитрах OpenSubtitles, а не на рейтинге Cambridge. Уровень соответствует самому раннему значению в English Vocabulary Profile. У перевода он может отличаться.</p><p>Слова из <a href="https://github.com/yuchen-lea/english-wordlists/blob/main/CEFR-EVP-British-English.csv">EVP</a>, частота из <a href="https://github.com/hermitdave/FrequencyWords">FrequencyWords</a>. Переводы <a href="https://freedict.org/">FreeDict</a> © Wiktionary contributors и Karl Bartel (WikDict), отобраны автоматически и частично исправлены. <a href="FREQUENCY.md">Источники и изменения</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p></details></section>`;
   }
   // Only index subtitles already opened in this tab. The translation is a
   // time-aligned line, not necessarily the same sense as the dictionary gloss.
@@ -596,8 +596,8 @@ const study = (() => {
     const source = ruId
       ? `<a href="https://tatoeba.org/en/sentences/show/${origin}" target="_blank" rel="noopener">Tatoeba · ${esc(author)}</a> / <a href="https://tatoeba.org/ru/sentences/show/${ruId}" target="_blank" rel="noopener">${esc(translator)}</a> · <a href="https://creativecommons.org/licenses/by/2.0/fr/" target="_blank" rel="noopener">CC BY 2.0 FR</a>`
       : origin
-        ? `<a href="https://studio.blender.org/projects/tears-of-steel/" target="_blank" rel="noopener">Tears of Steel · ${esc(origin)} ↗</a> · Blender Foundation · <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a> · перевод Slovo`
-        : 'Учебный пример Slovo';
+        ? `<a href="https://studio.blender.org/projects/tears-of-steel/" target="_blank" rel="noopener">Tears of Steel · ${esc(origin)} ↗</a> · Blender Foundation · <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a> · перевод YapSlay`
+        : 'Учебный пример YapSlay';
     const start = line
       .toLowerCase()
       .search(new RegExp('(?<![a-z])' + w.word.toLowerCase() + '(?![a-z])'));
@@ -939,7 +939,7 @@ ${example(w)}
       <div class="ticket-options">${saved ? '<span>✓ В словаре</span>' : btn('saveline', '＋ В словарь')}${btn('openpractice', 'К занятиям →', true)}</div>`
           : `<div class="ticket-options">${options.map((o, i) => btn('line-' + i, esc(o))).join('')}</div>`
       }
-      <details><summary>О фильме</summary><small><a href="https://studio.blender.org/projects/tears-of-steel/" rel="noopener" target="_blank">Tears of Steel</a> · Blender Foundation · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> · Перевод Slovo. Озвучивает браузер.</small></details>
+      <details><summary>О фильме</summary><small><a href="https://studio.blender.org/projects/tears-of-steel/" rel="noopener" target="_blank">Tears of Steel</a> · Blender Foundation · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> · Перевод YapSlay. Озвучивает браузер.</small></details>
       </div></section>`;
   }
   function updateTicket() {

@@ -33,14 +33,14 @@ const workbook=(()=>{
  function home(){
    const completed=bookLessons.filter(l=>done(l.n)).length;
    const next=db.last&&!done(db.last)?db.last:bookLessons.find(l=>!done(l.n))?.n||1;
-   return `<section class="bk"><div class="bk-cover"><small>КУРС SLOVO &nbsp; / &nbsp; A1 — B1+</small><h1>Английский<br><em>с самого начала</em></h1>
+   return `<section class="bk"><div class="bk-cover"><small>КУРС YAPSLAY &nbsp; / &nbsp; A1 — B1+</small><h1>Английский<br><em>с самого начала</em></h1>
    <p>52 урока от первых звуков до разговора без перевода</p>
    <progress max="52" value="${completed}"></progress><p>Пройдено ${completed} из 52 · ${Math.round(completed*100/52)}%</p>
    <div class="bk-tools">${button(next,(completed===52?'Повторить':db.last?'Продолжить':'Начать')+' · Урок '+next,'bk-main')}<button data-bk-topics>Тематические уроки</button></div></div>
    <div role="navigation" class="bk-tools bk-res" aria-label="Материалы курса">${resources.map((x,i)=>button(-i-1,x)).join('')}</div>
    <div class="bk-tools bk-search"><h2>Оглавление</h2><input type="search" aria-label="Поиск по 52 урокам" value="${esc(filter)}" placeholder="Поиск по 52 урокам"><label><input type="checkbox" ${unfinished?'checked':''}> Ещё не пройдены</label></div>
    <div class="bk-parts">${parts.map((p,i)=>`<button data-part="${i}" aria-pressed="${!filter&&section===i}"><small>УРОКИ ${['1–13','14–30','31–52'][i]}</small>${p}</button>`).join('')}</div>
-   <div class="bk-rows">${rows()}</div><p class="bk-credit">Последовательность тем по программе Lingust. Примеры, диалоги и практика разработаны для Slovo. Прогресс хранится в этом браузере.</p></section>`;
+   <div class="bk-rows">${rows()}</div><p class="bk-credit">Последовательность тем по программе Lingust. Примеры, диалоги и практика разработаны для YapSlay. Прогресс хранится в этом браузере.</p></section>`;
  }
  function sounds(){
    return '<h3>Алфавит</h3><div class="bk-chips">'+[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map((x,i)=>`<span>${x} · ${'eɪ biː siː diː iː ef dʒiː eɪtʃ aɪ dʒeɪ keɪ el em en əʊ piː kjuː ɑː es tiː juː viː dʌbəljuː eks waɪ zed'.split(' ')[i]}${say(x==='Z'?'zed':x)}</span>`).join('')+'</div><p>Британский вариант. В США Z называют zee. Произношение зависит от выбранного голоса.</p>';
@@ -73,7 +73,7 @@ const workbook=(()=>{
     ()=>listen(0)+checks(0),
     ()=>'<p>Simple называет факт, Continuous показывает процесс, Perfect связывает событие с точкой отсчёта, а Perfect Continuous подчёркивает длительность до неё.</p>'+time.map((s,j)=>`<div class="bk-line"><small>${['Present','Past','Future'][Math.floor(j/4)]} ${['Simple','Continuous','Perfect','Perfect Continuous'][j%4]}</small><b>${s}</b> ${say(s)} <button data-grammar-open="${ids[j]}">Разобрать</button></div>`).join(''),
     ()=>bookLessons.map(l=>`<div class="bk-line">${link(l.n)} ${say(l.q+' '+plain(l.reply))} ${say(l.q+' '+plain(l.reply),true)}<details><summary>Текст</summary>${line(l.q,l.qr)}${line(l.reply,l.ar)}</details></div>`).join(''),
-    ()=>grammarLevels.map(g=>`<h3>${g.id} · ${g.name}</h3><div class="bk-tools">${grammarLessons.filter(l=>l.level===g.id).map(l=>`<button data-grammar-open="${l.id}">${l.title}</button>`).join('')}</div>`).join(''),
+    ()=>grammarLevels.map(g=>`<h3>${g.id} · ${charms.relics[g.id].name} · ${g.name}</h3><div class="bk-tools">${grammarLessons.filter(l=>l.level===g.id).map(l=>`<button data-grammar-open="${l.id}">${l.title}</button>`).join('')}</div>`).join(''),
     ()=>sounds()+phonetics()+[2,3,5,7,51].map(link).join('')];
    return `<section class="bk bk-paper">${button(0,'Все 52 урока')}<h1>${resources[i]}</h1>${content[i]()}</section>`;
  }

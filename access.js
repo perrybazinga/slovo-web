@@ -13,7 +13,7 @@
       <button>Создать и открыть</button></form>
     </details>
     <p>Профили хранятся в этом браузере без пароля. На общем устройстве любой может выбрать любой профиль. Для приватности используйте разные профили браузера.</p>
-    <h2>Поделиться Slovo</h2>
+    <h2>Поделиться YapSlay</h2>
     <p>Открыть сайт может любой, у кого есть ссылка. У каждого свой словарь и прогресс в браузере.</p>
     <label>Ссылка на платформу<input readonly type="url"></label>
     <button type="button" data-copy-address>Скопировать ссылку</button>
@@ -22,7 +22,7 @@
   const input=panel.querySelector('input[readonly]'),status=panel.querySelector('[role=status]');
   input.value=url;
   const trigger=document.querySelector('.access-open');
-  trigger.title=learnerStore.name+' · Профили и ссылка на Slovo';
+  trigger.title=learnerStore.name+' · Профили и ссылка на YapSlay';
   function choose(){
     learnerStore.showProfiles(panel);
     panel.showModal();

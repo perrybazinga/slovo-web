@@ -25,7 +25,7 @@ const edition = (() => {
     index = 0;
     return `<div class="folio">
       <section class="plan-leaf">
-        <div class="ed-label">SLOVO &nbsp; / &nbsp; МОЙ АНГЛИЙСКИЙ</div>
+        <div class="ed-label">${charms.sticker('letter')}YAPSLAY &nbsp; / &nbsp; МОЙ АНГЛИЙСКИЙ</div>
         <div class="sp-heading"><h1 id="home-title">Истории, которые<br><em>учат говорить.</em></h1>${monstera.render()}</div>
         <div class="ed-levels" role="group" aria-label="Уровень курса">${['', ...syllabus.levels].map((v) => `<button data-course-level="${v}" aria-pressed="${v === (level || '')}">${v || 'Все'}</button>`).join('')}</div>
         <div class="ed-meter"><span>${complete ? 'Курс пройден' : step ? 'Продолжить урок' : 'Следующий урок'} · ${lesson.level}</span><span>${done} / ${max} заданий</span></div>

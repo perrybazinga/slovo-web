@@ -1,4 +1,4 @@
-// Only the Slovo service on this Mac receives the short, mono PCM recording.
+// Only the YapSlay service on this Mac receives the short, mono PCM recording.
 function tutorVoice(box, isBusy) {
  const $=s=>box.querySelector(s), form=$('form'), input=$('textarea');
  const bar=document.createElement('div');
@@ -96,7 +96,7 @@ function tutorVoice(box, isBusy) {
        note.textContent='';form.requestSubmit();
      }
    }catch(error){
-     if(active===job)note.textContent=error.name==='EncodingError'?'Запись слишком короткая. Повторите фразу.':'Не удалось распознать речь. Проверьте подключение к Slovo AI на Mac.';
+     if(active===job)note.textContent=error.name==='EncodingError'?'Запись слишком короткая. Повторите фразу.':'Не удалось распознать речь. Проверьте подключение к голосовому помощнику на Mac.';
    }finally{
      if(active===job){active=null;sync()}
    }
@@ -105,7 +105,7 @@ function tutorVoice(box, isBusy) {
    if(isBusy())return;
    if(active){if(active.recorder?.state==='recording')active.recorder.stop();sync();return}
    if(input.value.trim()){note.textContent='Сначала отправьте или уберите черновик.';return}
-   if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){note.textContent='Для записи откройте Slovo в Chrome.';return}
+   if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){note.textContent='Для записи откройте YapSlay в Chrome.';return}
    quiet();warm();
    const job=active={chunks:[],controller:new AbortController()};
    sync();note.textContent='Жду доступа к микрофону…';
@@ -127,7 +127,7 @@ function tutorVoice(box, isBusy) {
    }catch(error){
      if(active!==job)return;
      stop();
-     note.textContent=error.name==='NotAllowedError'?'Разрешите микрофон для Slovo в настройках браузера.':'Микрофон недоступен. Проверьте устройство.';
+     note.textContent=error.name==='NotAllowedError'?'Разрешите микрофон для YapSlay в настройках браузера.':'Микрофон недоступен. Проверьте устройство.';
    }
  };
  cancel.onclick=stop;

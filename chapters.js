@@ -23,17 +23,19 @@ const chapters = (() => {
     const next = lessons.find(l => !studio.finished(l.id));
     const total = lessons.length, n = completed(grammarLevel);
     return `<section class="chapters">
-      ${heading('ГРАММАТИКА · ' + grammarLessons.length + ' ТЕМ','Грамматика по шагам','Выберите уровень или найдите правило по названию и примеру.')}
+      ${heading('ГРАММАТИКА · ' + grammarLessons.length + ' ТЕМ','Крестражи грамматики','Выберите уровень грамматики. Пройдите все темы уровня, чтобы получить крестраж.')}
       <div class="grammar-levels" aria-label="Уровни грамматики">${grammarLevels.map(level => {
         const done = completed(level.id), count = grammarLessons.filter(l => l.level === level.id).length;
-        return `<button class="level-button ${level.id === grammarLevel ? 'active' : ''}" data-grammar-level="${level.id}" aria-pressed="${level.id === grammarLevel}">
-          <strong>${level.id}</strong><span>${level.name}</span><small>${done} / ${count}</small>
+        return `<button class="level-button ${done===count ? 'collected' : ''} ${level.id === grammarLevel ? 'active' : ''}" data-grammar-level="${level.id}" aria-pressed="${level.id === grammarLevel}">
+          ${charms.sticker(charms.relics[level.id].art)}
+          <strong>${level.id}</strong><span>${charms.relics[level.id].name}</span><small>${done===count?'✦ Собран':done+' / '+count}</small>
           <progress value="${done}" max="${count}" aria-label="Пройдено тем ${level.id}"></progress></button>`;
       }).join('')}</div>
+      ${charms.example(current,n===total)}
       ${grammarMemory.directory()}
       <div class="chapter-layout">
         <div class="chapter-side">
-          <div class="chapter-route"><small>МОЙ МАРШРУТ · ${current.id}</small>
+          <div class="chapter-route"><small>${current.id} · ${charms.relics[current.id].name}</small>
             <h2>${current.name}</h2><p>${current.description}</p>
             <strong>${Math.round(100*n/total)}% · пройдено ${n} из ${total}</strong>
             ${next ? `<button class="primary" data-next-topic="${next.id}">${n ? 'Продолжить' : 'Начать'} · ${escapeHTML(next.title)} →</button>` : '<p>Все темы уровня пройдены.</p>'}

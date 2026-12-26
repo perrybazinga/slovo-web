@@ -5,7 +5,7 @@
  box.hidden=true;
  box.setAttribute('aria-label','Разговор на английском');
  box.innerHTML=`
- <div class="tu-head">${open.innerHTML}<strong>Slovo AI</strong><strong class="tu-name">Томас Шелби</strong>
+ <div class="tu-head">${open.innerHTML}<strong>YapSlay AI</strong><strong class="tu-name">Томас Шелби</strong>
  <select aria-label="Уровень английского"><option>A1</option><option selected>A2</option><option>B1</option><option>B2</option><option>C1</option></select>
  <button class="tu-new" title="Новый разговор" aria-label="Новый разговор">↻</button>
  <button class="tu-close" aria-label="Свернуть чат">×</button></div>
@@ -316,7 +316,7 @@
    bottom();
    let answer,spoken=0;
    if(tutorEngine.onSite&&!tutorEngine.ready){
-     const pending=setTimeout(()=>{bubble.textContent='Жду Slovo AI на Mac… Первый ответ может занять до минуты.'},3000);
+     const pending=setTimeout(()=>{bubble.textContent='Жду ответа от Mac… Первый ответ может занять до минуты.'},3000);
      try{
        answer=await tutorEngine.macChat(quick.corrected,history,level.value,'reply',partial=>{
          clearTimeout(pending);
@@ -336,7 +336,7 @@
          }).catch(()=>{feedback.textContent='Проверка грамматики недоступна.'});
        }
      }catch{
-       status.textContent='Нет связи с Mac. Проверьте доступ к локальной сети и запустите приложение Slovo AI. Можно также загрузить модель в браузер.';
+       status.textContent='Нет связи с Mac. Проверьте доступ к локальной сети и запустите на Mac приложение Slovo AI. Можно также загрузить модель в браузер.';
        start.hidden=false;
        start.textContent='Загрузить ≈ 1 ГБ';
        bubble.textContent='Сообщение не доставлено.';

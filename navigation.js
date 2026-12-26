@@ -1,7 +1,7 @@
 const navigatorSlovo=(()=>{
   const dialog=document.createElement('dialog');
   dialog.className='sl-finder';
-  dialog.setAttribute('aria-label','Поиск по Slovo');
+  dialog.setAttribute('aria-label','Поиск по YapSlay');
   dialog.innerHTML=`<div class="sl-head"><input type="search" aria-label="Что найти" placeholder="Слово, перевод, тема или фильм" autocomplete="off"><button aria-label="Закрыть поиск">×</button></div>
     <div class="sl-results"></div><small>Enter — открыть первый результат · Esc — закрыть</small>`;
   document.body.append(dialog);

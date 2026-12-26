@@ -79,7 +79,7 @@ const learningTransfer=(()=>{
       for(const [key,value] of before)if(learnerStore.getItem(key)!==value){
         if(value===null)learnerStore.removeItem(key);else learnerStore.setItem(key,value);
       }
-      alert('Не удалось импортировать копию. Проверьте файл Slovo и свободное место в браузере.');
+      alert('Не удалось импортировать копию. Проверьте файл YapSlay и свободное место в браузере.');
     }
   }
   return {download,restore};
