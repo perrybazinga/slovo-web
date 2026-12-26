@@ -1,0 +1,564 @@
+.gym,
+.lex {
+  --ice: #e1eff8;
+  --card: #fffdf9;
+  --line: #dfcfc3;
+  color: #4a2d28;
+}
+.gym h1,
+.lex h1 {
+  font: 700 clamp(38px, 5.2vw, 72px) / 1 var(--book);
+  letter-spacing: -0.04em;
+  margin: 8px 0;
+  color: var(--wine);
+}
+.gym h2 {
+  font: 700 clamp(28px, 3vw, 42px) / 1.08 var(--book);
+  margin: 14px 0 18px;
+  color: var(--brown);
+}
+.gym-top,
+.gym-title,
+.gym-review,
+.lex-meta,
+.lex-term,
+.lex-foot,
+.lex-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.gym-progress {
+  font-size: 14px;
+  color: #684939;
+}
+.gym-progress progress {
+  display: block;
+  width: 100%;
+  margin-top: 7px;
+  accent-color: var(--wine);
+  height: 9px;
+}
+.gym-start,
+.lex-top {
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(95deg, #4a1729 0%, #71203ef5 46%, #70274740 100%),
+    url(assets/journal-railway.jpg) center 52% / cover;
+  color: #fffbef;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(22px, 3.3vw, 48px);
+  border-radius: 18px;
+  margin: 18px 0;
+  box-shadow: 0 6px 16px #63332924;
+}
+.gym-start small,
+.gym-title small,
+.lex-lesson small {
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 0.13em;
+}
+.gym-start h2 {
+  color: white;
+  font-size: clamp(33px, 3.8vw, 52px);
+  margin: 12px 0;
+}
+.gym-start p {
+  max-width: 510px;
+  line-height: 1.55;
+  margin-bottom: 20px;
+}
+#content .gym-start .primary,
+.lex-top button[data-study='back'] {
+  background: var(--sky);
+  color: #441b27;
+  border: 0;
+  border-radius: 10px;
+  padding: 13px 20px;
+  font-weight: bold;
+}
+.gym-postcard {
+  display: grid;
+  gap: 7px;
+  rotate: 7deg;
+  padding: 22px;
+  border: 6px double #b69874;
+  color: var(--wine);
+  background: var(--paper), #fff6df;
+  box-shadow: 5px 8px 12px #36201966;
+  margin-right: 5%;
+}
+.gym-postcard span {
+  font: italic 600 38px var(--book);
+}
+.gym-review {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 16px 0 36px;
+}
+.gym-review button,
+.gym-review a,
+.gym-mode,
+.gym-week {
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 16px;
+  background: var(--card);
+  color: var(--brown);
+  font-weight: 600;
+  box-shadow: 0 3px 4px #53221209;
+}
+.gym-review a,
+.gym-review button {
+  font-size: 15px;
+  text-align: center;
+  text-decoration: none;
+}
+.gym-review a {
+  background: #d6eaf6;
+  color: #274559;
+}
+.gym-review button:disabled {
+  opacity: 0.68;
+  cursor: default;
+}
+.gym-review b {
+  color: var(--wine);
+  padding-left: 6px;
+}
+.gym-modes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.gym-mode {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+  padding: 20px;
+}
+.gym-mode strong {
+  font: 700 clamp(21px, 1.9vw, 28px) / 1.12 var(--book);
+}
+.gym-mode small {
+  color: #70564b;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.4;
+  margin-bottom: 6px;
+}
+.gym-mode em {
+  font: italic 16px/1.35 Georgia;
+  color: #664539;
+  margin-top: auto;
+  border-top: 1px dashed #dccac0;
+  width: 100%;
+  padding-top: 12px;
+}
+.gym-icon {
+  color: #375e78;
+  background: var(--ice);
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  margin-bottom: 5px;
+}
+.gym-mode:nth-child(3n + 2) .gym-icon {
+  color: var(--wine);
+  background: #f5dee5;
+}
+.gym-mode:nth-child(3n) .gym-icon {
+  color: #714029;
+  background: #f6e1d3;
+}
+.gym-mode svg {
+  width: 26px;
+  height: 26px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.gym-mode:hover,
+.gym-review a:hover {
+  translate: 0 -3px;
+  box-shadow: 0 8px 18px #52261921;
+  border-color: #a66a70;
+}
+.gym .gym-plan {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(460px, 92vw);
+  max-height: 90dvh;
+  overflow: auto;
+  border-radius: 18px;
+  background-color: #fffaf2;
+  color: var(--brown);
+}
+.gym .gym-plan:not([open]) {
+  display: none;
+}
+.gym-plan:before {
+  display: none;
+}
+.gym-plan::backdrop {
+  background: #2b131e99;
+  backdrop-filter: blur(6px);
+}
+.gym-title button {
+  border: 0;
+  background: none;
+  color: var(--wine);
+  font-size: 26px;
+}
+.gym #gym-demo {
+  padding: 16px;
+  background: var(--ice);
+  color: #274559;
+  font: italic 20px Georgia;
+  border-radius: 10px;
+}
+.gym-plan select {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+.gym-week {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 24px;
+}
+.gym-week details {
+  font-size: 14px;
+  line-height: 1.5;
+}
+.lex-top {
+  background-image:
+    linear-gradient(95deg, #481724de, #7528448c 45%, #38131edb),
+    url(assets/journal-railway.jpg);
+  margin-top: 0;
+}
+.lex-top h1 {
+  color: #fffaf0;
+  margin-top: 18px;
+  font-size: clamp(35px, 4.2vw, 58px);
+}
+.lex-top button[data-study='back'] {
+  background: #ffffff20;
+  color: white;
+  padding: 10px 14px;
+}
+.lex-lesson {
+  background: #fffaf4;
+  color: var(--brown);
+  border-radius: 14px;
+  padding: 17px;
+}
+.lex-lesson .st-tools {
+  margin: 10px 0 0;
+}
+.lex .lex-lesson select {
+  min-width: 0;
+  flex: 1;
+}
+.lex-search,
+.lex-more:not([hidden]) {
+  display: grid;
+  grid-template-columns: 2fr 1fr auto auto;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.lex-more:not([hidden]) {
+  grid-template-columns: repeat(4, 1fr);
+}
+.lex-more[hidden] {
+  display: none;
+}
+#content .lex :is(input#st-find, select, .lex-search button) {
+  min-width: 0;
+  margin: 0;
+  border: 1px solid #d5c5b7;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #fffcf8;
+  color: var(--brown);
+  font: 500 14px system-ui;
+}
+#content .lex-search button[aria-pressed='true'],
+#content .lex-search button[aria-expanded='true'] {
+  background: var(--ice);
+  color: #224c63;
+}
+#st-rows {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+#st-rows > .st-tools,
+#st-rows > p {
+  grid-column: 1/-1;
+  margin: 4px 0;
+  font-size: 14px;
+}
+.lex #st-rows .st-row {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 10px;
+  padding: 20px;
+  background: #fffdfa;
+  border: 1px solid #dfcec0;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px #49210c0b;
+  overflow-wrap: anywhere;
+  --swatch: #e5f1f8;
+}
+.lex #st-rows .st-row:nth-of-type(3n + 2) {
+  --swatch: #f7e6ea;
+}
+.lex #st-rows .st-row:nth-of-type(3n) {
+  --swatch: #f6ebde;
+}
+.lex #st-rows .lex-meta {
+  font-size: 12px;
+  flex: none;
+  justify-content: flex-start;
+  gap: 6px;
+}
+.lex-meta span {
+  padding: 5px 8px;
+  border-radius: 7px;
+  background: var(--swatch);
+  font-weight: 700;
+}
+.lex-meta small {
+  margin-left: auto;
+}
+.lex .lex-term h3 {
+  font-size: clamp(28px, 2.4vw, 36px);
+  color: var(--wine);
+  margin: 0;
+}
+.lex .lex-term button,
+.lex .lex-foot button {
+  background: var(--ice);
+  border: 0;
+  color: #305069;
+  font-size: 13px;
+  padding: 9px;
+  border-radius: 9px;
+}
+.lex .lex-ru {
+  background: none;
+  border: 0;
+  padding: 0;
+  text-align: left;
+  color: var(--brown);
+  font-size: 17px;
+  font-weight: 600;
+}
+.lex.blind .lex-ru:not(.reverse) span,
+.lex:not(.blind) .lex-ru.reverse span {
+  display: none;
+}
+.lex.blind .lex-ru:not(.reverse):before,
+.lex:not(.blind) .lex-ru.reverse:before {
+  content: 'Открыть перевод';
+  color: var(--wine);
+  border-bottom: 1px dashed;
+  font-size: 14px;
+}
+.lex .st-row .st-example {
+  margin: 4px 0 6px;
+  padding: 14px;
+  background: var(--swatch);
+  border: 0;
+  border-radius: 10px;
+}
+.lex .st-example p[lang] {
+  font: italic 17px/1.5 Georgia;
+  color: #402825;
+}
+.lex .st-example summary {
+  font-size: 14px;
+}
+.lex .lex-foot {
+  margin-top: auto;
+  gap: 8px;
+  justify-content: flex-start;
+  font-size: 12px;
+}
+.lex .lex-foot a {
+  color: var(--wine);
+  text-decoration: none;
+  font-weight: 600;
+}
+.lex .lex-foot button {
+  margin-left: auto;
+  background: var(--wine);
+  color: white;
+}
+@media (max-width: 1100px) {
+  #st-rows {
+    grid-template-columns: 1fr 1fr;
+  }
+  .gym-modes {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .gym-review {
+    grid-template-columns: 1fr 1fr;
+  }
+  .lex-search,
+  .lex-more:not([hidden]) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 760px) {
+  .gym-postcard {
+    display: none;
+  }
+  .gym-week,
+  #st-rows {
+    grid-template-columns: 1fr;
+  }
+  .gym-mode {
+    padding: 14px;
+  }
+  .gym-modes,
+  .gym-review {
+    gap: 9px;
+  }
+  .gym-review button,
+  .gym-review a {
+    padding: 12px 6px;
+    font-size: 13px;
+  }
+  .lex-lesson {
+    width: 100%;
+    min-width: 0;
+  }
+  .lex-lesson .st-tools > * {
+    flex-basis: 100%;
+  }
+  .lex .lex-top {
+    padding: 15px;
+  }
+  .lex-search #st-find,
+  .lex-search #st-topic {
+    grid-column: 1/-1;
+  }
+  .lex-top h1 {
+    overflow-wrap: anywhere;
+  }
+  .lex-top > div {
+    max-width: 100%;
+  }
+  .gym-mode em {
+    font-size: 14px;
+  }
+}
+body:has(.lex) {
+  position: relative;
+  padding-bottom: 130px;
+}
+body:has(.lex) #corgi-pet {
+  position: absolute;
+  bottom: 6px;
+}
+#content .gym .gym-start button.primary {
+  background: #d7ecfa;
+  color: #411e2c;
+  font-size: 15px;
+  box-shadow: 0 3px #20192445;
+}
+#content .gym .gym-start button.primary:hover {
+  background: #fffaf0;
+}
+#content .gym-start p {
+  text-shadow: 0 1px 5px #341121;
+}
+#content .gym .gym-plan .primary {
+  font-size: 15px;
+}
+.lex .lex-foot a:hover,
+.lex .lex-ru:hover {
+  text-decoration: underline;
+}
+.lex .lex-foot a:focus-visible {
+  outline: 2px solid var(--wine);
+}
+@media (max-width: 600px) {
+  .gym-start {
+    background-image:
+      linear-gradient(90deg, #4a1729f5, #621b36c4),
+      url(assets/journal-railway.jpg);
+  }
+}
+
+.mastery {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin: 14px 0;
+  padding: 12px 18px;
+  border: 1px solid #d5e0e5;
+  border-radius: 14px;
+  background: #eef6fa;
+  color: #304e62;
+  font-size: 15px;
+}
+.mastery strong {
+  color: var(--wine);
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+}
+.mastery progress {
+  flex: 1 1 180px;
+  min-width: 0;
+  height: 10px;
+  appearance: none;
+  accent-color: var(--wine);
+}
+.mastery progress::-webkit-progress-bar { background: #d3e2ea; border-radius: 9px; }
+.mastery progress::-webkit-progress-value { background: var(--wine); border-radius: 9px; }
+.lex #st-rows .lex-meta { flex-wrap: wrap; }
+.talk-actions button.mark-word, .vocabulary-actions button.mark-word, .lex .lex-meta button.mark-word, .my-actions button.mark-word {
+  padding: 8px 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #76233e;
+  background: #fff6f7;
+  border: 1px solid #dcb4be;
+  border-radius: 10px;
+  transition: background .2s, color .2s;
+}
+.talk-actions button.mark-word[aria-pressed=true], .lex .lex-meta button.mark-word[aria-pressed=true], .my-actions button.mark-word[aria-pressed=true] {
+  background: #e2eff7;
+  color: #254c66;
+  border-color: #b1cdda;
+}
+:is(.lex .lex-meta, .my-actions) button.mark-word:hover {
+  background: var(--wine);
+  color: white;
+}
+.talk-actions { display:flex; flex-wrap:wrap; gap:8px; align-items:center; flex-shrink:0 }
+.talk-shelf .mastery { background:#fff9; border:none; padding:9px 12px }
+.talk-shelf .mastery progress { flex-basis:100% }
+.vocab-list-entry:has(.mark-word[aria-pressed=true]) { background:#edf5ee }
+@media(max-width:720px) { .vocab-list-entry:has(.mark-word) { flex-direction:column; align-items:stretch } }

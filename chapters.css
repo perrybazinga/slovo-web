@@ -1,0 +1,60 @@
+header .breadcrumb {position:relative}
+#chapter-picker {position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+header .breadcrumb:focus-within {outline:2px solid #73233d;outline-offset:3px}
+header .breadcrumb::after {content:'⌄';font:600 16px system-ui;margin-left:6px;vertical-align:middle}
+@media(min-width:1050px) and (max-width:1399px) {
+  header {padding-inline:1.6%;gap:16px}
+  header .top-categories button[data-page] {padding-inline:clamp(5px,.6vw,9px);gap:4px}
+}
+@media(min-width:1050px) and (max-width:1199px){
+  header .top-categories .top-icon {display:none}
+}
+.chapters .welcome {border-radius:18px;min-height:165px;padding:24px 32px;margin-bottom:16px}
+.chapters .welcome h1 {font-size:clamp(34px,4vw,56px);margin:7px 0}
+.chapters .grammar-levels {margin:14px 0}
+.chapters .level-button {border-radius:12px;padding:12px 16px;position:relative;background:#fffaf4;color:#442b24}
+.chapters .level-button.active {background:#75223d;color:white}
+.chapters .level-button small {position:absolute;right:14px;top:17px;font-size:13px;font-weight:600}
+.chapters .level-button span {font-size:13px}
+.chapters .level-button progress {display:block;width:100%;height:6px;margin-top:8px;appearance:none;accent-color:#7c2d45}
+.chapters progress::-webkit-progress-bar {background:#e5d7cf;border-radius:4px}
+.chapters progress::-webkit-progress-value {background:#84324d;border-radius:4px}
+.chapters .active progress::-webkit-progress-bar {background:#ffffff40}
+.chapters .active progress::-webkit-progress-value {background:#c9e8ff}
+.chapter-layout {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px;align-items:start}
+.chapter-route {padding:22px;border-radius:16px;background:#fff9f1;border:1px solid #dfcdbc;color:#512f24}
+.chapter-route h2 {margin:8px 0;font-size:32px}
+.chapter-route p,.chapter-layout .mem-bar p {font-size:15px;line-height:1.5;margin:8px 0 16px}
+.chapter-route small {font-weight:700;letter-spacing:.1em;color:#75223d}
+.chapter-route strong {font-size:15px}
+.chapter-route button,.chapter-layout .mem-bar button {display:block;width:100%;margin-top:12px;line-height:1.5;font-size:14px;white-space:normal}
+.chapter-layout .mem-bar {padding:20px;gap:0}
+.chapter-layout .grammar-list {gap:12px;min-width:0}
+.chapter-layout .grammar-row {padding:18px;border:1px solid #dfcdbc;background:#fffcf8;border-radius:16px;transition:background .2s,border-color .2s}
+.chapter-layout .grammar-row:hover {background:#f0f7fb;border-color:#94afc2}
+.chapter-layout .grammar-row-main small {color:#644941;font-size:14px;line-height:1.45}
+.chapter-layout .grammar-row-main strong {color:#72233f;font-size:24px;line-height:1.15}
+.chapter-layout .grammar-number {background:#e2eef6;border-radius:10px;padding:10px;color:#365569;font:600 16px system-ui;min-width:42px;text-align:center}
+.chapter-layout .grammar-row-status {color:#72233f}
+.chapters .mem-hits:not(:empty) {margin:0 0 18px}
+@media(max-width:850px){
+  .chapter-layout {grid-template-columns:100%;gap:14px}
+  .chapters .welcome {min-height:0;padding:20px}
+  .chapters .level-button {padding:9px 3px;text-align:center}
+  .chapters .level-button span {display:none}
+  .chapters .level-button small {position:static;font-size:11px}
+  .chapter-layout .grammar-row {align-items:flex-start;padding:12px}
+  .chapter-layout .grammar-row-main strong {font-size:21px}
+  .chapter-layout .grammar-number {font-size:13px;min-width:28px;padding:6px}
+  .chapter-layout .chapter-side {display:contents}
+  .chapter-layout .chapter-side .notice {order:4}
+  .chapter-layout .mem-bar {order:3;margin:0}
+  .chapter-route {padding:14px}
+  .chapter-route h2,.chapter-route p,.chapter-route small {display:none}
+  .chapter-route button {margin-top:8px;padding:9px 12px}
+}
+.chapter-side {min-width:0}
+@media (max-width:700px) {
+  #content .chapters .welcome::before {background:linear-gradient(90deg,#4d182ced,#491828a8)}
+  .chapters .mem-directory input {font-size:14px}
+}

@@ -1,0 +1,301 @@
+.film-club {
+  margin: 26px 0 34px;
+}
+.fc-title,
+.fc-bar,
+.fc-line,
+.fc-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.fc-title {
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+  color: #625843;
+  font-size: 13px;
+}
+.fc-title h2 {
+  margin: 0;
+  color: var(--ink);
+  font: 700 clamp(28px, 3vw, 40px) / 1 var(--book);
+}
+.tickets {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+}
+.ticket {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  background: var(--paper), #fffaf0;
+  background-size: 180px;
+  background-blend-mode: soft-light;
+  padding: 7px;
+  border: 1px solid #cbbb9d;
+  box-shadow:
+    0 3px 0 #e4d7bf,
+    0 6px 12px #50301917;
+  color: #183d2d;
+  border-radius: 4px;
+  transition: transform 0.25s;
+}
+.ticket:hover {
+  transform: translateY(-4px);
+}
+.fc-photo {
+  width: 100%;
+  height: clamp(90px, 9vw, 140px);
+  background: url(assets/topic-stamps.png) var(--x) var(--y) / 300% auto;
+  position: relative;
+  overflow: hidden;
+}
+.fc-photo:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url(assets/topic-stamps.png) var(--x) var(--y) / 300% 200%;
+  transform: scaleY(1.48);
+}
+.fc-photo b {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 5px 10px;
+  background: #193d30;
+  color: #fff4db;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+.ticket strong {
+  font: 700 clamp(20px, 1.8vw, 27px) / 1.05 var(--book);
+  margin: 13px 6px 6px;
+}
+.ticket small {
+  margin: 0 6px 12px;
+  color: #60584a;
+  line-height: 1.35;
+  font-size: 13px;
+}
+.fc-foot {
+  margin-top: auto;
+  border-top: 1px dashed #bda888;
+  color: #943e20;
+  font-size: 14px;
+  font-weight: 700;
+  width: 100%;
+  padding: 11px 6px 5px;
+}
+button.voice-key {
+  display: inline-flex !important;
+  vertical-align: middle;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: auto;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 6px;
+  border: 1px solid #b8c2ad;
+  background: #eef0df;
+  color: #1c4637;
+  border-radius: 20px;
+  font: 600 13px system-ui;
+}
+.voice-key svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+button.voice-key:hover,
+.fc-option:hover,
+.fc-tokens div button:hover:not(:disabled) {
+  background: #224839;
+  color: #fff;
+}
+dialog.scene-modal {
+  margin: auto;
+  padding: 0;
+  width: min(620px, 94vw);
+  max-width: 94vw;
+  max-height: 90dvh;
+  color: #193e2f;
+  box-shadow: 0 20px 70px #17191060;
+  overflow: auto;
+  border: 0;
+  border-radius: 10px;
+}
+.scene-modal::backdrop {
+  background: #10241dcc;
+  backdrop-filter: blur(4px);
+}
+.fc-bar {
+  background: #204335;
+  color: #fff5e3;
+  padding: 10px 24px;
+  font-weight: 600;
+}
+.fc-bar button {
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 26px;
+  width: 40px;
+  height: 40px;
+}
+.fc-track {
+  display: flex;
+  gap: 4px;
+  background: #fff9ed;
+}
+.fc-track i {
+  height: 6px;
+  background: #d9ceba;
+  flex: 1;
+}
+.fc-track .pass {
+  background: #6c9962;
+}
+.fc-track .miss {
+  background: #c96b46;
+}
+.fc-body {
+  padding: clamp(18px, 4vw, 36px);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.fc-body h2 {
+  font: 700 clamp(26px, 4vw, 36px) / 1.13 var(--book);
+  margin: 16px 0;
+}
+.fc-listen,
+.fc-links,
+.fc-bank,
+.fc-slots,
+.fc-question form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  align-items: center;
+  margin: 15px 0;
+}
+.fc-listen details {
+  flex-basis: 100%;
+}
+.fc-listen summary {
+  cursor: pointer;
+  color: #884121;
+}
+.fc-option,
+.fc-tokens div button,
+.fc-question input {
+  padding: 12px 15px;
+  border: 1px solid #b6bca5;
+  border-radius: 6px;
+  color: #183e30;
+  background: #fffaf0;
+  font: inherit;
+  text-align: left;
+}
+.fc-option {
+  display: block;
+  width: 100%;
+  margin: 10px 0;
+}
+.fc-question input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+}
+.fc-slots {
+  background: #e8e5d6;
+  padding: 12px;
+  min-height: 76px;
+  border-radius: 6px;
+}
+.fc-tokens div button {
+  padding: 8px 12px;
+}
+.fc-tokens button:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+.fc-skip {
+  border: none;
+  background: none;
+  text-decoration: underline;
+  color: #734428;
+  padding: 12px 12px 0 0;
+}
+.fc-feedback {
+  background: #e3ead7;
+  padding: 18px;
+  border-left: 4px solid #436747;
+  margin: 20px 0;
+}
+.fc-feedback.miss {
+  background: #f6e1d0;
+  border-color: #ab5631;
+}
+.fc-feedback div {
+  font-size: 20px;
+  margin: 10px 0;
+}
+.fc-line {
+  border-bottom: 1px dashed #bdb092;
+  padding: 10px 0;
+}
+.fc-line span {
+  flex: 1;
+}
+.fc-links .secondary {
+  white-space: normal;
+}
+@media (max-width: 950px) {
+  .tickets {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 6px 0 14px;
+  }
+  .ticket {
+    flex: 0 0 min(68vw, 225px);
+    scroll-snap-align: start;
+  }
+  .fc-photo {
+    height: 122px;
+  }
+}
+button.fc-word {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: underline dotted #99664b80;
+  text-underline-offset: 4px;
+}
+button.fc-word:hover,
+button.fc-word:focus-visible {
+  color: #8e371d;
+  background: #fff2ce;
+}
+.lesson-examples strong {
+  line-height: 1.55;
+}
+.lesson-examples > div > span {
+  font-size: 14px;
+  color: #625341;
+}
+.fc-question .fc-option:focus-visible,
+.fc-bank button:focus-visible {
+  outline: 3px solid #aa572d;
+  outline-offset: 2px;
+}

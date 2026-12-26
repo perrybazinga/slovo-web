@@ -1,0 +1,74 @@
+.bk{--ink:#432923;--red:#77213d;--sky:#e0eef4;--edge:#decbbc;color:var(--ink);font:1rem/1.55 system-ui;overflow-wrap:anywhere;margin:0 auto 44px;max-width:1260px}
+.bk *{box-sizing:border-box}
+.bk [hidden]{display:none!important}
+.bk :is(h1,h2,h3){font-family:var(--book,Georgia),serif;font-weight:600;letter-spacing:-.03em;color:var(--red);margin:12px 0;line-height:1.04}
+.bk h1{font-size:clamp(2.2rem,4.4vw,4.5rem)}
+.bk h2{font-size:clamp(2rem,3vw,3rem);margin-top:32px}
+.bk h3{font-size:clamp(1.45rem,2.1vw,2.1rem);margin:6px 0 16px}
+.bk small{font-size:.875rem;display:block;font-weight:600;letter-spacing:.04em}
+.bk :is(input:not([type=checkbox]),textarea,button:not(.voice-key)){font:inherit;line-height:1.4;background:#fffcf6;border:1px solid #d5beab;border-radius:12px;color:var(--ink);padding:11px 16px;max-width:100%;min-width:0}
+.bk input:not([type=checkbox]){flex:1 1 200px;width:100%}
+.bk :is(input,progress){accent-color:var(--red)}
+.bk textarea{width:100%;min-height:130px;margin-bottom:18px;resize:vertical}
+.bk button:not(.voice-key){cursor:pointer;font-weight:600;transition:box-shadow .2s,transform .2s}
+.bk button:not(.voice-key):enabled:hover{box-shadow:0 6px 12px #482a211f;transform:translateY(-2px);border-color:#9c5364}
+.bk button:disabled{opacity:.55;cursor:default}
+.bk .bk-main,.bk .bk-parts button[aria-pressed=true]{color:white!important;background:var(--red)!important;border-color:var(--red)!important}
+.bk-tools,.bk-chips{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.bk-chips span{background:#fffcf7;padding:6px 10px;border-radius:10px;display:inline-flex;align-items:center;gap:6px}
+.bk-cover{background:linear-gradient(90deg,#391421fa,#552034da 35%,#4a1f2c33 78%),url(assets/journal-railway.jpg) center 52%/cover;color:#fffbef;padding:clamp(24px,4vw,64px);border-radius:8px 26px 26px 8px;box-shadow:inset 9px 0 #200c1675,inset 11px 0 #ffce9138,0 5px #fff9e9,0 7px #c5a489,0 15px 25px #56302721;position:relative}
+.bk-cover:after{content:'';position:absolute;right:6%;top:0;width:36px;height:63px;background:linear-gradient(90deg,#bb9462,#f4d5a5,#c69c61);clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%)}
+.bk-cover h1{color:inherit;margin:18px 0;font-size:clamp(2.35rem,5vw,5.25rem)}
+.bk-cover em{color:#f5d6b7}
+.bk-cover p{max-width:420px;color:inherit;margin:12px 0}
+.bk-cover progress{width:min(310px,100%);accent-color:#e2af77;height:11px}
+.bk-cover .bk-tools{margin-top:20px}
+.bk-cover .bk-main{background:#dceef6!important;color:#392121!important}
+.bk-res{margin:28px 0;gap:8px}
+.bk-res button{flex:1 0 auto;background:#ecf4f6!important}
+.bk-search{margin:24px 0 12px}
+.bk-search h2{margin:0 auto 0 0}
+.bk-search input{max-width:390px!important}
+.bk-parts,.bk-rows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.bk .bk-parts button{text-align:left;background:#e5eff3;color:#234357;font:600 clamp(1.2rem,2vw,1.65rem)/1.2 var(--book,Georgia),serif;border-radius:16px 16px 4px 4px;padding:18px}
+.bk-parts small{font:600 .85rem system-ui;letter-spacing:.07em;margin-bottom:5px}
+.bk .bk-parts button:last-child{background:#eedccd;color:#542b21}
+.bk-rows{margin:12px 0}
+.bk .bk-row{display:flex;gap:12px;align-items:center;text-align:left;box-shadow:0 3px #ddccba70;min-height:92px}
+.bk-row b{font:italic 1.65rem Georgia;color:var(--red)}
+.bk-row i{margin-left:auto;font:1.6rem Georgia;color:var(--red)}
+.bk-row small,.bk-credit,.bk-line small{font:400 .9rem/1.45 system-ui;color:#675149;margin-top:5px}
+.bk-paper{background:#fffaf0;border:1px solid #decab7;border-left:5px solid var(--red);padding:clamp(15px,3vw,44px);max-width:1040px;border-radius:6px 20px 20px 6px;box-shadow:0 6px #eadcca,0 12px 30px #462d1f13}
+.bk-paper h1{margin-top:25px}
+.bk-score{margin-left:auto;color:var(--red)}
+.bk-goal{font-size:1.15rem}
+.bk-spread{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;margin:24px 0}
+.bk-spread article,.bk-task{border-radius:15px;background:#f4e4d7;padding:clamp(14px,2vw,25px);min-width:0}
+.bk-spread article+article{background:var(--sky)}
+.bk-line{padding:14px 0;border-bottom:1px solid #95614645;margin-bottom:12px}
+.bk-line strong{font:600 1.38rem/1.25 Georgia,serif}
+.bk-task{margin:12px 0;border:1px solid var(--edge);background:#fffdf9}
+.bk-task.bk-ok{background:#e5efe7;border-color:#aec6b3}
+.bk-task [role=status]{color:#8a2b36;margin:12px 0 0}
+.bk-task.bk-ok [role=status]{color:#224c39}
+.bk-order{border-bottom:1px dashed #9f7565;min-height:40px;margin-bottom:16px;padding:6px;font-weight:600}
+.bk summary{cursor:pointer;color:var(--red);font-weight:600;margin:12px 0}
+.bk .voice-key{vertical-align:middle}
+@media(max-width:900px){.bk-rows{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){
+.bk-rows,.bk-spread{grid-template-columns:1fr}
+.bk-cover{background-image:linear-gradient(90deg,#401427fa,#542031bc),url(assets/journal-railway.jpg)}
+.bk-cover:after{width:20px;height:35px}
+.bk .bk-parts button{font:600 .91rem/1.25 system-ui;padding:9px 6px}
+.bk-parts small{font-size:.78rem;letter-spacing:0}
+.bk-parts{gap:4px}
+.bk-search input{flex-basis:100%!important}
+.bk .bk-row{min-height:74px}
+.bk article details{width:100%}
+}
+.bk-res{display:grid;grid-template-columns:repeat(6,1fr)}
+.bk .bk-res button{padding:12px 6px;font-size:.95rem;align-self:stretch}
+.bk-search label{display:flex;align-items:center;gap:8px;font-size:.95rem}
+.bk-search input[type=checkbox]{width:18px;height:18px;margin:0}
+@media(max-width:980px){.bk-res{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:550px){.bk-res{grid-template-columns:repeat(2,1fr)}}

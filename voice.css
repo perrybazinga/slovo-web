@@ -1,0 +1,24 @@
+button.voice-open {background:#dcebf3;color:#4f2332;border:1px solid #977b7238;align-self:center;flex:none;display:inline-flex;gap:6px;align-items:center;font:600 14px system-ui;border-radius:22px;padding:9px 13px;cursor:pointer}
+.voice-open svg {width:20px;height:20px}
+.voice-open:hover {background:#c9e2f4}
+@media(max-width:1440px){header button.voice-open {padding:8px}header .voice-open span {display:none}}
+dialog.voice-picker {padding:0;width:min(450px,94vw);max-height:92dvh;background:#fffbf5;color:#482b24;border:1px solid #dbbfae;border-radius:22px;box-shadow:0 24px 70px #24091945;margin:auto}
+.voice-picker::backdrop {background:#27142096}
+.voice-picker form {display:grid;gap:16px;padding:clamp(16px,5vw,28px);position:relative;grid-template-columns:minmax(0,1fr)}
+.voice-picker h2 {font:600 29px Georgia,serif;color:#72203d;margin:0 30px 0 0}
+.voice-picker label,.voice-picker p,.voice-picker [role=status] {font:14px/1.5 system-ui;color:#61473e;margin:0}
+.voice-picker select {display:block;width:100%;margin-top:7px;min-height:44px;background:white;border-radius:10px;border:1px solid #caae9d;color:#421f1d;padding:8px;font:15px system-ui}
+.voice-picker blockquote {margin:0;background:#e2eff7;border-radius:12px;padding:16px;color:#23455b;font:italic 21px/1.45 Georgia,serif}
+.voice-picker [role=status]:empty {display:none}
+.voice-picker footer {display:flex;gap:10px;flex-wrap:wrap;padding:0}
+.voice-picker button {cursor:pointer;background:#76243c;color:white;border:0;border-radius:10px;padding:12px;font:600 14px system-ui;flex:1}
+.voice-picker .voice-close {position:absolute;right:12px;top:10px;font-size:23px;background:transparent;color:#76243c}
+.voice-picker button[type=button] {background:#eee3da;color:#532835}
+button.access-open {background:#76243c;color:white}
+button.access-open:hover {background:#56192d}
+.access-picker input,.access-picker textarea {display:block;width:100%;margin-top:5px;border:1px solid #caae9d;border-radius:10px;padding:12px;font:16px system-ui;color:#482b24;background:white}
+.access-picker textarea {min-height:110px;font-size:14px}
+.access-picker textarea[hidden] {display:none}
+.access-picker a,.access-picker summary {color:#76243c;cursor:pointer;font:600 15px system-ui}
+.access-picker details p {margin:12px 0}
+@media(max-width:540px){header button.access-open {margin-left:-5px}}

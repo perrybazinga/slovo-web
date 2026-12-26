@@ -1,0 +1,24 @@
+.track-tools, .track-actions {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.track-tools :is(input,select) {border:1px solid #d6c6b5;border-radius:10px;padding:10px;background:#fffcf8;color:#482925;font-size:15px;min-width:0}
+.track-tools input {flex:1 1 100%;width:100%}
+.track-tools small {color:#624e41;line-height:1.4}
+.subtitles .subtitle-line {grid-template-columns:45px minmax(0,1fr) 26px;overflow-wrap:anywhere;border-bottom:1px solid #dacfc0}
+.subtitle-line[hidden],.subtitles[data-mode="en"] .track-ru,.subtitles[data-mode="ru"] .track-en:has(+ .track-ru:not(:empty)) {display:none}
+.track-ru {color:#63504b;font-size:14px;line-height:1.45}
+.track-en button.word {max-width:100%;overflow-wrap:anywhere;font-weight:600}
+.track-actions {margin-top:7px;gap:5px}
+.track-actions button,.track-actions a {padding:5px 8px;background:#e6f0f7;color:#314f65;border:0;border-radius:7px;text-decoration:none;font:600 12px/1.5 system-ui}
+.track-actions button[aria-pressed=true],.track-actions button:hover,.track-actions a:hover {background:#75253f;color:white}
+.subtitles .subtitle-line.current {background:#f8e6e9;box-shadow:inset 3px 0 #802842}
+.player-box:has(video) {min-height:0;background:#211a17}
+.caption-overlay button.word {margin-inline:2px}
+@media (max-width:700px) {
+  .player-box:has(video) {display:block}
+  #video-captions {position:static;min-height:98px;padding:8px;display:block;background:#28191c;color:#fffaf2}
+  #video-captions div {background:none;margin:0 auto;text-align:center;line-height:1.35}
+  #video-captions:empty {display:none}
+}
+.film-dictation video {display:block;width:100%;max-height:30vh;border-radius:12px;background:#1f1316}
+.film-dictation .dict-status {font-size:13px;margin:12px 0 4px;color:#66473b}
+.film-dictation form[hidden] {display:none}
+.film-dictation .mem-prompt {margin:8px 0}

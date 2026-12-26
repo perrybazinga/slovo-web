@@ -1,0 +1,404 @@
+/* A clothbound journal with paper chapter dividers. */
+:root {
+  --ink:#203b2c; --brown:#263a2d; --olive:#294a36; --olive-dark:#173525;
+  --cream:#eee6d5; --white:#fcf6e8; --line:#cbbfa6; --muted:#665f50;
+  --soft:#e1e3cc; --clay:#9c4c32;
+  --paper:url("assets/suede-grain.svg");
+  --book: "Cormorant Garamond", Georgia, serif;
+}
+body {background:var(--cream); color:var(--ink)}
+main {background:linear-gradient(105deg,#e4dac3,#f3ecde 47%,#e7ddc9)}
+header {max-width:1450px;margin:auto;gap:clamp(14px,3vw,48px)}
+.breadcrumb {color:var(--ink);font: bold italic clamp(28px,3vw,44px)/1 Georgia,serif;letter-spacing:-.08em}
+.top-categories button[data-page] {--folder:#c6ccb1;--folder-ink:#243a29;text-transform:none;font-size:12px;letter-spacing:0}
+.top-categories button[data-page="watch"] {--folder:#cf9d80;--folder-ink:#362318}
+.top-categories button[data-page="words"],.top-categories button[data-page="grammar"] {--folder:#ddca9e}
+.top-categories button[data-page="practice"] {--folder:#d8cbd3}
+.top-categories button[data-page].active {--folder:#304c37;--folder-ink:#fff5da;color:var(--folder-ink)}
+#content {max-width:none;padding:clamp(18px,3vw,44px) max(4%,calc((100vw - 1300px)/2)) 95px;
+  background:var(--paper),#eee7d7;background-size:165px;background-blend-mode:soft-light}
+.journal-cover {isolation:isolate;position:relative;display:grid;grid-template-columns:1fr .95fr;
+  align-items:center;gap:6%;padding:clamp(32px,5vw,84px) 7%;border-left:7px solid #536548;
+  background:var(--paper),linear-gradient(90deg,#d2c8ae,#f5eddb 2%,#faf3e4 50%,#eee5d1 54%,#f6efdf 58%);
+  background-blend-mode:soft-light,normal;background-size:155px,100%;box-shadow:0 2px 3px #58452540,0 5px 0 -2px #f4eddd,0 7px 0 -3px #b5a990,0 14px 28px -13px #57442d70}
+.journal-cover::before {content:'';position:absolute;inset:12px;border:1px solid #a7987559;pointer-events:none}
+.cover-label,.index-leaf small {font:600 11px/1.5 Georgia,serif;text-transform:uppercase;letter-spacing:.18em;color:#545e45}
+.cover-label {display:flex;align-items:center;gap:12px}
+.cover-label::before {content:'';width:32px;height:1px;background:#a57747}
+.cover-copy h1 {font:600 clamp(56px,6.6vw,102px)/.91 var(--book);letter-spacing:-.055em;margin:24px 0 30px}
+.cover-copy h1 em {color:#456147;font-weight:500}
+.journal-action,.primary {background:var(--olive);color:#fff8e6;border:1px solid #26402d;border-radius:4px}
+.journal-action {display:inline-flex;align-items:center;gap:26px;padding:12px 19px;font-weight:700;box-shadow:0 2px 3px #3e35252b}
+.journal-action span {font-size:20px}
+.journal-action:hover,.primary:hover {background:var(--olive-dark)}
+.journal-print {isolation:isolate;position:relative;margin:0;padding:4% 4% 5%;transform:rotate(2deg);
+  background:var(--paper),#fff8e8;background-blend-mode:soft-light;box-shadow:0 5px 12px #56452c46}
+.journal-print::before {content:'';position:absolute;z-index:-1;inset:5% -3% -4% 3%;background:var(--paper),#b5b79b;background-blend-mode:soft-light;transform:rotate(-6deg);clip-path:polygon(0 1%,99% 0,100% 98%,97% 99%,69% 98.7%,44% 100%,0 98%)}
+.journal-print::after {content:"";position:absolute;left:48%;top:-6px;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 26%,#fff3c1,#b99352 39%,#72562e 70%,#ba965e);box-shadow:2px 3px 4px #3b321d73}
+.journal-print img {display:block;width:100%;aspect-ratio:1.55;object-fit:cover}
+.journal-print figcaption {background:#fff8e8;padding:14px 10px 6px;display:grid;gap:4px;color:#294332}
+.journal-print figcaption span {font:italic 600 clamp(24px,3vw,39px)/1 var(--book)}
+.journal-print small {font-size:12px;color:#645f50}
+.journal-index {margin-top:42px}
+.journal-index h2,.welcome h1,h2,.index-leaf strong {font-family:var(--book);color:var(--ink)}
+.journal-index h2 {font-size:clamp(30px,3.3vw,48px);letter-spacing:-.04em;margin-bottom:16px}
+.index-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.index-leaf {position:relative;text-align:left;padding:21px 38px 23px 22px;background:var(--paper),#faf3e2;background-blend-mode:soft-light;border:1px solid #d5c9b2;border-top:4px solid #829377;border-radius:2px;box-shadow:1px 3px 6px #56452c1a;color:var(--ink)}
+.index-leaf:nth-child(2){border-top-color:#bd795b}.index-leaf:nth-child(3){border-top-color:#9c8996}
+.index-leaf strong {display:block;font-size:30px;margin:6px 0}.index-leaf>span {font-size:13px;color:#555a4b;line-height:1.6}
+.index-leaf i {position:absolute;right:15px;top:17px;font-size:21px;color:#657358}
+.index-leaf:hover {background-color:#fff9ed;box-shadow:1px 5px 12px #56452c2c}
+.welcome {border-bottom:1px solid var(--line)}.welcome h1 {font-weight:600;line-height:1.05}
+.panel,.card,.grammar-card,dialog {background:var(--paper),var(--white);background-size:190px;background-blend-mode:soft-light;border:1px solid var(--line);border-radius:3px;box-shadow:0 3px 7px #50412c12}
+.panel h2,.card h3 {font-family:var(--book);font-weight:650;font-size:24px}
+.eyebrow,.subtitle,.notice,.link-caption,.subtitle-help,.empty,.vocab-hint {color:var(--muted)}
+.secondary,.upload,.tag,.source-box,.grammar-example,.subtitle-line.current {background:#e2e4d1;color:#374632}
+.source-link,.card button,.text-link {color:var(--olive)}
+.vocabulary-card,.flashcard,.lesson-rule {color:var(--ink);background-color:#e8eada;background-image:repeating-linear-gradient(transparent 0 26px,#63735a18 26px 27px);border:1px solid var(--line);border-radius:3px}
+.vocabulary-card.flipped {background-color:#efe2cd}
+.level-button.active,.practice-modes .active {background:var(--olive);border-color:var(--olive);color:#fff8e9}
+:where(button,input,textarea,a):focus-visible {outline-color:#745480}
+@media(max-width:700px){
+  header {padding-inline:10px;gap:12px}
+  .journal-cover {grid-template-columns:1fr;gap:28px;padding:33px 8% 30px}
+  .cover-copy h1 {font-size:clamp(52px,11vw,72px);margin:18px 0}
+  .journal-print {width:min(90%,375px);justify-self:center}
+  .index-grid {grid-template-columns:1fr;gap:12px}.journal-index {margin-top:28px}
+}
+
+/* Layered paper, botanical specimens and brass details. */
+.journal-cover {margin-top:16px}
+.journal-cover::after {
+  content:'';position:absolute;z-index:-1;inset:12px -10px -12px 12px;
+  background:var(--paper),#c2c9ac;background-blend-mode:soft-light;
+  transform:rotate(.7deg);box-shadow:0 3px 8px #50412c28;
+}
+.cover-copy {position:relative;z-index:1}
+.cover-copy::after {
+  content:'';position:absolute;right:5%;bottom:-60px;width:clamp(115px,15vw,210px);
+  height:clamp(115px,15vw,210px);background:url('assets/journal-botanical.png') center/contain no-repeat;
+  transform:rotate(-30deg);pointer-events:none;opacity:.85;
+}
+.journal-print::before {background-color:#b9c3aa}
+.journal-index {position:relative;padding:28px 26px 30px;background:var(--paper),#e2dfca;background-blend-mode:soft-light;
+ box-shadow:0 4px 12px #50412c20;border:1px solid #cbc5aa}
+.journal-index::before,.journal-index::after {
+ content:'';position:absolute;top:10px;width:12px;height:12px;border-radius:50%;
+ background:radial-gradient(circle at 32% 25%,#fff0bd,#aa874d 43%,#654c29 75%);
+ box-shadow:1px 2px 3px #51442d80
+}
+.journal-index::before {left:12px}.journal-index::after {right:12px}
+.journal-heading {display:flex;align-items:end;justify-content:space-between;gap:12px}
+.journal-heading span {font:italic 17px var(--book);color:#5d7058;margin-bottom:20px}
+.index-leaf {min-height:180px;padding-top:25px}
+.index-leaf::before {content:'';position:absolute;top:9px;left:50%;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 25%,#ffe8ae,#a37e44 50%,#6a502d);box-shadow:1px 2px 3px #51442d66}
+.index-leaf:nth-child(2) {transform:rotate(.6deg)}
+.index-leaf:nth-child(3) {transform:rotate(-.5deg)}
+.index-leaf:hover {transform:translateY(-3px)}
+@media(max-width:700px) {
+ .journal-cover {margin-top:8px}.cover-copy::after {right:0;bottom:-45px;width:120px;height:120px;opacity:.55}
+ .journal-index {padding:24px 15px}.journal-heading {display:block}.journal-heading span {display:block;margin:-10px 0 17px}
+ .index-leaf {min-height:150px}.index-leaf:nth-child(n) {transform:none}
+}
+
+/* Sketchbook spread */
+#content {background-color:#e9dfcb}
+.journal-cover {
+  background-image:var(--paper),linear-gradient(90deg,#f9f1df 0%,#fff9ec 48%,#e0d4bc 50%,#f8f0df 52%,#fff8e9 100%);
+  border-left:9px solid #284733;
+  box-shadow:0 3px 4px #55452d33,0 8px 0 -3px #fff8e8,0 11px 0 -4px #aa9d82,0 20px 28px -17px #56452c80;
+}
+.journal-cover::after {inset:auto -12px -13px 15px;height:85%;background:var(--paper),#c0785c;background-blend-mode:soft-light;z-index:-1;transform:rotate(.8deg)}
+.journal-cover::before {inset:14px;border:1px solid #bba98566}
+.cover-copy {padding-bottom:38px}
+.cover-copy::before {content:'';position:absolute;left:-9%;top:-20px;bottom:0;border-left:1px solid #c57f6e70}
+.cover-copy h1 em {color:#b55c3b}
+.cover-copy::after {right:-1%;bottom:-50px;opacity:.72}
+.cover-action-row {display:flex;align-items:center;gap:26px}
+.hand-note,.collage-label {font:italic 600 18px/1.05 var(--book);color:#9e4f37}
+.hand-note {display:block;position:relative;transform:rotate(-5deg)}
+.hand-note i {font:normal 24px Georgia;display:block;margin-left:-14px}
+.collage {position:relative;padding:15px 12px 24px}
+.collage::before {content:'';position:absolute;inset:8% 2% 2% 7%;background:var(--paper),#b75f43;background-blend-mode:soft-light;transform:rotate(-6deg);box-shadow:0 4px 8px #57422e33}
+.journal-print::before {inset:5% -5% -5% 2%;background-color:#a9b69b;transform:rotate(-5deg)}
+.collage-label {position:absolute;z-index:2;top:-25px;left:-18px;transform:rotate(-7deg);background:#f9f0d9;padding:5px 9px;box-shadow:0 2px 3px #5e4d3333}
+.collage-label i {font:normal 21px Georgia;color:#97513b}
+.collage-stamp {position:absolute;z-index:2;right:-8px;bottom:-13px;width:74px;height:74px;display:grid;place-content:center;text-align:center;border:1px dashed #7b8b73;border-radius:50%;font:600 9px/1.5 Georgia;letter-spacing:.13em;color:#435b43;transform:rotate(-13deg);background:#f8f0de}
+.journal-index {background:var(--paper),#ede2ce;background-blend-mode:soft-light;border-color:#cbbb9d}
+.journal-heading {border-bottom:1px solid #b6a78e;margin-bottom:24px}
+.index-grid {gap:clamp(18px,3vw,40px)}
+.index-leaf {background-color:#fff9ed;box-shadow:0 4px 10px #56452c29;overflow:visible}
+.index-leaf:nth-child(2) {background-color:#f8e4d6}
+.index-leaf:nth-child(3) {background-color:#e4e9dc}
+.index-leaf:not(:last-child)::after {content:'›';position:absolute;right:-32px;top:50%;width:26px;border-top:2px dashed #8a9077;color:#62735a;font:25px/0 Georgia;text-align:right}
+.index-leaf small {color:#86543c}
+@media(max-width:700px) {
+ .journal-cover {padding-bottom:42px}
+ .cover-copy {padding-bottom:10px}
+ .cover-copy::after {right:-5%;bottom:-30px}
+ .cover-action-row {gap:13px}
+ .hand-note {font-size:15px}
+ .collage {margin-top:14px;padding:12px 10px 24px}
+ .collage-label {left:0;top:-19px}
+ .collage-stamp {width:56px;height:56px;font-size:7px;right:0}
+ .index-leaf:not(:last-child)::after {display:none}
+}
+.journal-cover::after {display:none}
+.journal-cover {box-shadow:8px 8px 0 #c0785c,0 12px 0 -3px #fff8e8,0 18px 25px -13px #56452c80}
+@media(max-width:700px){.journal-cover {box-shadow:4px 5px 0 #c0785c,0 12px 20px -12px #56452c80}.collage {min-width:0;width:100%}.journal-print {width:100%}}
+
+/* Fibrous paper and softly irregular edges give the collage depth. */
+.journal-cover {
+  background-image:
+    var(--paper),
+    repeating-linear-gradient(0deg,transparent 0 3px,#8f7a5a08 4px,transparent 5px),
+    linear-gradient(90deg,#f3e7d0 0%,#fffaf0 45%,#c9b99d 49.9%,#f0e5d1 50.3%,#fff9ed 54%,#f8eedc 100%);
+  background-size:190px,auto,auto;
+  background-blend-mode:soft-light,multiply,normal;
+}
+.journal-cover::before {
+  inset:10px 12px 12px;
+  border-color:#aa98764d;
+  box-shadow:inset 0 0 24px #a88d6030, inset 0 -3px 4px #a88d6020;
+}
+.collage::before,.journal-print::before {
+  clip-path:polygon(0.5% 1%,4% .6%,8% 1%,12% .5%,17% .8%,22% .3%,27% .9%,32% .4%,38% .9%,44% .4%,50% .8%,56% .3%,62% .8%,68% .4%,74% .9%,80% .3%,86% .8%,92% .4%,99% 1%,99.6% 6%,99.2% 12%,99.7% 19%,99.2% 26%,99.7% 33%,99.3% 40%,99.7% 48%,99.3% 55%,99.8% 62%,99.2% 69%,99.7% 77%,99.2% 84%,99.7% 92%,99% 99%,93% 99.5%,86% 99.1%,79% 99.6%,72% 99.2%,65% 99.7%,58% 99.1%,51% 99.7%,44% 99.2%,37% 99.7%,30% 99.1%,23% 99.6%,16% 99.2%,9% 99.7%,1% 99%,.4% 92%,.8% 85%,.3% 78%,.8% 71%,.4% 64%,.8% 57%,.3% 50%,.8% 43%,.3% 36%,.8% 29%,.3% 22%,.8% 15%,.4% 8%);
+}
+.collage::before {
+  background-image:var(--paper),linear-gradient(125deg,#d28d70,#ad583f 65%,#934a36);
+  box-shadow:0 6px 12px #4c342e45;
+}
+.journal-print {
+  background-image:var(--paper),linear-gradient(130deg,#fffaf0,#f6ead4);
+  box-shadow:1px 3px 4px #5c48352b,5px 12px 18px #46352240;
+}
+.journal-print figcaption {background:transparent}
+.journal-print img {box-shadow:inset 0 0 0 1px #58452b45,0 1px 2px #58452b33}
+.index-leaf {
+  background-image:var(--paper),repeating-linear-gradient(0deg,transparent 0 27px,#60745a18 28px,transparent 29px);
+  background-size:160px,auto;
+  background-blend-mode:soft-light,multiply;
+  box-shadow:1px 2px 3px #56452c24,3px 8px 12px #56452c24;
+  border-radius:1px 3px 2px 1px;
+}
+
+/* Little paper snippets and stationery. */
+.paper-clip {
+  position:absolute;z-index:4;right:13%;top:-9px;width:19px;height:53px;
+  border:2px solid #8a795f;border-radius:12px;transform:rotate(22deg);
+  box-shadow:1px 2px 2px #58452c80,inset 1px 0 #f7e8c8;
+}
+.paper-clip::after {
+  content:'';position:absolute;top:5px;left:4px;width:7px;height:35px;
+  border:2px solid #a7987d;border-top-color:transparent;border-radius:7px;
+}
+.word-scraps {
+  display:flex;align-items:center;justify-content:center;flex-wrap:wrap;
+  gap:14px 20px;margin:32px 0 4px;padding:12px 10px;
+}
+.scrap-intro {font:italic 600 19px var(--book);color:#78543c;margin-right:8px}
+.scrap {
+  position:relative;display:inline-flex;align-items:baseline;gap:8px;
+  padding:7px 12px;color:#294532;background:var(--paper),#f9f2e3;
+  background-size:150px;background-blend-mode:soft-light;
+  box-shadow:1px 3px 4px #55452d38;transform:rotate(-2deg);
+  clip-path:polygon(1% 3%,12% 1%,24% 3%,38% 1%,53% 3%,67% 1%,82% 3%,99% 1%,100% 94%,89% 98%,75% 96%,61% 99%,48% 97%,34% 99%,21% 96%,8% 99%,0 96%);
+}
+.scrap:nth-of-type(3) {background-color:#b7c8ab;transform:rotate(2deg)}
+.scrap:nth-of-type(4) {background-color:#d6ad92;transform:rotate(-1deg)}
+.scrap:nth-of-type(5) {background-color:#d8dfca;transform:rotate(2deg)}
+.scrap b {font:italic 600 17px var(--book)}
+.scrap small {font-size:10px;color:#425744}
+.journal-index {margin-top:22px}
+.index-leaf:first-child::before {
+  width:24px;height:9px;top:-7px;left:26%;border-radius:1px;
+  background:#ddc8a9b5;box-shadow:none;transform:rotate(-9deg)
+}
+@media(max-width:700px) {
+  .word-scraps {justify-content:flex-start;gap:10px;margin:24px 0 0;padding:4px}
+  .scrap-intro {width:100%;margin:0}
+  .scrap {padding:6px 9px}.scrap b {font-size:16px}
+}
+
+/* Dashed connectors between the journal cards. */
+@media (min-width:701px) {
+  .index-leaf:not(:last-child)::after {
+    content:'';
+    top:50%;
+    right:calc(-1 * clamp(18px,3vw,40px) + 6px);
+    width:calc(clamp(18px,3vw,40px) - 12px);
+    height:8px;
+    border:0;
+    background:
+      linear-gradient(45deg,transparent 42%,#6a7b61 44% 56%,transparent 58%) right top / 8px 4px no-repeat,
+      linear-gradient(-45deg,transparent 42%,#6a7b61 44% 56%,transparent 58%) right bottom / 8px 4px no-repeat,
+      repeating-linear-gradient(to right,#849277 0 4px,transparent 4px 7px) left center / calc(100% - 5px) 1px no-repeat;
+    transform:translateY(-50%);
+    pointer-events:none;
+  }
+}
+.top-categories button[data-page="sheets"] {--folder:#b4c7b2;--folder-ink:#243a29}
+.sheet-collection {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:22px;align-items:start}
+.study-sheet {background:var(--paper),#f9f2e4;background-blend-mode:soft-light;border:1px solid #d1c4aa;padding:20px;box-shadow:2px 5px 12px #50412c20}
+.sheet-heading {background:#31543d;color:#fff9eb;padding:19px 20px;margin-bottom:12px}
+.study-sheet:nth-child(2) .sheet-heading {background:#769185}
+.study-sheet:nth-child(3) .sheet-heading {background:#a96148}
+.sheet-heading h2 {font:600 30px/1 var(--book);color:inherit;margin:0}
+.sheet-heading p {font-size:12px;margin:8px 0 0;color:inherit}
+.sheet-items {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.sheet-item {background:#fffaf0;border:1px solid #e0d5c1;padding:13px;min-width:0}
+.sheet-item h3 {font:600 23px/1 var(--book);color:#365440;margin:0 0 7px;overflow-wrap:anywhere}
+.sheet-item b {color:#925039;font-size:12px}.sheet-item p {font-size:13px;line-height:1.45;margin:14px 0 4px;color:#263a2d}
+.sheet-item small {font-size:11px;line-height:1.45;color:#655f53}
+.album {max-width:1120px;margin:35px auto}
+.album-tabs {display:flex;gap:6px;overflow-x:auto;padding:8px 8px 0}
+.album-tabs button {flex:none;border:0;background:#c5cfb6;color:#304735;padding:11px 18px;border-radius:8px 8px 0 0;font-weight:700}
+.album-tabs button:nth-child(2) {background:#d7c7ad}.album-tabs button:nth-child(3){background:#d9ad98}
+.album-tabs button.active {background:#34553d;color:#fff9ec}
+.album-spread {display:grid;grid-template-columns:0.8fr 1.2fr;background:var(--paper),#f9f2e4;background-blend-mode:soft-light;box-shadow:0 6px 20px #59462e30;border-left:9px solid #34553d}
+.album-cover {padding:clamp(30px,5vw,70px);border-right:1px solid #cabda3;background:linear-gradient(90deg,transparent 90%,#aa96752b)}
+.album-cover span {font:600 10px Georgia;letter-spacing:.2em;color:#728069}
+.album-cover h2 {font:600 clamp(38px,5vw,65px)/.95 var(--book);margin:35px 0 18px}
+.album-cover h2 em {color:#b25e42;font-weight:500}
+.album-cover p {color:#5d6452;font-size:13px;line-height:1.6}
+.album .study-sheet {border:0;box-shadow:none;background:transparent;padding:clamp(20px,3vw,40px)}
+.album-controls {display:flex;justify-content:space-between;align-items:center;margin-top:22px;color:#66715c;font-size:12px}
+.album-controls button {border:1px solid #aeb9a3;background:#f8f2e6;color:#31543d;padding:8px 14px;cursor:pointer}
+.album-controls button:disabled {opacity:.4;cursor:default}
+@media(max-width:700px){.album-spread{grid-template-columns:1fr}.album-cover{border-right:0;border-bottom:1px solid #cabda3;padding:25px}.album-cover h2{margin:12px 0;font-size:40px}.album .study-sheet{padding:18px}}
+.object-stamp {display:block;float:right;width:80px;height:80px;margin:0 0 8px 10px;border:6px dotted #eee4cf;background-image:url('assets/winter-objects.png');background-size:400% 300%;background-position:calc(var(--column) * 100% / 3) calc(var(--row) * 50%);background-repeat:no-repeat;box-shadow:1px 3px 4px #57442c35}
+.sheet-item::after {content:"";display:block;clear:both}
+@media(max-width:480px){.object-stamp{float:none;margin:0 0 10px;width:75px;height:75px}.sheet-item{padding:10px}}
+.sheet-heading {display:flex;align-items:center;justify-content:space-between;gap:14px}
+.topic-stamp {flex:none;width:92px;height:92px;border:6px dotted #f7eedb;background-image:url('assets/topic-stamps.png');background-size:300% 200%;background-position:calc(var(--column) * 50%) calc(var(--row) * 100%);box-shadow:2px 3px 4px #24372d50}
+@media(max-width:480px){.topic-stamp{width:70px;height:70px}.sheet-heading h2{font-size:25px}}
+.source-album {max-width:1120px;margin:40px auto;padding:24px;background:var(--paper),#f8f1e2;background-blend-mode:soft-light;border:1px solid #d5c7ac}
+.source-album h2 {font:600 36px var(--book);margin:0}.source-album p {color:#5d6452;font-size:13px}
+.source-album img {display:block;width:min(100%,520px);height:auto;padding:10px;background:#fff9ed;box-shadow:2px 4px 10px #56452c30}
+.source-album a {color:#31543d}
+.sheet-term {border:0;background:transparent;padding:0;color:#31543d;font:inherit;text-align:left;text-decoration:underline;text-decoration-color:#9bb49a;text-underline-offset:4px;cursor:pointer}
+.sheet-term:hover {color:#9c4c32}
+.source-terms {display:flex;flex-wrap:wrap;gap:12px;margin:18px 0 28px}
+.source-terms .sheet-term {padding:8px 12px;background:#e4e9dc;border:1px solid #c8d3bd;font-size:14px}
+.source-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px;margin:14px 0}
+.source-grid img {width:100%;height:auto}.source-album h3 {font:600 27px var(--book);margin-top:28px}
+.source-image {position:relative;align-self:start}.source-image img {display:block;width:100%;padding:0}
+.source-hotspot {position:absolute;left:calc(3% + var(--column)*47%);top:calc(var(--top) + var(--row)*var(--step));width:45%;height:var(--height);background:transparent;border:0;cursor:pointer}
+.source-hotspot:hover,.source-hotspot:focus-visible {background:#fff5;border:2px solid #33543f;border-radius:6px}
+.source-enlarge {display:inline-block;margin:7px 0 0;font-size:12px}
+
+/* The original study guides sit alongside the interactive cards. */
+.skyeng-library { margin-top: 24px; }
+.skyeng-files { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 230px),1fr)); gap: 12px; margin-top: 20px; }
+.skyeng-files a { display: flex; flex-direction: column; gap: 12px; padding: 18px; color: #193d2d; background: #f7f1e4; border: 1px solid #c9c4a8; text-decoration: none; font-weight: 600; }
+.skyeng-files a:hover, .skyeng-files a:focus-visible { background: #e6ecdc; outline: 2px solid #315c43; outline-offset: 2px; }
+.skyeng-files span { color: #805640; font-size: .85em; font-weight: 400; }
+
+/* Notebook details inspired by the Web Style Lab reference board. */
+:root { --ink:#19392a; --olive:#214c36; --olive-dark:#143827; --cream:#ede5d6; --clay:#ad6249; }
+#content { background-color:#f1eadc; }
+.journal-cover { border-left-color:#284d36; box-shadow:0 4px 12px #3f33232b,0 12px 0 -7px #cfc3a9,0 21px 0 -14px #b1bca6,0 25px 28px -19px #51443177; }
+.cover-copy h1 { color:#173829; }
+.journal-action,.primary { border-radius:3px; background:#214a34; box-shadow:0 3px 0 #173a28,0 6px 12px #3b39252b; }
+.journal-action:hover,.primary:hover { transform:translateY(-1px); }
+.journal-heading { border-bottom:1px solid #9fa991; padding-bottom:12px; }
+.index-grid { gap:clamp(22px,3vw,40px); }
+.index-leaf { isolation:isolate; overflow:visible; border-top:1px solid #d5c9b2; background-color:#f9f3e5; box-shadow:0 3px 7px #4e412b24,0 9px 0 -5px #c1cbb2; }
+.index-leaf:nth-child(3n+2) { background-color:#f5e4d7; box-shadow:0 3px 7px #4e412b24,0 9px 0 -5px #be8066; }
+.index-leaf:nth-child(3n) { background-color:#ebecdf; box-shadow:0 3px 7px #4e412b24,0 9px 0 -5px #b2a1ad; }
+.index-leaf::before { content:''; position:absolute; width:12px; height:12px; top:-7px; left:calc(50% - 6px); border-radius:50%; background:radial-gradient(circle at 30% 25%,#fff5cf,#caa65a 38%,#76572a 78%); box-shadow:1px 2px 3px #46372177; }
+.index-leaf small { color:#60735c; letter-spacing:.16em; }
+.index-leaf strong { color:#193b2b; }
+.index-leaf i { width:27px; height:27px; display:grid; place-items:center; border:1px solid #91a18c; border-radius:50%; font-style:normal; }
+.index-leaf:hover { transform:translateY(-3px); transition:transform .22s ease, box-shadow .22s ease; }
+.panel,.study-sheet,.source-album { box-shadow:0 3px 10px #50412c18,0 12px 0 -8px #d5c7aa; }
+.vocabulary-card,.flashcard { background-color:#e4e9dc; box-shadow:inset 0 0 0 8px #f7f2e65c,0 4px 10px #4a48311a; }
+@media (prefers-reduced-motion:reduce) { .index-leaf:hover,.journal-action:hover,.primary:hover { transform:none; transition:none; } }
+
+/* Editorial scrapbook inspired by the reference collection. */
+.reference-home { max-width:1250px; margin:0 auto; position:relative; padding:24px 14px 40px; }
+.reference-home::before,.reference-home::after { content:''; position:absolute; width:150px; height:230px; background:url('assets/journal-botanical.png') center/contain no-repeat; opacity:.72; pointer-events:none; z-index:0; }
+.reference-home::before { top:90px; left:-48px; transform:rotate(-25deg); }
+.reference-home::after { right:-45px; bottom:40px; transform:rotate(155deg); }
+.reference-intro { text-align:center; position:relative; z-index:1; padding:5px 15px 34px; }
+.reference-kicker,.reference-signature,.reference-foot,.reference-label,.reference-note small,.reference-rule small { font:700 11px/1.3 Georgia,serif; letter-spacing:.19em; text-transform:uppercase; }
+.reference-kicker { color:#687962; }
+.reference-intro h1 { margin:22px auto 16px; max-width:1000px; font:600 clamp(54px,7vw,100px)/.93 var(--book); letter-spacing:-.055em; color:#173829; }
+.reference-intro h1 em { font-weight:500; color:#214734; }
+.reference-intro p { font-size:15px; color:#596453; margin:0; }
+.reference-flourish { display:block; margin-top:23px; color:#a7804e; }
+.reference-grid { position:relative; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:34px 46px; z-index:1; }
+.reference-grid::before,.reference-grid::after { content:''; position:absolute; z-index:-1; pointer-events:none; }
+.reference-grid::before { left:50%; top:1%; bottom:1%; border-left:1px dashed #7b8b73; }
+.reference-grid::after { left:0; right:0; top:50%; border-top:1px dashed #7b8b73; }
+.reference-sheet { position:relative; min-width:0; padding:30px clamp(23px,3vw,40px) 25px; background:var(--paper),#f9f3e7; background-size:150px; background-blend-mode:soft-light; border:1px solid #d5c7ac; box-shadow:0 6px 15px #50412d2c, 0 2px 0 #fef9ed; }
+.reference-sheet::before { content:''; position:absolute; z-index:-1; inset:10px -8px -8px 8px; background:#a5b29a; transform:rotate(1.5deg); box-shadow:0 4px 7px #3d3a2a27; }
+.reference-words::before { background:#bc795d; transform:rotate(-1.5deg); }
+.reference-practice::before { background:#b3aaa4; transform:rotate(-1.5deg); }
+.reference-grammar::before { background:#a6b397; }
+.reference-pin { position:absolute; left:calc(50% - 9px); top:-10px; width:18px; height:18px; border-radius:50%; background:radial-gradient(circle at 30% 25%,#fff5ce,#d1ad66 38%,#76562d 78%); box-shadow:2px 3px 4px #46372188; }
+.reference-label { text-align:center; border-bottom:1px solid #b6c0a9; padding:3px 0 16px; color:#284b37; }
+.reference-label span { display:inline-grid; place-items:center; width:26px; height:26px; margin-right:8px; border-radius:50%; background:#294c37; color:#fff9eb; letter-spacing:0; }
+.reference-card-body { display:grid; grid-template-columns:1fr .74fr; align-items:center; gap:18px; min-height:242px; padding:20px 0; }
+.reference-card-body h2 { margin:0 0 12px; font:600 clamp(30px,3vw,45px)/.94 var(--book); letter-spacing:-.035em; color:#173829; }
+.reference-card-body h2 em { font-weight:500; color:#9e5842; }
+.reference-card-body p { font-size:14px; line-height:1.55; color:#535e4f; margin:0 0 20px; }
+.reference-action,.reference-bottom button { border:1px solid #1e4530; background:#244f38; color:#fffaf0; padding:13px 15px; border-radius:2px; font-size:12px; font-weight:700; cursor:pointer; box-shadow:0 3px 0 #173a28,0 6px 10px #3d35262b; }
+.reference-action span,.reference-bottom button span { margin-left:12px; }
+.reference-action:hover,.reference-bottom button:hover { background:#173b29; }
+.reference-photo { position:relative; margin:0; padding:8px; background:#fff9ed; transform:rotate(3deg); box-shadow:0 4px 11px #57442e38; }
+.reference-photo img { width:100%; display:block; aspect-ratio:1.05; object-fit:cover; }
+.reference-photo figcaption { font:italic 13px var(--book); color:#46614d; padding:7px 3px 1px; }
+.reference-note,.reference-rule { position:relative; padding:22px; background:#e4e9dc; border:1px solid #c4cfb9; box-shadow:3px 5px 9px #54463122; transform:rotate(3deg); }
+.reference-note strong,.reference-note span,.reference-rule strong,.reference-rule span { display:block; }
+.reference-note small,.reference-rule small { color:#71826b; font-size:9px; }
+.reference-note strong { margin:23px 0 5px; font:italic 600 clamp(26px,3vw,38px) var(--book); }
+.reference-note span { color:#8d5941; font-size:13px; }
+.reference-note i { position:absolute; right:12px; top:10px; color:#af7754; }
+.reference-steps { display:flex; align-items:center; justify-content:center; gap:5px; }
+.reference-steps span { width:56px; height:56px; border-radius:50%; display:grid; place-content:center; text-align:center; background:#a9bca6; color:#244b36; font:700 11px Georgia,serif; }
+.reference-steps span:nth-of-type(2) { background:#d8aa95; }.reference-steps span:nth-of-type(3) { background:#c7b9c9; }
+.reference-steps b { font:11px Arial,sans-serif; }.reference-steps i { color:#4d6852; font-style:normal; }
+.reference-rule { background:#efe5cf; transform:rotate(-3deg); }.reference-rule strong { font:600 26px/1.1 var(--book); padding:15px 0; }.reference-rule span { color:#b2694b; }
+.reference-foot { display:flex; justify-content:space-between; border-top:1px solid #b9c2ad; padding-top:13px; color:#6d7f68; font-size:9px; }
+.reference-bottom { display:flex; justify-content:center; align-items:center; gap:16px; margin:48px auto 22px; color:#a6824d; }.reference-bottom button { min-width:min(100%,360px); padding:16px 20px; font:700 14px Georgia,serif; letter-spacing:.06em; }
+.reference-signature { text-align:center; color:#5f715a; font-size:10px; }
+@media(max-width:850px) { .reference-grid { gap:28px 22px; }.reference-card-body { grid-template-columns:1fr; }.reference-photo,.reference-note,.reference-rule { max-width:190px; }.reference-steps { justify-content:flex-start; } }
+@media(max-width:650px) { .reference-home { padding:12px 0 32px; }.reference-home::before,.reference-home::after { width:90px; height:130px; }.reference-home::before { left:-16px; }.reference-home::after { right:-12px; }.reference-intro h1 { font-size:clamp(48px,11vw,70px); }.reference-grid { grid-template-columns:1fr; gap:26px; }.reference-grid::before,.reference-grid::after { display:none; }.reference-sheet { padding:24px; }.reference-card-body { grid-template-columns:1fr .65fr; min-height:0; }.reference-card-body h2 { font-size:34px; }.reference-card-body p { font-size:13px; }.reference-steps { flex-wrap:wrap; }.reference-steps span { width:42px;height:42px; }.reference-steps b { font-size:9px; } }
+@media(max-width:390px) { .reference-card-body { grid-template-columns:1fr; }.reference-photo,.reference-note,.reference-rule { max-width:150px; }.reference-bottom { gap:8px; }.reference-bottom button { min-width:0; } }
+.reference-home { overflow:clip; }
+
+/* Browsable vocabulary collections. */
+.vocab-collections { margin-bottom:24px; }
+.vocab-collections h2 { margin:8px 0; font:600 38px/1 var(--book); }
+.vocab-collections > p { color:var(--muted); line-height:1.55; }
+.vocab-collection-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr)); gap:14px; margin-top:22px; }
+.vocab-collection { position:relative; min-height:110px; text-align:left; padding:18px 40px 18px 18px; border:1px solid #c8c9b3; background:var(--paper),#eef0e2; background-blend-mode:soft-light; color:#1e402e; cursor:pointer; box-shadow:2px 4px 8px #4e412b1a; }
+.vocab-collection:nth-child(3n+2) { background-color:#f6e5d8; }.vocab-collection:nth-child(3n) { background-color:#eee9d9; }
+.vocab-collection span,.vocab-collection small { display:block; }.vocab-collection span { font:600 24px/1.05 var(--book); overflow-wrap:anywhere; }.vocab-collection small { margin-top:10px; font-size:11px; color:#5f6d5b; }.vocab-collection i { position:absolute; right:14px; top:14px; font-style:normal; }
+.vocab-collection:hover { outline:2px solid #779075; outline-offset:2px; }
+.vocab-list-toolbar { display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; margin-bottom:24px; }
+.vocab-search-label { display:block; color:#5c6e59; font-size:12px; font-weight:700; margin-bottom:8px; }
+#vocab-list-search { display:block; width:100%; max-width:540px; padding:13px 15px; border:1px solid #b9c3aa; background:#fffaf0; color:#193b2b; }
+.vocab-list-count { color:#65715d; font-size:12px; margin:18px 0; }
+.vocab-list-entries { display:grid; gap:9px; }
+.vocab-list-entry { display:flex; justify-content:space-between; align-items:center; gap:16px; padding:16px 18px; border:1px solid #d5c9b2; background:#fbf6ea; }
+.vocab-list-entry[hidden] { display:none; }.vocab-list-entry strong { font:600 25px/1.1 var(--book); color:#244d37; overflow-wrap:anywhere; }.vocab-list-entry p { margin:5px 0 0; color:#72513f; line-height:1.4; }.vocab-list-entry small { display:block; margin-top:7px; color:#666e5c; }.vocab-list-entry button { flex:none; }
+@media(max-width:600px) { .vocab-list-entry { align-items:flex-start; flex-direction:column; }.vocab-list-entry button { align-self:flex-start; }.vocab-collections h2 { font-size:32px; } }
+
+/* Illustrated landscape across chapter headers. */
+.welcome { position:relative; isolation:isolate; display:flex; align-items:flex-end; min-height:270px; margin:0 0 30px; padding:clamp(28px,4vw,54px); overflow:hidden; border:1px solid #5d6753; background:#344739 url('assets/chapter-landscape.png') center 53% / cover no-repeat; box-shadow:0 5px 16px #403b2c2e; }
+.welcome::before { content:''; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg,rgba(18,37,29,.92) 0%,rgba(25,44,34,.84) 37%,rgba(31,47,38,.22) 75%,rgba(31,47,38,.12)); pointer-events:none; }
+.welcome > div { max-width:min(760px,85%); }
+.welcome h1 { margin:13px 0 12px; color:#fff9eb; text-shadow:0 2px 6px #172a2070; font-size:clamp(43px,5vw,75px); overflow-wrap:anywhere; }
+.welcome .eyebrow { color:#f0dcbd; letter-spacing:.16em; }
+.welcome .subtitle { color:#f7f0e2; line-height:1.55; margin:0; max-width:650px; }
+@media(max-width:700px) { .welcome { min-height:225px; padding:26px 22px; background-position:65% center; }.welcome::before { background:linear-gradient(90deg,rgba(18,37,29,.92),rgba(25,44,34,.65) 70%,rgba(25,44,34,.35)); }.welcome > div { max-width:100%; }.welcome h1 { font-size:clamp(39px,9vw,57px); }.welcome .subtitle { font-size:13px; } }
+
+/* Thematic self-study lessons. */
+.top-categories button[data-page="lessons"] { --folder:#b9c9ad;--folder-ink:#243a29; }
+.lesson-topic-grid { display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:18px; }
+.lesson-topic-card { text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-width:0;padding:24px;color:#234632;border:1px solid #c9c5ad;background:var(--paper),#f8f2e5;background-blend-mode:soft-light;box-shadow:0 4px 10px #51442c24;cursor:pointer; }
+.lesson-topic-card:nth-child(even) { background-color:#e8eddf; }.lesson-topic-card:hover { outline:2px solid #779075;outline-offset:2px; }
+.lesson-topic-card small { font-size:11px;letter-spacing:.1em;color:#6b7c63; }.lesson-topic-card strong { font:600 30px/1 var(--book); }.lesson-topic-card>span:not(.topic-stamp) { font-size:13px;line-height:1.55;color:#5a6253; }.lesson-topic-card b { margin-top:auto;color:#8f533e;font-size:12px; }
+.thematic-lesson>p { line-height:1.7; }.thematic-words { display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:20px 0 35px; }.thematic-words article { border:1px solid #d5c9b2;background:#fcf8ed;padding:18px; }.thematic-words .sheet-term { font:600 25px/1.1 var(--book); }.thematic-words strong { display:block;margin-top:8px;color:#97543e;font-size:13px; }.thematic-words p { margin:15px 0 0;line-height:1.5;font-size:13px; }.thematic-exercise { padding:24px;background:#e8ede0;border:1px solid #b9c6af; }.thematic-exercise h2 { font-size:26px;line-height:1.2; }

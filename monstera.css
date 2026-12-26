@@ -1,0 +1,22 @@
+.sp-heading{display:flex;align-items:center;justify-content:space-between;container-type:inline-size}
+.folio .sp-heading #home-title{font-size:clamp(27px,10.4cqw,65px)}
+.folio .sp-heading .sprout:not(.primary){padding:0;margin:6px 0 9px;width:28%;flex:none;display:grid;justify-items:center;align-content:center;gap:0;background:none;color:#6b3241;box-shadow:none;border:0;cursor:pointer;line-height:1}
+.sprout svg{width:100%;overflow:visible;filter:drop-shadow(1px 3px 2px #60362020)}
+.sprout span{font:600 12px system-ui;color:#375a70;border-bottom:1px dashed #769aaa}
+.sp-grow,.sp-sway{transform-origin:85px 125px}
+.sp-grow{transform:scale(var(--size));transition:transform 1.2s,filter 1s}
+.sp-sway{animation:sp-wave 5s ease-in-out infinite alternate}
+.sp-bloom{animation:sp-turn 3.2s ease-in-out infinite alternate}
+.sprout[data-dry="1"] .sp-grow{transform:rotate(-18deg) scale(var(--size),.65);filter:saturate(.6)}
+.sprout:is([data-dry="2"],[data-dry="3"]) .sp-grow{transform:rotate(-33deg) scale(.72,.49);filter:saturate(.32) sepia(.5)}
+.sprout:not([data-dry="0"]) span{color:#9e3446}
+.sp-can,.sp-drop{opacity:0}
+.sp-can{transform-origin:140px 35px}
+.watering .sp-can{animation:sp-pour 1.85s both}
+.watering .sp-drop{animation:sp-rain .84s var(--delay) both}
+.sprout:hover .sp-bloom{animation-duration:1s}
+@keyframes sp-wave{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+@keyframes sp-turn{to{transform:rotate(-12deg) translateY(-4px)}}
+@keyframes sp-pour{20%,80%{opacity:1;transform:rotate(-19deg)}}
+@keyframes sp-rain{20%{opacity:1}90%{opacity:1;transform:translate(-9px,84px)}100%{opacity:0;transform:translate(-10px,90px)}}
+@media(prefers-reduced-motion:reduce){.sprout *{animation:none!important;transition:none!important}.watering .sp-can{opacity:1}}

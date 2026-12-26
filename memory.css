@@ -1,0 +1,122 @@
+.mem-bar, .mem-note, .mem-sheets, .mem-dialog {
+  color: #482d26;
+  border: 1px solid #d6c3b4;
+  border-radius: 20px;
+  padding: clamp(16px, 2.4vw, 32px);
+  background: #fffbf6;
+  margin: 20px 0;
+  overflow-wrap: anywhere;
+  box-shadow: 0 6px 16px #5837290b;
+}
+.mem-bar, .mem-actions, .mem-example > div {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:12px;
+  justify-content:space-between;
+}
+.mem-bar, .mem-note {
+  background: linear-gradient(110deg,#e1f1fb,#f0f7fa);
+  border-color:#bbd4e5;
+  border-left:6px solid #78304a;
+}
+.mem-bar > div {flex:1 1 270px}
+:is(.mem-note,.mem-bar,.mem-dialog) small {
+  color:#6b2840;
+  font:700 12px/1.5 system-ui;
+  letter-spacing:.12em;
+}
+:is(.mem-bar,.mem-note,.mem-dialog) :is(h3,h2) {
+  font:600 clamp(24px,2.4vw,34px)/1.14 Georgia,serif;
+  color:#67233a;
+  margin:8px 0;
+  letter-spacing:-.02em;
+}
+:is(.mem-bar,.mem-note,.mem-dialog) p, .mem-dialog label {
+  color:#49332e;
+  font: 16px/1.55 system-ui;
+  margin:6px 0;
+}
+.mem-pair {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:16px;margin:20px 0}
+.mem-example {
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  background:#fffdf7;
+  padding:16px;
+  border:1px solid #e8dbca;
+  border-radius:14px;
+}
+.mem-example strong,.mem-prompt {font: 500 23px/1.4 Georgia,serif;color:#442920}
+.mem-example > div {margin-top:auto; justify-content:flex-start;gap:6px}
+.mem-example mark, .mem-prompt mark {background:#ffe5a7;color:#652039;border-radius:4px;padding:0 2px}
+.mem-example .mem-save, .mem-actions a {
+  margin-left:auto;
+  color:#73233f;
+  font-weight:600;
+  font-size:14px;
+  background:transparent;
+  border:none;
+  padding:8px 2px;
+}
+.mem-sheets summary {cursor:pointer;padding:12px 0;font-weight:650;color:#73233f}
+.mem-sheets details {border-top:1px solid #e4d7cb}
+.mem-dialog {margin:auto;width:min(600px,94vw);max-height:90dvh;box-shadow:0 18px 80px #1e080844}
+.mem-dialog::backdrop {background:#2b151eb3;backdrop-filter:blur(4px)}
+.mem-dialog [data-mem-close] {font-size:26px;background:none;border:none;color:#67233a;padding:4px 10px}
+.mem-dialog progress {width:100%;accent-color:#76213c;height:9px}
+.mem-dialog .mem-prompt {background:#e2f1f9;padding:16px;border-radius:12px;margin:16px 0}
+.mem-dialog form {margin:20px 0}
+.mem-dialog input, .mem-directory input {
+  width:100%;
+  box-sizing:border-box;
+  background:#fffdf9;
+  border:1px solid #bcaa99;
+  font:16px system-ui;
+  padding:14px;
+  border-radius:12px;
+  margin:8px 0 14px;
+  color:#432b22;
+}
+.mem-dialog button {margin:4px 0}
+.mem-dialog button:disabled {opacity:.65}
+.mem-dialog :focus-visible,.mem-directory :focus-visible {outline:3px solid #49738e;outline-offset:2px}
+.mem-hits {max-height:45vh;overflow:auto}
+.mem-hits button {display:block;text-align:left;width:100%;padding:14px;border:0;border-bottom:1px solid #dacabe;background:#fffaf6;color:#552136}
+.mem-hits button:hover {background:#e0eff8}
+.mem-hits b {margin-right:12px}
+.mem-feedback {line-height:1.55}
+@media(max-width:550px){
+  .mem-bar .primary,.mem-note .primary {width:100%;white-space:normal}
+  .mem-sheets .mem-note {padding:10px}
+  .mem-example {padding:12px}
+}
+.mem-read {font-size:14px;color:#36556d;text-underline-offset:3px}
+.mem-dialog .primary,.mem-dialog .secondary,.mem-note .primary,.mem-bar .primary {font-size:14px}
+.contrast-shelf {
+  margin:22px 0;
+  background:#fff9f4;
+  border:1px solid #d5b9ab;
+  border-radius:18px;
+  padding:clamp(16px,2.4vw,32px);
+  color:#4a3028;
+}
+.contrast-shelf h3 {font:600 30px Georgia,serif;color:#76253f;margin:6px 0}
+.contrast-shelf p {margin:8px 0 16px}
+.contrast-shelf small {font:700 12px/1.5 system-ui;letter-spacing:.1em}
+.contrast-shelf summary,.word-memory summary {cursor:pointer;color:#73233f;font-weight:600}
+.contrast-shelf summary {margin-top:12px}
+.contrast-list {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(224px,100%),1fr));gap:10px;margin-top:12px}
+.contrast-list button {
+  text-align:left;
+  font:14px/1.5 system-ui;
+  color:#422e28;
+  background:#edf6fb;
+  border:1px solid #c0d8e6;
+  padding:14px;
+  border-radius:12px;
+}
+.contrast-list strong {font:600 21px Georgia,serif;color:#6b2239}
+.contrast-list button:hover {border-color:#6b2239}
+.word-memory {padding:10px 14px;background:#fff2ce;border-radius:10px;font-size:15px;overflow-wrap:anywhere;margin:12px 0}
+#word-form #word-memory {font-size:15px}

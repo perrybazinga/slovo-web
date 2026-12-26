@@ -1,0 +1,107 @@
+.lab-entry,.lab-controls,.lab-head,.lab-audio,.lab-bank,.lab-zone,.screen-grid article>div {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.lab-entry,.lab-head {justify-content:space-between}
+.lab-entry {
+  margin:16px 0 22px;
+  padding:21px 24px;
+  background:linear-gradient(112deg,#592037,#873453);
+  color:#fff9ef;
+  border-radius:16px;
+}
+.lab-entry p {margin:6px 0;font:15px/1.5 system-ui}
+.lab-entry .primary {background:#d9ecf7;color:#41202b;border:0}
+.lab-entry .primary:hover {background:#fffaf0;color:#68253d}
+.lab-entry .secondary {color:#67233a;background:#fff9f3}
+.lab-entry small,.lab small,.screen-examples small,.screen-quote figcaption {
+  letter-spacing:.075em;font:700 12px/1.6 system-ui
+}
+.screen-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:14px}
+.screen-grid article {
+  display:flex;flex-direction:column;gap:12px;padding:20px;min-width:0;
+  background:#e7f2f9;border-radius:14px;color:#392822;
+}
+.screen-grid article:nth-child(2) {background:#f6e5e9}
+.screen-grid article:nth-child(3) {background:#f6eada}
+.screen-grid small {color:#69243e}
+.screen-grid strong {font:500 22px/1.4 Georgia,serif}
+.screen-grid article>div {margin-top:auto}
+.screen-grid [data-lab=save] {border:0;background:transparent;color:#74243f;font-weight:650;padding:7px}
+.screen-quote {
+  background:linear-gradient(120deg,#361723c7,#441427bd),url(assets/journal-railway.jpg) center/cover;
+  margin:16px 0;padding:24px;border-radius:16px;color:#fff8ec
+}
+.screen-quote blockquote {margin:10px 0;font:500 clamp(23px,2.4vw,36px)/1.35 Georgia,serif}
+.screen-quote mark {color:#ffe7a4;background:transparent;border-bottom:2px solid currentColor}
+.screen-quote :is(p,a),.lesson-body .screen-quote p {color:#fff8ec;font-size:16px;line-height:1.55;margin:6px 0}
+.screen-quote a {font-size:13px}
+#content .panel.lab {
+  margin:10px auto;
+  width:min(820px,100%);
+  padding:clamp(16px,3vw,40px);
+  border-radius:20px;
+  border:1px solid #d5c3b4;
+  background:#fffaf4;
+  overflow-wrap:anywhere;
+  color:#402820;
+}
+.lab-head small {flex:1 1 200px}
+#content .lab h2 {font:600 clamp(28px,3vw,38px)/1.15 Georgia,serif;color:#76253f;margin:6px 0 18px}
+.lab-steps {display:flex;gap:5px;margin:18px 0 24px}
+.lab-steps i {flex:1;height:7px;border-radius:10px;background:#ece0d6}
+.lab-steps .good {background:#588776}
+.lab-steps .bad {background:#c97f4f}
+.lab-steps .now {background:#792442}
+.lab .lab-line {display:block;background:#e6f2fa;border-radius:12px;padding:18px;font:500 clamp(21px,2.2vw,29px)/1.4 Georgia,serif;margin:16px 0}
+.lab del {color:#9e1d43}
+.lab :is(p,strong,#lab-hint),.screen-grid article p {line-height:1.55;font-size:16px;margin:10px 0}
+.lab .grammar-options {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(185px,100%),1fr));gap:10px}
+.lab :is(button,input) {font-size:15px;white-space:normal;max-width:100%;overflow-wrap:anywhere}
+.lab :is(.grammar-options button,[data-lab]) {
+  padding:12px 16px;border:1px solid #cdb8aa;background:#fffdf9;color:#482825;
+  border-radius:10px;transition:background .16s,translate .16s;
+}
+.lab :is(.grammar-options button,[data-lab]):hover:enabled {border-color:#872145;translate:0 -1px;background:#f7e5ea}
+.lab [data-lab].primary, .lab [data-lab].primary:hover:enabled {background:#782740;color:white}
+.lab :is(button:focus-visible,input:focus-visible) {outline:3px solid #477796;outline-offset:2px}
+.lab :is(.lab-zone button,button[aria-pressed=true],button[aria-pressed=true]:hover:enabled) {background:#72243d;color:white}
+.lab button:disabled {opacity:.5}
+.lab-pairs {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.lab-pairs>div {display:grid;grid-template-rows:repeat(3,1fr);gap:8px}
+.lab-pairs [data-lab] {text-align:left;line-height:1.4;padding:12px}
+.lab-pairs [aria-pressed=true]:disabled {opacity:.93}
+.lab-zone {min-height:75px;border-radius:12px;background:#e7f2fa;padding:14px;color:#375469;margin-bottom:14px}
+#lab-tiles,#lab-form {margin:18px 0}
+#lab-form {display:flex;flex-wrap:wrap;gap:10px}
+#lab-form input {flex:1 1 230px;min-width:0;background:white;border-radius:10px;border:1px solid #cdb8aa;padding:14px;font-size:16px}
+.lab-feedback {border-left:4px solid #b75a37;padding:14px 18px;background:#f9eee2;border-radius:10px;margin-bottom:18px}
+.lab-feedback.correct {border-color:#477661;background:#edf5ee}
+.lab .lab-alert {color:#8f193c}
+.lab .lab-alert:empty {margin:0}
+.lab [data-lab=skip] {margin-top:16px;background:none;border:0;font-size:14px;text-decoration:underline}
+.lab .text-link {text-align:left}
+.lab-audio {color:#4b5461;font-size:14px}
+@media(max-width:550px){
+  .lab-pairs [data-lab],.lab-bank [data-lab],.lab-zone [data-lab] {font-size:14px;padding:9px}
+  .lab-bank,.lab-zone {gap:6px}
+  .lab-entry {padding:16px}
+  .screen-quote {padding:16px}
+}
+.screen-quote [data-lab=quote] {margin-left:10px;font-size:13px}
+#content .screen-examples p.notice {font-size:14px;line-height:1.55}
+.lab .lab-pairs button:disabled:not([aria-pressed=true]) {color:#625147;opacity:1;background:#f1ede9}
+@media (max-width:600px) {
+  body:has(.grammar-quiz.lab) #corgi-pet {visibility:hidden}
+  .screen-quote [data-lab=quote] {margin:10px 0 0;display:block}
+}
+.screen-quote .scene-tools {display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.scene-tools button {border:1px solid #fff8ec88;color:#fff8ec;background:#32152285;padding:10px 15px;border-radius:22px;font:inherit;font-size:14px;cursor:pointer}
+.scene-tools button:is(:hover,[aria-pressed=true]),.scene-tools [data-scene=play] {background:#dbeffa;color:#392331;border-color:transparent}
+.scene-stage video {width:100%;display:block;max-height:53vh;aspect-ratio:16/9;background:#170c10;border-radius:12px}
+.screen-quote .scene-reading [data-lab=quote] {margin:10px 0}
+.screen-quote .scene-reading details {margin:8px 0 16px;color:inherit;background:transparent}
+.screen-quote .scene-reading summary {cursor:pointer;color:#ffe7a4}
+.screen-quote [hidden],.scene-stage [role=status]:empty {display:none}
