@@ -35,7 +35,7 @@ const edition = (() => {
       </section>
       <section class="radio-leaf" aria-label="Аудиопрактика">${radio()}</section>
     </div>
-    <div class="ed-links"><button data-go="words">▤ &nbsp; Мой словарь · <span id="ed-count">${words.length}</span></button><button data-go="practice">✦ &nbsp; Тренажёры</button><button data-go="grammar">✎ &nbsp; Грамматика</button></div>`;
+    <div class="ed-links"><button data-go="words"><b aria-hidden="true">01</b>Мой словарь · <span id="ed-count">${words.length}</span></button><button data-go="practice"><b aria-hidden="true">02</b>Тренажёры</button><button data-go="grammar"><b aria-hidden="true">03</b>Грамматика</button></div>`;
   }
   function radio() {
     const l = course.visible()[scene];

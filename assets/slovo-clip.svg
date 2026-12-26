@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 90">
+ <defs>
+  <linearGradient id="red" x2="0" y2="1">
+   <stop stop-color="#660721"/><stop offset=".08" stop-color="#d34349"/><stop offset=".18" stop-color="#aa1028"/><stop offset=".85" stop-color="#74031a"/><stop offset="1" stop-color="#410718"/>
+  </linearGradient>
+  <linearGradient id="metal">
+   <stop stop-color="#513835"/><stop offset=".06" stop-color="#f8debf"/><stop offset=".13" stop-color="#604540"/><stop offset=".29" stop-color="white"/><stop offset=".53" stop-color="#796566"/><stop offset=".82" stop-color="#ffebce"/><stop offset=".93" stop-color="#66534d"/><stop offset="1" stop-color="#ffead2"/>
+  </linearGradient>
+  <path id="wire" d="M17 81h5q5 0 6-7l5-44C34 24 22 17 25 10c4-10 26-10 30 0 3 7-9 14-8 20l5 44q1 7 6 7h5"/>
+ </defs>
+ <rect x="4" y="46" width="72" height="36" rx="3" fill="url(#red)" stroke="#740417"/>
+ <path d="M7 50h66" stroke="#fd8e81"/>
+ <use href="#wire" fill="none" stroke="#291d20" stroke-width="4"/>
+ <use href="#wire" fill="none" stroke="url(#metal)" stroke-width="3"/>
+ <path d="M6 81h14m40 0h14" stroke="#4d0714" stroke-linecap="round" stroke-width="8"/>
+ <path d="M5 80h14m40 0h14" stroke="#c53e47" stroke-width="3"/>
+</svg>
