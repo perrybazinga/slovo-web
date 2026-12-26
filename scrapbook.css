@@ -693,7 +693,6 @@ dialog.access-picker {padding:24px;overflow:auto}
 }
 #content :is(.welcome,.bk-cover)>.charm {position:absolute;right:6%;top:50%;translate:0 -50%;width:clamp(85px,10vw,148px);rotate:9deg}
 #content .plan-leaf .ed-label {display:flex;align-items:center;justify-content:flex-start;gap:10px}
-.plan-leaf .ed-label .charm {width:48px}
 #content .grammar-levels {gap:12px;margin:24px 0 12px}
 #content .grammar-levels .level-button {
   display:grid;grid-template-columns:1fr auto;align-items:center;gap:5px;text-align:left;
@@ -714,7 +713,7 @@ dialog.access-picker {padding:24px;overflow:auto}
 #content .level-button.collected small {background:#ffe5a7;color:#412138;padding:3px;border-radius:6px}
 #content .grammar-levels .level-button:focus-visible {outline:3px solid #ae3051;outline-offset:3px}
 @media (prefers-reduced-motion:no-preference) {
-  .level-button:is(:hover,:focus-visible) .charm,.plan-leaf .ed-label:hover .charm {rotate:5deg;scale:1.08}
+  .level-button:is(:hover,:focus-visible) .charm {rotate:5deg;scale:1.08}
 }
 .spell-note {display:flex;align-items:baseline;gap:8px 24px;flex-wrap:wrap;padding:13px 18px;background:#e1ebf5;color:#19375a;border-left:4px solid #345984;border-radius:4px}
 .spell-note summary {cursor:pointer;font:italic 17px/1.35 Georgia,serif}
@@ -733,5 +732,72 @@ dialog.access-picker {padding:24px;overflow:auto}
   #content .level-button:last-child .charm {grid-column:1;grid-row:1/4;width:62px}
   #content .level-button:last-child :is(span,progress) {grid-column:2/-1;max-width:none;min-height:0}
   #content .level-button span {font-size:18px}
-  .plan-leaf .ed-label .charm {width:36px}
+}
+
+/* Listening journal */
+#content .folio .plan-leaf {
+  background:linear-gradient(95deg,#ffede6ee,#fce7dfee 88%,#f3d9d1ea),var(--paper) 0 0/160px;
+}
+#content .plan-leaf>.ed-label {background:#8c1b33;padding:8px 16px}
+#content .plan-leaf:before {height:clamp(42px,4vw,62px);width:5%;right:9%}
+.plan-leaf .sp-heading {position:relative}
+#content .plan-leaf #home-title {
+  color:#381f1e;font:600 9.65cqw/1.09 var(--book);
+  letter-spacing:-.052em;white-space:nowrap;position:absolute;left:0;top:16%;margin:0
+}
+#content .plan-leaf #home-title em {
+  color:#8f1436;font-weight:600;position:relative;isolation:isolate
+}
+#home-title em:before {
+  content:"";position:absolute;inset:23% -2% 5%;z-index:-1;background:linear-gradient(95deg,#fa99b154,#ff96b799,#fca6bc69);
+  border-radius:46% 28% 42% 12% / 19% 23% 10% 12%;rotate:-2deg
+}
+#content .folio .listener:not(.primary) {
+  display:block;margin:0 -3% 1% auto;padding:0;width:43%;line-height:0;
+  background:transparent;border:none;box-shadow:none;cursor:pointer;position:relative;overflow:visible
+}
+.listener svg {width:100%;overflow:visible}
+#content .plan-leaf .ed-levels {position:relative;gap:2%;margin:0 0 4%}
+.ed-levels:before {content:"♡";position:absolute;left:13%;bottom:105%;font:bold 23px Georgia;color:#6b2235;rotate:-18deg}
+#content .plan-leaf .ed-levels button {padding:10px 0;min-height:38px;background:#e6e5ec;color:#29242a;border:1px solid #bbb6bf}
+#content .plan-leaf .ed-levels button[aria-pressed=true] {background:#941b36;color:white;border-color:#911a36}
+#content .plan-leaf .ed-meter {color:#423436;font-weight:600;gap:4px;flex-wrap:wrap}
+#content .plan-leaf progress::-webkit-progress-bar {background:#e6ccc6}
+#content .plan-leaf .lesson-grow .sprout {width:clamp(72px,21%,104px)}
+#content .plan-leaf .lesson-grow {gap:10px}
+@media(max-width:520px) {
+  #content .plan-leaf>.ed-label {font-size:clamp(8px,2.25vw,11px);padding:6px 11px}
+  #content .plan-leaf .ed-levels {gap:4px}
+  #content .plan-leaf .ed-levels button {font-size:13px}
+  #content .plan-leaf .ed-meter {font-size:clamp(10px,2.85vw,13px)}
+  .ed-levels:before {font-size:16px}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .listen-beat {transform-origin:1030px 395px;animation:listen-nod 3.8s ease-in-out infinite}
+  .listen-left {transform-origin:955px 266px;animation:listen-flick 5s ease-in-out infinite}
+  .listen-right {transform-origin:1125px 285px;animation:listen-flick 6s ease-in-out -2s infinite reverse}
+  .listen-paw {transform-origin:922px 394px;animation:listen-tap 3.8s ease-in-out infinite}
+  .listen-tongue {transform-origin:972px 353px;animation:listen-pant 1.25s ease-in-out infinite alternate}
+  .listen-heart {animation:listen-love 3.8s ease-in-out infinite}
+  .listen-heart+path {animation-delay:-1.6s}
+  .listener.petted .listen-heart {animation:listen-love .7s ease-out 2}
+  .listener.petted .listen-beat {animation:listen-nod .72s ease-in-out 2}
+  .listener.petted .listen-paw {animation:listen-tap .72s ease-in-out 2}
+}
+@keyframes listen-nod {
+  0%,100% {transform:rotate(-1deg)}
+  25%,75% {transform:translateY(-5px) rotate(1deg)}
+  50% {transform:translateY(2px) rotate(2deg)}
+}
+@keyframes listen-flick {0%,60%,70%,80%,100% {rotate:0deg} 65% {rotate:-10deg} 75% {rotate:-5deg}}
+@keyframes listen-tap {0%,19%,32%,44%,100% {transform:none} 25%,38% {transform:translateY(-9px) rotate(7deg)}}
+@keyframes listen-pant {to {transform:scaleY(1.22) rotate(5deg)}}
+@keyframes listen-love {0%,100% {opacity:.1} 40%,65% {opacity:1} 90%,100% {transform:translateY(-20px)}}
+@media(prefers-reduced-motion:no-preference) {
+  .folio:has(.on-air.is-playing) .listener:not(.petted) .listen-beat {animation-duration:1.9s}
+  .folio:has(.on-air.is-playing) .listener:not(.petted) .listen-paw {animation-duration:1.9s}
+}
+@media(max-width:420px) {
+  #content .folio .listener:not(.primary) {margin-top:5px}
+  .listen-heart:first-child {translate:18px 12px}
 }

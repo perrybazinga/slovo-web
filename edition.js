@@ -19,18 +19,53 @@ const edition = (() => {
     recordUrl = null;
     document.querySelector('.dub audio')?.pause();
   }
+  // Register each moving part in the original illustration's coordinate space.
+  function listener() {
+    const layers = {
+      books:'M760 406 Q760 390 774 390 Q775 375 794 375 Q804 350 821 352 L847 374 860 392 915 385 1168 388 1205 394 1203 464 1211 493 1210 502 1092 537 852 507 847 524 781 529 768 413Z',
+      left:'M930 291 Q897 207 920 189 Q951 174 988 248Z',
+      right:'M1084 270 Q1177 190 1182 230 Q1186 276 1147 319Z',
+      head:'M902 367 Q900 349 916 327 Q903 302 937 271 L980 231 Q1055 175 1119 252 L1147 301 Q1173 321 1160 351 L1171 391 L1091 394 Q992 411 930 386Z M1011 243 Q1058 218 1104 265 L1076 260 Q1040 251 1011 253Z',
+      paw:'M887 398 Q894 354 932 369 Q948 376 949 399Z',
+      other:'M1028 403 Q1038 357 1077 368 Q1104 377 1082 401Z',
+      tongue:'M952 359 Q963 343 989 357 Q978 386 952 369Z'
+    };
+    const part = name => `<g class="listen-${name}"><use href="#listen-art" clip-path="url(#listen-${name})"/></g>`;
+    return `<button class="listener" type="button" aria-label="Погладить корги в наушниках">
+      <svg viewBox="750 150 474 394" aria-hidden="true">
+        <defs>
+          <image id="listen-art" href="assets/listening-corgi.jpg" width="1320" height="780"/>
+          ${Object.entries(layers).map(([name,d])=>`<clipPath id="listen-${name}"><path clip-rule="evenodd" d="${d}"/></clipPath>`).join('')}
+        </defs>
+        ${part('books')}
+        <g class="listen-beat">
+          ${part('left')}${part('right')}${part('head')}${part('tongue')}
+        </g>
+        ${part('paw')}${part('other')}
+        <g fill="none" stroke="#632334" stroke-width="4" stroke-linecap="round">
+          <path class="listen-heart" d="M789 215C779 201 752 159 789 180C812 145 820 170 789 215"/>
+          <path class="listen-heart" d="M1191 339Q1194 292 1203 324Q1234 310 1191 339" stroke-width="3"/>
+        </g>
+      </svg></button>`;
+  }
+  document.addEventListener('click', event => {
+    const dog = event.target.closest('.listener');
+    if (!dog) return;
+    dog.classList.add('petted');
+    setTimeout(() => dog.classList.remove('petted'), 1450);
+  });
   function desk() {
     const { lesson, level, step, complete, done, max } = course.route();
     scene = course.visible().indexOf(lesson);
     index = 0;
     return `<div class="folio">
       <section class="plan-leaf">
-        <div class="ed-label">${charms.sticker('letter')}YAPSLAY &nbsp; / &nbsp; МОЙ АНГЛИЙСКИЙ</div>
-        <div class="sp-heading"><h1 id="home-title">Истории, которые<br><em>учат говорить.</em></h1>${monstera.render()}</div>
+        <div class="ed-label">YAP SLAY &nbsp; / &nbsp; МОЙ АНГЛИЙСКИЙ</div>
+        <div class="sp-heading"><h1 id="home-title">Истории, которые<br>учат <em>говорить.</em></h1>${listener()}</div>
         <div class="ed-levels" role="group" aria-label="Уровень курса">${['', ...syllabus.levels].map((v) => `<button data-course-level="${v}" aria-pressed="${v === (level || '')}">${v || 'Все'}</button>`).join('')}</div>
         <div class="ed-meter"><span>${complete ? 'Курс пройден' : step ? 'Продолжить урок' : 'Следующий урок'} · ${lesson.level}</span><span>${done} / ${max} заданий</span></div>
         <progress value="${done}" max="${max}" aria-label="Выполнено заданий"></progress>
-        <h2>${esc(lesson.title)}</h2><p>${esc(lesson.description)}</p>
+        <div class="sp-heading lesson-grow"><div><h2>${esc(lesson.title)}</h2><p>${esc(lesson.description)}</p></div>${monstera.render()}</div>
         <div class="ed-actions"><button class="primary" data-thematic-open="${lesson.id}">${complete ? 'Повторить' : step ? 'Продолжить' : 'Начать урок'} →</button><button data-go="lessons">Все уроки</button></div>
       </section>
       <section class="radio-leaf" aria-label="Аудиопрактика">${radio()}</section>
