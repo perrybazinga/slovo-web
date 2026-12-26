@@ -232,14 +232,14 @@ const course = (() => {
   let data = {},
     failed = false;
   try {
-    data = JSON.parse(localStorage.getItem(key)) || {};
+    data = JSON.parse(learnerStore.getItem(key)) || {};
   } catch {}
   const get = (id) =>
     (data[id] ??= { step: 0, answers: {}, done: {}, checks: {} });
   const count = (id) => Object.keys(get(id).done).length;
   function save() {
     try {
-      localStorage.setItem(key, JSON.stringify(data));
+      learnerStore.setItem(key, JSON.stringify(data));
     } catch {
       failed = true;
     }

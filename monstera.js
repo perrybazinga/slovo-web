@@ -3,12 +3,12 @@ const monstera=(()=>{
  let state;
  function visit(){
    const now=Date.now();
-   try{state=JSON.parse(localStorage.getItem(key))||state}catch{}
+   try{state=JSON.parse(learnerStore.getItem(key))||state}catch{}
    if(!state||!Number.isFinite(state.last))state={last:now,water:now,growth:0,dry:0};
    state.dry=Math.max(state.dry||0,Math.min(3,Math.floor((now-state.last)/day)),Math.min(3,Math.floor((now-state.water)/(2*day))));
    state.last=now;save();
  }
- function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{}}
+ function save(){try{learnerStore.setItem(key,JSON.stringify(state))}catch{}}
  function label(){
    return ['Полить','Хочу пить','Вяну…','Спаси меня'][state.dry];
  }
@@ -77,7 +77,7 @@ const monstera=(()=>{
    setTimeout(()=>{el.classList.remove('watering');refresh()},2700);
  });
  document.addEventListener('visibilitychange',()=>{if(!document.hidden){visit();refresh()}});
- window.addEventListener('storage',e=>{if(e.key===key&&e.newValue){state=JSON.parse(e.newValue);refresh()}});
+ window.addEventListener('storage',e=>{if(e.key===learnerStore.key(key)&&e.newValue){state=JSON.parse(e.newValue);refresh()}});
  setInterval(()=>{if(!document.hidden){visit();refresh()}},60000);
  visit();
  return {render};

@@ -6,13 +6,13 @@ const workbook=(()=>{
  const part=n=>n<=13?0:n<=30?1:2;
  const resources=['Глаголы','Диалог 1','Времена глагола','Аудио','Грамматика','Фонетика'];
  let db={};
- try{db=JSON.parse(localStorage.getItem(key))||{}}catch{}
+ try{db=JSON.parse(learnerStore.getItem(key))||{}}catch{}
  let current=0,section=part(db.last||1),filter='',unfinished=false;
  const state=n=>db[n]??={passed:[],note:''};
  const total=n=>n===52?12:6;
  const done=n=>state(n).passed.length===total(n);
  function save(){
-   try{localStorage.setItem(key,JSON.stringify(db))}catch{flash('Не удалось сохранить результат в браузере')}
+   try{learnerStore.setItem(key,JSON.stringify(db))}catch{flash('Не удалось сохранить результат в браузере')}
  }
  function open(n){
    current=n;

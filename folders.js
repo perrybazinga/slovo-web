@@ -8,10 +8,10 @@ const wordFolders=(()=>{
   let current=null, lastChoice=null;
   function names(){
     let stored=[];
-    try{const a=JSON.parse(localStorage.getItem(key));if(Array.isArray(a))stored=a}catch{}
+    try{const a=JSON.parse(learnerStore.getItem(key));if(Array.isArray(a))stored=a}catch{}
     return [...new Set([...stored,...words.map(w=>w.folder)].map(clean).filter(Boolean))];
   }
-  function save(list){localStorage.setItem(key,JSON.stringify([...new Set(list)]))}
+  function save(list){learnerStore.setItem(key,JSON.stringify([...new Set(list)]))}
   function select(name){
     current=name;
     study.resetWordFilters();
@@ -94,7 +94,7 @@ const wordFolders=(()=>{
     saveWords();render();flash('Перемещено в «'+(field.value||reserved[1])+'»');
   });
   window.addEventListener('storage',e=>{
-    if(e.key!==key)return;
+    if(e.key!==learnerStore.key(key))return;
     if(page==='words')render();
     const field=$('#word-folder');
     if($('#word-dialog').open)field.innerHTML=options(field.value);

@@ -19,7 +19,7 @@ const navigatorSlovo=(()=>{
   const key='slovo-recent-v1';
   let recent=[];
   try {
-    const data=JSON.parse(localStorage.getItem(key));
+    const data=JSON.parse(learnerStore.getItem(key));
     if(Array.isArray(data)) recent=data.filter(v=>typeof v==='string').slice(0,4);
   } catch {}
   const sections=chapters.sections;
@@ -167,7 +167,7 @@ const navigatorSlovo=(()=>{
       page==='lessons'&&thematicLessonId?'l/'+thematicLessonId:page==='sheets'?'s/'+sheetPage:'';
     if(id&&recent[0]!==id){
       recent=[id,...recent.filter(k=>k!==id)].slice(0,4);
-      try{localStorage.setItem(key,JSON.stringify(recent))}catch{}
+      try{learnerStore.setItem(key,JSON.stringify(recent))}catch{}
     }
     if(page==='home'&&recent.length){
       const container=document.createElement('section');

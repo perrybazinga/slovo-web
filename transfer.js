@@ -1,7 +1,7 @@
 // Merge a portable learning profile. Never import arbitrary browser storage.
 const learningTransfer=(()=>{
   const keys=['slovo-mastery-v1','slovo-study-v1','slovo_grammar_progress_v1','slovo.workbook.v1','slovo-grammar-recall-v1'];
-  const read=(key,fallback)=>JSON.parse(localStorage.getItem(key)||'null')??fallback;
+  const read=(key,fallback)=>JSON.parse(learnerStore.getItem(key)||'null')??fallback;
   function snapshot(){
     const [marks,log,grammar,book,recall]=keys.map((key,i)=>read(key,i?{}:[]));
     return {marks,cards:log.cards||{},days:log.days||{},grammar,book,recall};
@@ -38,7 +38,7 @@ const learningTransfer=(()=>{
     }
     if(!dest.book.last&&profile.book.last&&int(profile.book.last,52))dest.book.last=profile.book.last;
     const values=[[...marks],{...log,cards:dest.cards,days:dest.days},dest.grammar,dest.book,dest.recall];
-    keys.forEach((key,i)=>localStorage.setItem(key,JSON.stringify(values[i])));
+    keys.forEach((key,i)=>learnerStore.setItem(key,JSON.stringify(values[i])));
   }
   function download(full){
     const data={format:'slovo-words-v1',folders:wordFolders.names(),words:words.map(w=>({...w,mastered:study.mastered(w)}))};
@@ -55,7 +55,7 @@ const learningTransfer=(()=>{
     if(!file)return;
     event.target.value='';
     const original=words.slice();
-    const before=new Map([...keys,wordKey,'slovo-folders-v1'].map(k=>[k,localStorage.getItem(k)]));
+    const before=new Map([...keys,wordKey,'slovo-folders-v1'].map(k=>[k,learnerStore.getItem(k)]));
     try{
       const data=JSON.parse(await file.text());
       if(data.format!=='slovo-words-v1'||!Array.isArray(data.words))throw Error();
@@ -76,8 +76,8 @@ const learningTransfer=(()=>{
       flash('Добавлено записей · '+(words.length-original.length));
     }catch{
       words=original;
-      for(const [key,value] of before)if(localStorage.getItem(key)!==value){
-        if(value===null)localStorage.removeItem(key);else localStorage.setItem(key,value);
+      for(const [key,value] of before)if(learnerStore.getItem(key)!==value){
+        if(value===null)learnerStore.removeItem(key);else learnerStore.setItem(key,value);
       }
       alert('Не удалось импортировать копию. Проверьте файл Slovo и свободное место в браузере.');
     }

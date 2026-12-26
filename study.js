@@ -175,20 +175,98 @@ const study = (() => {
   const id = (w) => JSON.stringify([norm(w.word), norm(w.translation)]);
   // Manual mastery is independent of the spaced repetition schedule.
   const masteryKey = 'slovo-mastery-v1';
-  let marks = new Set();
-  try {
-    marks = new Set(JSON.parse(localStorage.getItem(masteryKey)));
-  } catch {}
+  const backupKey = 'slovo-mastery-copy-v1';
+  function readMarks(){
+    for(const key of [masteryKey,backupKey]){
+      try{
+        const raw=learnerStore.getItem(key);
+        if(raw===null)continue;
+        const entries=JSON.parse(raw);
+        if(!Array.isArray(entries))continue;
+        const valid=entries.filter(item=>{
+          try{const pair=JSON.parse(item);return Array.isArray(pair)&&pair.length===2&&pair.every(s=>typeof s==='string')}
+          catch{return false}
+        });
+        if(valid.length!==entries.length)continue;
+        // An intentional empty array is authoritative. Never resurrect unchecked words.
+        try{
+          const other=key===masteryKey?backupKey:masteryKey;
+          if(learnerStore.getItem(other)!==raw)learnerStore.setItem(other,raw);
+        }catch{}
+        return new Set(valid);
+      }catch{}
+    }
+    return new Set();
+  }
+  let marks=readMarks();
+  function writeMarks(next){
+    const raw=JSON.stringify([...next]);
+    learnerStore.setItem(masteryKey,raw);
+    marks=next;
+    try{learnerStore.setItem(backupKey,raw)}catch{
+      learnerStore.removeItem(backupKey);
+    }
+  }
   const mastered = (w) => marks.has(id(w));
   const talkIds = new Set(conversationSets.flatMap(set=>set.items.map(id)));
   const learnedTalk = w => mastered(w) && talkIds.has(id(w));
-  window.addEventListener('storage',e=>{
-    if(e.key!==masteryKey||e.storageArea!==localStorage)return;
-    try{marks=new Set(JSON.parse(localStorage.getItem(masteryKey)||'[]'))}catch{return}
+  function syncMarks(){
+    const next=readMarks();
+    if(next.size===marks.size&&[...next].every(k=>marks.has(k)))return;
+    marks=next;
     if(page==='words')render();
-    if(page==='vocab' && !size) refreshConversation();
+    if(page==='vocab'){
+      if($('.lex #st-rows'))refresh();
+      else refreshConversation();
+    }
     if(page==='practice'&&$('#drill-source'))updatePlan();
+    if(learnedDialog?.open)drawLearned();
+  }
+  window.addEventListener('storage',e=>{
+    if(e.key===learnerStore.key(masteryKey)&&e.storageArea===localStorage)syncMarks();
   });
+  window.addEventListener('pageshow',syncMarks);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncMarks()});
+
+  let learnedDialog, onlyCollection=false;
+  function drawLearned(){
+    const catalog=new Map([...bank,...usefulWords,...words].map(w=>[id(w),w]));
+    const all=[...marks].reverse().map(k=>{
+      const [word,translation]=JSON.parse(k);
+      return catalog.get(k)||{word,translation};
+    });
+    const inScope=onlyCollection?scope().filter(mastered):all;
+    const search=norm(learnedDialog.querySelector('input').value);
+    const matches=inScope.filter(w=>norm(w.word+' '+w.translation).includes(search));
+    const toggle=learnedDialog.querySelector('[data-scope]');
+    toggle.hidden=!$('.lex #st-rows');
+    toggle.textContent=onlyCollection?'Все выученные · '+all.length:'Только эта подборка';
+    learnedDialog.querySelector('h2').textContent=(onlyCollection?'В подборке':'Все выученные')+' · '+inScope.length;
+    learnedDialog.querySelector('ul').innerHTML=matches.map(w=>
+      `<li><strong lang="en">${esc(w.word)}</strong><span>${esc(w.translation)}</span></li>`
+    ).join('') || '<li>'+(search?'Совпадений нет':'Здесь появятся слова и фразы, которые вы отметите галочкой.')+'</li>';
+  }
+  function showLearned(){
+    if(!learnedDialog){
+      learnedDialog=document.createElement('dialog');
+      learnedDialog.className='learned-index';
+      learnedDialog.setAttribute('aria-labelledby','learned-title');
+      learnedDialog.innerHTML=`<div><button class="close" aria-label="Закрыть">×</button>
+        <h2 id="learned-title"></h2><button data-scope class="secondary"></button>
+        <input type="search" aria-label="Поиск по выученным" placeholder="Слово или перевод">
+        <ul></ul><button class="secondary" data-copy-progress>Скачать копию прогресса</button>
+        <small>Профиль «${esc(learnerStore.name)}» в этом браузере. Для переноса откройте «Мой словарь» → «Импорт и экспорт».</small></div>`;
+      document.body.append(learnedDialog);
+      learnedDialog.querySelector('.close').onclick=()=>learnedDialog.close();
+      learnedDialog.querySelector('[data-scope]').onclick=()=>{onlyCollection=!onlyCollection;drawLearned()};
+      learnedDialog.querySelector('input').oninput=drawLearned;
+      learnedDialog.querySelector('[data-copy-progress]').onclick=()=>learningTransfer.download(true);
+    }
+    onlyCollection=!!$('.lex #st-rows');
+    learnedDialog.querySelector('input').value='';
+    drawLearned();
+    learnedDialog.showModal();
+  }
   function pendingFirst(items, search) {
     if (search) {
       // A direct lookup must stay visible even for mastered short words like "I".
@@ -209,7 +287,7 @@ const study = (() => {
   }
   function masteryBar(items) {
     const { count, percent } = masteryStats(items);
-    return `<strong>${percent}</strong><span>Освоено ${count} из ${items.length}</span>${meter(count, items.length || 1)}`;
+    return `<strong>${percent}</strong><span>Освоено ${count} из ${items.length}</span>${meter(count, items.length || 1)}<button type="button" class="learned-open" data-study="masterylist">Выученные</button>`;
   }
   const scope = () => bank.slice(0, size).filter(w => !topic || w.topic === topic);
   function markButton(w, action) {
@@ -220,7 +298,7 @@ const study = (() => {
   const today = () => new Date().toLocaleDateString('sv-SE');
   let log;
   try {
-    log = JSON.parse(localStorage.getItem(key));
+    log = JSON.parse(learnerStore.getItem(key));
   } catch {}
   if (!log?.cards) log = { cards: {} };
   // Carry existing repetitions forward when a dictionary gloss was corrected.
@@ -552,7 +630,7 @@ const study = (() => {
         .slice(offset, offset + 50)
         .map(
           (w) =>
-            `<article class="st-row"><div class="lex-meta"><span>${w.level}</span> ${esc(w.topic)} · № ${w.rank}<small>${status(w)}</small>${markButton(w, 'master-' + w.rank)}</div>
+            `<article class="st-row"><div class="lex-meta"><span>${w.level}</span><div>${esc(w.topic)} · № ${w.rank}</div><small>${status(w)}</small>${markButton(w, 'master-' + w.rank)}</div>
 <div class="lex-term"><h3 lang="en">${esc(w.word)}</h3>${btn('hear-' + w.rank, '▷ Слушать')}</div>
 <button class="lex-ru" data-study="reveal" aria-label="Показать или скрыть перевод"><span>${esc(w.translation)}</span></button>
 ${example(w)}
@@ -615,7 +693,7 @@ ${example(w)}
   let drillMode = 'mix',
     sourceId = '',
     batch = 5;
-  let skipKnown=localStorage.getItem('slovo-skip-known')==='yes';
+  let skipKnown=learnerStore.getItem('slovo-skip-known')==='yes';
   function trainingPool() {
     const pool=sourceWords();
     return pool.filter(w=>!learnedTalk(w) && (!skipKnown || !mastered(w)));
@@ -888,10 +966,10 @@ ${example(w)}
     if (page !== 'practice' || !session) return;
     try {
       if (!session.queue.length) {
-        localStorage.removeItem(pauseKey);
+        learnerStore.removeItem(pauseKey);
         return;
       }
-      localStorage.setItem(
+      learnerStore.setItem(
         pauseKey,
         JSON.stringify({
           ...session,
@@ -908,7 +986,7 @@ ${example(w)}
   }
   function paused() {
     try {
-      const data = JSON.parse(localStorage.getItem(pauseKey));
+      const data = JSON.parse(learnerStore.getItem(pauseKey));
       if (
         !data?.queue?.length ||
         !data.items?.length ||
@@ -1325,7 +1403,7 @@ ${example(w)}
       log.days[today()] = (log.days[today()] || 0) + 1;
     }
     try {
-      localStorage.setItem(key, JSON.stringify(log));
+      learnerStore.setItem(key, JSON.stringify(log));
     } catch {
       if (session) session.unsaved = true;
       else flash('Не удалось сохранить результат');
@@ -1390,7 +1468,7 @@ ${example(w)}
     }
     if(e.target.id==='skip-known'||e.target.id==='wf-skip'){
       skipKnown=e.target.checked;
-      localStorage.setItem('slovo-skip-known',skipKnown?'yes':'no');
+      learnerStore.setItem('slovo-skip-known',skipKnown?'yes':'no');
       if(page==='words')return syncSaved();
       updatePlan();
       return;
@@ -1434,6 +1512,7 @@ ${example(w)}
     const [cmd, arg] = action.split('-'),
       w = bank[Number(arg) - 1];
     switch (cmd) {
+      case 'masterylist': showLearned();break;
       case 'resume': {
         const saved = paused();
         if (!saved) return;
@@ -1492,34 +1571,45 @@ ${example(w)}
       case 'master': {
         const personal = cmd === 'personal';
         const entry = cmd === 'learned' ? usefulWords[Number(arg)] : personal ? words[Number(arg)] : w;
-        const next = new Set(marks);
-        const done = !mastered(entry);
-        if (done) next.add(id(entry));
-        else next.delete(id(entry));
-        try {
-          localStorage.setItem(masteryKey, JSON.stringify([...next]));
-        } catch {
-          flash('Не удалось сохранить отметку');
-          break;
-        }
-        marks = next;
-        if(cmd==='learned'){
-          refreshConversation(e.target.closest('button'),done);
+        const done = e.target.closest('button').getAttribute('aria-pressed')!=='true';
+        const saveMark=()=>{
+          const next=readMarks();
+          if (done) next.add(id(entry));
+          else next.delete(id(entry));
+          try {
+            writeMarks(next);
+          } catch {
+            flash('Не удалось сохранить отметку');
+            return;
+          }
+          if(!e.target.isConnected){render();return}
+          if(cmd==='learned'){
+            refreshConversation(e.target.closest('button'),done);
+            flash('«' + entry.word + (done ? '» · Выучено' : '» · Снова в изучении'));
+            return;
+          }
+          const root = $(personal ? '.my-library' : '.lex');
+          const index = [...root.querySelectorAll('.mark-word')].indexOf(e.target.closest('button'));
+          if (personal) {
+            $('#wf-learned').textContent='✓ Выучено · '+words.filter(mastered).length;
+            root.querySelector('.mastery').innerHTML = masteryBar(wordFolders.items());
+            $('#wf-panel').innerHTML=wordFolders.panel(masteryStats);
+            $('#my-results').innerHTML = entryList();
+            syncSaved();
+          } else refresh();
+          const buttons = root.querySelectorAll('.mark-word');
+          if (!e.detail) (buttons[Math.min(index, buttons.length - 1)] || root.querySelector('input')).focus();
           flash('«' + entry.word + (done ? '» · Выучено' : '» · Снова в изучении'));
-          break;
-        }
-        const root = $(personal ? '.my-library' : '.lex');
-        const index = [...root.querySelectorAll('.mark-word')].indexOf(e.target.closest('button'));
-        if (personal) {
-          $('#wf-learned').textContent='✓ Выучено · '+words.filter(mastered).length;
-          root.querySelector('.mastery').innerHTML = masteryBar(wordFolders.items());
-          $('#wf-panel').innerHTML=wordFolders.panel(masteryStats);
-          $('#my-results').innerHTML = entryList();
-          syncSaved();
-        } else refresh();
-        const buttons = root.querySelectorAll('.mark-word');
-        if (!e.detail) (buttons[Math.min(index, buttons.length - 1)] || root.querySelector('input')).focus();
-        flash('«' + entry.word + (done ? '» · Выучено' : '» · Снова в изучении'));
+        };
+        // Serialize read-modify-write between tabs, including newly opened tabs.
+        if(navigator.locks){
+          const button=e.target.closest('button');
+          button.setAttribute('aria-busy','true');
+          button.disabled=true;
+          navigator.locks.request(learnerStore.key(masteryKey),saveMark)
+            .catch(()=>flash('Не удалось обновить отметку'))
+            .finally(()=>{button.removeAttribute('aria-busy');button.disabled=false});
+        }else saveMark();
         break;
       }
       case 'remove': {
@@ -1711,8 +1801,9 @@ ${example(w)}
     trainSheet:()=>start('learn'),
     mastered,learnedTalk,masteryBar,markButton,pendingFirst,resetWordFilters,refresh,
     restoreMarks(entries){
+      marks=readMarks();
       for(const w of entries)if(w?.mastered===true && typeof w.word==='string' && typeof w.translation==='string')marks.add(id(w));
-      localStorage.setItem(masteryKey,JSON.stringify([...marks]));
+      writeMarks(marks);
     },
     selectPersonalSource(){
       sourceId=wordFolders.active===null?'mine':'folder:'+wordFolders.active;

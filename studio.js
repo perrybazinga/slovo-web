@@ -5,7 +5,7 @@ const studio = (() => {
   document.body.append(modal);
   let state = {};
   try {
-    state = JSON.parse(localStorage.getItem('slovo.scene.1')) || {};
+    state = JSON.parse(learnerStore.getItem('slovo.scene.1')) || {};
   } catch {}
   const esc = (s) => escapeHTML(s);
   const shuffle = (a) => {
@@ -99,7 +99,7 @@ const studio = (() => {
       best: score == null ? old.best : Math.max(old.best || 0, score),
     };
     try {
-      localStorage.setItem('slovo.scene.1', JSON.stringify(state));
+      learnerStore.setItem('slovo.scene.1', JSON.stringify(state));
     } catch {
       modal.insertAdjacentHTML(
         'beforeend',

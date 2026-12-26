@@ -14,7 +14,7 @@ const grammarLab = (() => {
   };
   const key = 'slovo-grammar-lab-1';
   let saved = {};
-  try { saved = JSON.parse(localStorage.getItem(key)) || {}; } catch {}
+  try { saved = JSON.parse(learnerStore.getItem(key)) || {}; } catch {}
   function shuffle(arr) {
     const out = arr.slice();
     for (let i=out.length-1;i>0;i--) {
@@ -66,8 +66,8 @@ const grammarLab = (() => {
       }
     } else state.active = {index,ids,missed,correct};
     try {
-      localStorage.setItem(key,JSON.stringify(saved));
-      localStorage.setItem(grammarProgressKey,JSON.stringify(grammarProgress));
+      learnerStore.setItem(key,JSON.stringify(saved));
+      learnerStore.setItem(grammarProgressKey,JSON.stringify(grammarProgress));
     } catch { flash('Не удалось сохранить результат в браузере'); }
   }
   function start(id,mode) {

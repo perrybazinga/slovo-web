@@ -2,17 +2,17 @@ const $ = s => document.querySelector(s);
 const content = $('#content');
 const wordKey = 'slovo_words_v1';
 const sourceKey = 'slovo_source_v1';
-let words = JSON.parse(localStorage.getItem(wordKey) || '[]');
-let source = localStorage.getItem(sourceKey) || '';
+let words = JSON.parse(learnerStore.getItem(wordKey) || '[]');
+let source = learnerStore.getItem(sourceKey) || '';
 let vocabularyCategory = 'Все', vocabularyIndex = 0, vocabularyFlipped = false, vocabularyListCategory = null;
 let thematicLessonId = null, thematicAnswer = null;
 let grammarLevel = 'A1', grammarLessonId = null, grammarQuiz = null;
 try {
-  const priorLevel = localStorage.getItem('slovo-last-grammar-level');
+  const priorLevel = learnerStore.getItem('slovo-last-grammar-level');
   if (grammarLevels.some(l => l.id === priorLevel)) grammarLevel = priorLevel;
 } catch {}
 const grammarProgressKey = 'slovo_grammar_progress_v1';
-let grammarProgress; try { const stored = JSON.parse(localStorage.getItem(grammarProgressKey) || '{}'); grammarProgress = stored && !Array.isArray(stored) && typeof stored === 'object' ? stored : {}; } catch (_) { grammarProgress = {}; }
+let grammarProgress; try { const stored = JSON.parse(learnerStore.getItem(grammarProgressKey) || '{}'); grammarProgress = stored && !Array.isArray(stored) && typeof stored === 'object' ? stored : {}; } catch (_) { grammarProgress = {}; }
 let page = 'home', cues = [], ruCues = [], videoURL = '', videoName = '', subtitleName = '', wordFilter = '', editingIndex = null;
 const demo = [
   { start: 0, end: 5, text: 'It is a beautiful day to learn something new.' },
@@ -21,12 +21,12 @@ const demo = [
 ];
 const escapeHTML = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function saveWords() {
-  localStorage.setItem(wordKey, JSON.stringify(words));
+  learnerStore.setItem(wordKey, JSON.stringify(words));
   updateWordCount();
 }
 window.addEventListener('storage', e=>{
-  if(e.key!==wordKey || e.storageArea!==localStorage) return;
-  const list=JSON.parse(localStorage.getItem(wordKey)||'[]');
+  if(e.key!==learnerStore.key(wordKey) || e.storageArea!==localStorage) return;
+  const list=JSON.parse(learnerStore.getItem(wordKey)||'[]');
   if(editingIndex!==null && $('#word-dialog').open) {
     const current=JSON.stringify(words[editingIndex]);
     const next=list.findIndex(w=>JSON.stringify(w)===current);
@@ -203,7 +203,7 @@ function grammarTableMarkup(id) {
   return `<section class="tense-schemes"><div class="eyebrow">НАГЛЯДНАЯ СХЕМА</div><h2>Как построить предложение</h2><p>Сравните три формы. «Кто?» — человек или предмет, о котором мы говорим.</p>${tables.map(table => `<div class="tense-table-wrap"><h3>${escapeHTML(table.name)}</h3><div class="table-scroll"><table class="tense-table"><thead><tr><th scope="col">Форма</th><th scope="col">Схема</th><th scope="col">Пример и перевод</th></tr></thead><tbody>${table.rows.map(([kind,formula,en,ru]) => `<tr><th scope="row">${escapeHTML(kind)}</th><td>${escapeHTML(formula)}</td><td><strong>${escapeHTML(en)}</strong><small>${escapeHTML(ru)}</small></td></tr>`).join('')}</tbody></table></div></div>`).join('')}${tables.some(table => table.rows.some(row => row[1].includes("3-я форма"))) ? '<p class="notice">3-я форма — причастие прошедшего времени: например, see → saw → seen.</p>' : ''}</section>`;
 }
 function grammar() {
-  try { localStorage.setItem('slovo-last-grammar-level',grammarLevel); } catch {}
+  try { learnerStore.setItem('slovo-last-grammar-level',grammarLevel); } catch {}
   const lesson = grammarLessons.find(item => item.id === grammarLessonId);
   if (lesson) {
     const levelLessons = grammarLessons.filter(item => item.level === lesson.level);
@@ -278,7 +278,7 @@ function render() {
     cover.insertAdjacentHTML('beforeend', `<div class="postmark" aria-hidden="true">${study.stamp(coverArt[page])}<span>SLOVO</span></div>`);
   }
   if (page === 'watch') {
-    $('#source-form').onsubmit = event => { event.preventDefault(); try { const url = new URL($('#source-input').value); if (url.protocol !== 'https:' || !(url.hostname === 'godeaf.one' || url.hostname.endsWith('.godeaf.one'))) throw Error(); source = url.href; localStorage.setItem(sourceKey, source); render(); flash('Ссылка сохранена'); } catch { alert('Введите ссылку HTTPS на страницу godeaf.one.'); } };
+    $('#source-form').onsubmit = event => { event.preventDefault(); try { const url = new URL($('#source-input').value); if (url.protocol !== 'https:' || !(url.hostname === 'godeaf.one' || url.hostname.endsWith('.godeaf.one'))) throw Error(); source = url.href; learnerStore.setItem(sourceKey, source); render(); flash('Ссылка сохранена'); } catch { alert('Введите ссылку HTTPS на страницу godeaf.one.'); } };
     $('#video-file').onchange = e => { const f = e.target.files[0]; if (!f) return; if (videoURL) URL.revokeObjectURL(videoURL); watchPosition=0; videoURL = URL.createObjectURL(f); videoName = f.name; render(); };
     $('#subtitle-file').onchange = async e => { const f = e.target.files[0]; if (!f) return; const parsed = parse(await f.text()); if (!parsed.length) { alert('Не удалось прочитать субтитры. Попробуйте файл SRT или VTT.'); return; } cues = parsed; subtitleName = f.name; const player = $('#player'); const position = player?.currentTime || 0; const wasPlaying = player && !player.paused; render(); const newPlayer = $('#player'); if (newPlayer) { newPlayer.currentTime = position; if (wasPlaying) newPlayer.play().catch(() => {}); } flash('Субтитры загружены'); };
     $('#subtitle-ru-file').onchange = async e => { const f=e.target.files[0]; if (!f) return; const parsed=parse(await f.text()); if (!parsed.length) { alert('Не удалось прочитать субтитры.'); return; } ruCues=parsed; flash('Русские субтитры загружены'); readingRoom.updateRu(); };

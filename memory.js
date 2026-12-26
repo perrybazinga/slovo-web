@@ -23,7 +23,7 @@ const grammarMemory = (() => {
   }
   const key = 'slovo-grammar-recall-v1';
   let history;
-  try { history = JSON.parse(localStorage.getItem(key)); } catch {}
+  try { history = JSON.parse(learnerStore.getItem(key)); } catch {}
   if (!history || typeof history !== 'object' || Array.isArray(history)) history = {};
   const tasks = new Map();
   for (const lesson of grammarLessons) {
@@ -71,7 +71,7 @@ const grammarMemory = (() => {
     if (ok && old?.due > Date.now()) return;
     const step = ok ? Math.min((old?.step || 0) + 1, 4) : 0;
     history[code] = {step, solved:ok || !!old?.solved, due:ok ? Date.now() + [0,1,3,7,14][step]*86400000 : 0};
-    try { localStorage.setItem(key, JSON.stringify(history)); }
+    try { learnerStore.setItem(key, JSON.stringify(history)); }
     catch { flash('Не удалось сохранить повторение'); }
   }
   function quiz(q) {
