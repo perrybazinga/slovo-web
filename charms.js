@@ -24,5 +24,30 @@ const charms = (() => {
     const s=relics[level.id];
     return `<div class="spell-note"><b>${complete?'✦ ':''}${level.id} · ${level.name}</b><details><summary lang="en">${s.en}</summary><div>${s.tr}</div></details></div>`;
   }
-  return {sticker, relics, example};
+  // Gold tooling on the thematic book covers.
+  const plates = {
+    owl:'M15 22l1-13 9 6q7-3 14 0l9-6-1 14q6 19-15 30Q11 42 15 22M17 25a7 7 0 1 0 14 0a7 7 0 1 0-14 0M33 25a7 7 0 1 0 14 0a7 7 0 1 0-14 0M29 31l3 5 3-5m-13 3 6 11m14-11-6 11M24 24v2m16-2v2',
+    frost:'M32 9v46M12 20l40 24M12 44l40-24M25 14l7 7 7-7M25 50l7-7 7 7M12 29l10-3-3-10m33 19-10 3 3 10M12 35l10 3-3 10m33-19-10-3 3-10M32 24l7 4v8l-7 4-7-4v-8z',
+    tea:'M12 27h31q0 17-11 20H23Q12 43 12 27ZM43 29q15-3 7 7l-9 4M10 48q19 7 39 0M22 22q-5-4 0-9m7 9q6-5 0-12m7 12q-3-3 0-7M28 30l2 5 5 1-5 1-2 5-2-5-5-1 5-1z',
+    key:'M16 49l20-20m-16 16 6 6 5-5-6-6M35 28a8 8 0 0 1 3-15 8 8 0 0 1 13 13 8 8 0 0 1-15 3M41 20a3 3 0 1 0 6 0 3 3 0 1 0-6 0M31 30l4 4M15 35Q2 8 28 25L19 24l4 5-8-1z',
+    time:'M16 12h32M16 52h32M20 13q0 13 12 19-12 6-12 19M44 13q0 13-12 19 12 6 12 19M16 17v30m32-30v30M24 22h16l-8 7zM24 48l8-6 8 6zM32 35v3',
+    star:'M32 13a19 19 0 1 1 0 38 19 19 0 1 1 0-38M32 6l4 22 22 4-22 4-4 22-4-22-22-4 22-4zM18 18l9 9m10 10 9 9m-28 0 9-9m10-10 9-9',
+    quill:'M13 53l31-35M20 44Q14 15 50 10l-2 11-9 5 8-1-6 9-8 1 4 3Q30 44 20 44M29 34l-1-10M25 39l-2-7M32 52h18',
+    letter:'M10 20h44v28H10zM10 20l18 13m8 0 18-13M10 48l15-13m14 0 15 13M27 34a5 5 0 1 0 10 0 5 5 0 1 0-10 0M28 12h8m-4-4v8',
+    glasses:'M10 35a10 10 0 1 0 20 0 10 10 0 1 0-20 0M34 35a10 10 0 1 0 20 0 10 10 0 1 0-20 0M30 33q2-3 4 0M15 34l4-4m20 4 4-4M32 7l-6 10h6l-3 7 10-11h-7z',
+    moon:'M43 14a20 20 0 1 0 7 29Q24 42 43 14ZM46 19l2 7 6 2-6 2-2 7-2-7-6-2 6-2zM21 25l-2 7m7 9 3 2'
+  };
+  const symbols = {
+    meeting:'owl',winter:'frost',cafe:'tea',family:'letter',home:'key',day:'time',
+    film:'glasses',rail:'time',shop:'quill',hotel:'key',invite:'letter',cook:'tea',
+    work:'quill',lost:'star',flat:'key',friend:'owl',hike:'moon',reviews:'tea',
+    negotiation:'time',news:'owl',feedback:'letter',green:'moon',mystery:'glasses',career:'quill',
+    research:'glasses',diplomacy:'letter',criticism:'moon',policy:'quill',conflict:'owl',ethics:'star'
+  };
+  function plate(id) {
+    return `<svg class="book-plate" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="32" cy="32" r="30" stroke-width=".8" stroke-dasharray="1 3"/>
+      <path d="${plates[symbols[id]] || plates.star}"/></svg>`;
+  }
+  return {sticker, relics, example, plate};
 })();

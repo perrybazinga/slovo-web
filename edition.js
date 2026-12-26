@@ -76,7 +76,7 @@ const edition = (() => {
     const l = course.visible()[scene];
     return `<div class="on-air">
       <div class="ed-label"><span>АУДИОИСТОРИИ &nbsp; / &nbsp; ${l.level}</span><span>${scene + 1} из ${course.visible().length}</span></div>
-      <div class="on-cover" style="--col:${(l.stamp % 3) * 50}%;--row:${Math.floor(l.stamp / 3) * 100}%" data-art="${l.id}">
+      <div class="on-cover" data-time="${scene%4<2 ? 'dusk' : 'day'}" data-city="${scene%2 ? 'tokyo' : 'osaka'}">
         <button data-ed="back" aria-label="Предыдущая история">‹</button><button data-ed="forward" aria-label="Следующая история">›</button>
         <button class="ed-title" data-thematic-open="${l.id}">${esc(l.title)} ↗</button>
       </div>

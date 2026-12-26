@@ -33,7 +33,7 @@ const workbook=(()=>{
  function home(){
    const completed=bookLessons.filter(l=>done(l.n)).length;
    const next=db.last&&!done(db.last)?db.last:bookLessons.find(l=>!done(l.n))?.n||1;
-   return `<section class="bk"><div class="bk-cover"><small>КУРС YAPSLAY &nbsp; / &nbsp; A1 — B1+</small><h1>Английский<br><em>с самого начала</em></h1>
+   return `<section class="bk"><div class="bk-cover"><small>КУРС YAPSLAY &nbsp; / &nbsp; A1 — B1+</small><h1>Английский <em>с самого начала</em></h1>
    <p>52 урока от первых звуков до разговора без перевода</p>
    <progress max="52" value="${completed}"></progress><p>Пройдено ${completed} из 52 · ${Math.round(completed*100/52)}%</p>
    <div class="bk-tools">${button(next,(completed===52?'Повторить':db.last?'Продолжить':'Начать')+' · Урок '+next,'bk-main')}<button data-bk-topics>Тематические уроки</button></div></div>

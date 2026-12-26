@@ -268,15 +268,11 @@ header .top-categories button[data-page].active {
   z-index: -1;
 }
 .on-cover:before {
-  background: url(assets/topic-stamps.png) var(--col) var(--row) / 300% 200%;
-  transform: scaleY(1.95);
+  /* Two panoramic prints, stacked vertically on one sheet. */
+  background: url(assets/osaka-tokyo.jpg) center 0 / cover;
+  height: 201%;
 }
-.on-cover[data-art='meeting']:before,
-.on-cover[data-art='rail']:before,
-.on-cover[data-art='hike']:before {
-  background: url(assets/journal-railway.jpg) center/cover;
-  transform: none;
-}
+.on-cover[data-city="tokyo"]:before {top:auto;bottom:0;background-position:center bottom}
 .on-cover:after {
   background: linear-gradient(transparent 25%, #27151ccb);
 }
@@ -779,3 +775,5 @@ button:focus-visible {
     margin-left: 0;
   }
 }
+.on-cover[data-time="dusk"]:before {background-image:url(assets/osaka-tokyo-dusk.jpg)}
+.on-cover[data-time="day"]:before {filter:saturate(.64) hue-rotate(-12deg)}
