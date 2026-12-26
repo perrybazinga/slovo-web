@@ -240,3 +240,364 @@ header .top-categories button[data-page].active {
     box-shadow:0 2px 4px #56312b2e;
   }
 }
+
+/* The seven chapters share a paper stock, coloured dividers and printed labels. */
+#content {
+  --squared:linear-gradient(#96435a19 1px,transparent 1px) 0 0/32px 32px,
+    linear-gradient(90deg,#96435a19 1px,transparent 1px) 0 0/32px 32px;
+  --ruled:linear-gradient(#5885b51a 1px,transparent 1px) 0 0/100% 30px;
+  --stack:0 3px #fffaf0,0 5px #d4c0ac,0 10px 18px #52213616;
+  --holes:radial-gradient(circle,transparent 2.4px,#000 2.8px);
+  --perforation:var(--holes) center -5px/10px 10px round no-repeat,
+    var(--holes) center calc(100% + 5px)/10px 10px round no-repeat,
+    var(--holes) -5px center/10px 10px no-repeat round,
+    var(--holes) calc(100% + 5px) center/10px 10px no-repeat round,
+    linear-gradient(black,black) center/ calc(100% - 9px) calc(100% - 9px) no-repeat;
+}
+#content :is(.welcome,.gym-start,.bk-cover) {
+  position:relative;
+  border-radius:6px 26px 6px 6px;
+  box-shadow:var(--stack);
+  border:3px solid #701431;
+}
+#content :is(.welcome,.gym-start,.bk-cover)::after {
+  content:"";
+  position:absolute;
+  inset:7px;
+  width:auto;height:auto;
+  border:1px dashed #fff7dd94;
+  border-radius:3px 17px 3px 3px;
+  pointer-events:none;
+  background:none;
+  transform:none;
+}
+#content :is(.welcome .eyebrow,.bk-cover>small,.gym-start .eyebrow) {
+  display:block;
+  width:fit-content;
+  max-width:100%;
+  color:#641431;
+  background:var(--ivory);
+  outline:1px dashed #a05869;
+  outline-offset:-4px;
+  padding:7px 16px;
+  border-radius:28px;
+  font:700 11px/1.45 system-ui;
+  letter-spacing:.1em;
+  rotate:-2deg;
+  margin-bottom:16px;
+}
+#content :is(.st-head,.wf-head,.my-title,.gym-title,.bk-search,.subtitle-head) h2,
+#content :is(.my-empty,.album-cover,.gym-top,.gym,.watch-layout) :is(h1,h2),
+#content .panel .subtitle-head h2 {color:#781332}
+#content :is(.secondary,.bk-tools button,.album-controls button,.sheet-lab button,.upload,.tag,.gym-review button) {
+  border-radius:32px;
+}
+#content :is(.secondary,.upload,.tag,.album-controls button) {
+  background:#dbe7f3;color:#41293c;border-color:#aec2da;
+}
+#content :is(.cr-sheet,.my-empty,.chapter-route,.study-sheet,.gym-mode,.bk-row,.lesson-topic-card,.lex-lesson,.st-tools.training-plan,.talk-shelf>article) {
+  box-shadow:var(--stack);
+}
+#content :is(.my-empty,.chapter-route,.gym-mode,.lesson-topic-card,.bk-row,.cr-sheet,.lex-lesson) {
+  background-color:#fffcf3;
+  border-color:#dfcabc;
+  border-radius:5px 16px 5px 5px;
+}
+#content :is(.gym-mode,.bk-row,.lesson-topic-card,.theme-card,.grammar-row,.wf-card):is(:hover,:focus-visible) {
+  border-color:#a66579;
+  box-shadow:0 4px #fffaf0,0 6px #b89a9a,0 12px 20px #57233c20;
+}
+#content :is(.wf-card,.gym-mode,.grammar-row,.theme-card,.lesson-topic-card,.bk-row,.st-folder,.level-button) {
+  -webkit-tap-highlight-color:transparent;
+}
+#content :is(.wf-card,.gym-mode,.grammar-row,.theme-card,.lesson-topic-card,.bk-row,.st-folder,.level-button):focus-visible {
+  outline:3px solid #36638d;outline-offset:3px;
+}
+
+/* Cinema ticket and a lined transcript. */
+#content .watch-layout>.panel,#content .panel:has(.link-form) {
+  background:var(--ruled),#fffbef;
+  box-shadow:var(--stack);
+  border-radius:6px;
+  border-top:5px solid var(--wine);
+}
+#content .watch-layout>.panel:last-child {
+  border-top-color:#93b2d3;
+  background:linear-gradient(90deg,#aec4de 0 6px,transparent 6px),#fffbef;
+}
+#content .empty-player {
+  background:radial-gradient(ellipse at 50% 65%,#4a324a,#271829);
+  border-block:12px solid #281627;
+  outline:2px dashed #e6c6bd73;
+  outline-offset:-9px;
+}
+#content .play-circle {background:#941938;border:1px solid #ffe4c7}
+#content .subtitle-line {border-bottom:1px dashed #ba9fa7}
+#content .subtitle-line .time {color:#852043}
+#content .track-actions button {border-radius:20px}
+
+/* Personal card index */
+#wf-panel {
+  background:var(--squared),#f6efe5;
+  border:1px solid #dfc5bb;
+  border-radius:5px;
+  padding:clamp(16px,2.4vw,36px);
+}
+#wf-panel .wf-card {
+  background:var(--paper) 0 0/140px,var(--cover);
+  background-blend-mode:soft-light;
+  outline:1px dashed #64324c66;outline-offset:-7px;
+  padding:22px;border-radius:0 14px 6px 6px;
+}
+#wf-panel .wf-card[aria-pressed=true] {--cover:var(--wine);outline-color:#fff5da99}
+#content .my-empty {background:var(--ruled),#fffcf4;border-left:7px solid #b5cbe4}
+#content .my-layout .training-plan {background:var(--squared),#fffbf0}
+#content .mastery {border-radius:30px}
+#content .wf-totals button {border-radius:22px}
+
+/* Exercise deck and film tickets */
+.gym-top>div,.cr-cover>div,.cr-cover progress,.album-spread>* {min-width:0;max-width:100%}
+#content .gym-top h1 {font-size:clamp(32px,5.2vw,72px)}
+#content .gym-start h2 {color:#fffbf2}
+#content .gym-postcard {mask:var(--perforation);outline:1px solid #912740;outline-offset:-10px}
+#content .gym-review button {background:#e2ebf5;border:1px solid #afc1d9;color:#51273a}
+#content .gym .gym-modes {counter-reset:mode;gap:22px 16px}
+#content .gym-mode {position:relative;counter-increment:mode;background:var(--ruled),#fffaf1}
+#content .gym-mode:after {
+  content:counter(mode,decimal-leading-zero);
+  position:absolute;right:15px;top:0;
+  background:var(--wine);color:var(--ivory);font:700 22px/1 var(--book);
+  padding:9px 8px 18px;clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%);
+}
+#content .gym-mode:nth-child(even):after {background:#c2d5e8;color:#58243a}
+#content .gym-mode .gym-icon {
+  mask:var(--perforation);border-radius:0;
+  width:54px;height:54px;
+  outline:1px solid #8a516488;outline-offset:-6px;
+}
+#content .gym-mode strong {color:#741934}
+#content .gym-week {background:var(--squared),#fffaf0}
+#content .ticket {border-color:#b59797;box-shadow:var(--stack)}
+
+/* Word collection and illustrated postage. */
+#content .st-folder:first-child {--cloth:#881735}
+#content .st-folder:nth-child(2) {--cloth:#456482}
+#content .st-folder:nth-child(3) {--cloth:#59394a}
+#content .topic-library {
+  background:var(--squared),#f6efe6;
+  padding:clamp(10px,1.5vw,25px);
+  border:1px solid #dfc5bb;
+}
+#theme-grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px}
+#theme-grid .theme-card {
+  grid-template-columns:68px minmax(0,1fr);
+  gap:15px;position:relative;
+  padding:20px 14px;
+  color:#612039;
+  background-color:#fffcf2;
+  border-radius:4px;
+  min-height:130px;
+  box-shadow:0 3px #ede0cf,0 6px 10px #471a3214;
+}
+#theme-grid .theme-card small {font-size:10px;color:#76475a;padding-right:37px;overflow-wrap:anywhere;letter-spacing:.08em}
+#theme-grid .theme-card strong {font-size:clamp(21px,1.65vw,26px);text-wrap:balance}
+#theme-grid .theme-card em {font:italic 14px/1.4 Georgia;color:#624c44}
+#theme-grid .theme-card b {
+  position:absolute;right:9px;top:9px;
+  background:#f3e5e3;color:#782340;
+  font:600 11px/1.5 system-ui;border-radius:18px;padding:2px 6px;
+}
+.postal {
+  display:block;rotate:-5deg;
+  background:#f5e5cb;
+  mask:var(--perforation);
+  padding:8px;
+  outline:1px solid #986d63;outline-offset:-6px;
+  transition:rotate .25s,scale .25s;
+}
+#theme-grid .postal svg {
+  background:#c9dced;
+  display:block;
+  width:100%;height:auto;
+  padding:2px;
+  stroke:#512639;stroke-width:1.55;
+  border-radius:0;
+}
+#theme-grid .theme-card:nth-child(3n+2) .postal svg {background:#f1cabc}
+#theme-grid .theme-card:nth-child(3n) .postal svg {background:#d4dfd4}
+.theme-card:nth-child(even) .postal {rotate:4deg}
+@media(prefers-reduced-motion:no-preference) {
+  .theme-card:is(:hover,:focus-visible) .postal {rotate:0deg;scale:1.1}
+}
+#content .lex-lesson {border-top:4px solid #b6cbe2}
+
+/* Cheat sheet binder */
+#content .album-spread {border-color:#881b39;box-shadow:var(--stack)}
+#content .album-cover {
+  position:relative;
+  background:var(--stripes);
+  color:#6a1431;
+  overflow-wrap:anywhere;
+  padding:clamp(20px,4vw,60px);
+}
+#content .album-cover>div {min-width:0}
+#content .album-cover :is(h2,p,span) {
+  display:block;padding:14px;background:#fffbef;color:#701434;
+  box-shadow:0 3px 6px #40172e2b;
+}
+#content .album-cover h2 {rotate:-3deg;padding:26px 16px;mask:var(--perforation);font-size:clamp(30px,3.8vw,52px)}
+#content .album-cover h2 em {color:#881a3b}
+#content .album-cover:after {
+  content:"";position:absolute;inset:2% -20px 2% auto;width:40px;
+  background:url(assets/slovo-ring.svg) center/100% auto space;
+  pointer-events:none;z-index:1;
+}
+#content .album-tabs button {color:#54233a;background:#c7d9ec}
+#content .album-tabs button:nth-child(even) {background:#f1ddd5}
+#content .album-tabs button.active {background:var(--wine);color:white}
+#content .sheet-heading {background-color:#79233e;color:white}
+#content .sheet-item {border:1px solid #dac2bb;border-radius:5px}
+#content .sheet-item strong {color:#75203a}
+#content .album-controls button {color:#57132c}
+#content .mem-directory,#content .contrast-shelf {border-left:6px solid #9db9d6;border-radius:4px 18px 18px 4px;box-shadow:var(--stack)}
+#content .contrast-shelf {border-left-color:var(--wine)}
+
+/* Course contents and grammar notebook */
+#content .bk-res {background:var(--stripes);padding:16px;border-radius:6px}
+#content .bk-res button {background:#fffbf0;border-color:#ad7182;color:#68182f}
+.bk .bk-parts button {position:relative;margin-top:12px;border-radius:0 18px 3px 3px}
+.bk .bk-parts button:before {
+  content:"";position:absolute;top:-11px;left:-1px;width:40%;height:13px;
+  background:inherit;clip-path:polygon(0 0,78% 0,100% 100%,0 100%);border-radius:8px 0 0;
+}
+#content .bk-row b,#content .grammar-row .grammar-number {
+  background:#c6d9eb;color:#68213a;mask:var(--perforation);border-radius:0;
+  font:italic 600 21px/1 var(--book);
+  padding:12px;min-width:46px;text-align:center;
+}
+#content :is(.bk-row,.grammar-row):nth-child(3n+2) :is(b:first-child,.grammar-number) {background:#f2d5d0}
+#content .chapter-route,#content .cr-cover {background:var(--ruled),#fffbef}
+#content .grammar-list {padding:14px;background:var(--squared),#f7efe5;border:1px solid #dbc1bc;gap:14px}
+#content .grammar-row {border-radius:4px;background-color:#fffcf2;box-shadow:0 3px #e6d8c6;min-width:0;max-width:100%}
+#content .grammar-row-main {min-width:0;overflow-wrap:anywhere}
+#content .grammar-row-status {flex-shrink:0}
+#content .level-button {border-radius:14px 14px 3px 3px}
+#content .chapter-route {border-top:5px solid var(--wine)}
+#content .cr-cover h2 {overflow-wrap:anywhere}
+@media(max-width:700px) {
+  #content .album-spread {grid-template-columns:minmax(0,1fr)}
+  #content .album-cover:after {display:none}
+  #content .album-cover h2 {font-size:32px}
+  #content .grammar-list {padding:7px}
+  #content .grammar-row {flex-wrap:wrap;gap:8px}
+  #content .grammar-row-main {flex:1 1 60%}
+  #content .grammar-row-status {margin-left:auto}
+  #content .bk-res {padding:10px}
+  #theme-grid .theme-card {grid-template-columns:56px minmax(0,1fr);gap:10px;padding:14px 10px}
+  #theme-grid .theme-card small {padding-right:34px}
+}
+
+/* A different stamp for each chapter, with a circular cancellation mark. */
+#content .postmark {
+  pointer-events:none;position:absolute;top:17%;right:5%;width:clamp(84px,8vw,130px);
+  filter:drop-shadow(3px 6px 5px #36172652);
+  rotate:10deg;
+}
+.postmark .postal {padding:10%;rotate:none;outline-offset:-7px;background:#fffae8}
+.postmark svg {display:block;width:100%;stroke:#462139;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;background:#cedeee}
+#content .postmark span {
+  position:absolute;display:grid;place-items:center;bottom:-16%;left:-46%;
+  width:78%;aspect-ratio:1;border:3px double;border-radius:50%;
+  color:#421531;opacity:.82;
+  font:700 clamp(10px,1vw,16px)/1 Georgia;letter-spacing:.08em;
+  rotate:-30deg;background:#fff3d74a;
+}
+.postmark span:before,.postmark span:after {
+  content:"✦";position:absolute;top:11%;font-size:.8em;
+}
+.postmark span:after {top:auto;bottom:11%}
+#content .bk-cover:after {clip-path:none}
+#content .player-box:has(.empty-player) {background:#271829}
+#content .empty-player {width:100%;box-sizing:border-box}
+#content .grammar-row:nth-child(3n+2) .grammar-row-status b {background:none}
+#content .chapters .mem-directory {box-shadow:none;border:0}
+#content .gym-start small {color:#ffebcf}
+#content .sheet-heading>div {min-width:0;overflow-wrap:anywhere}
+#content .sheet-heading .topic-stamp {flex-shrink:0}
+#content .album-cover h2 {text-align:center}
+@media(max-width:850px) {
+  #content .postmark {display:none}
+}
+@media(max-width:480px) {
+  #content .sheet-heading {padding:12px;gap:8px;flex-wrap:wrap}
+  #content .sheet-heading>div:first-child {flex:1 1 124px}
+  #content .sheet-heading .topic-stamp {width:60px;height:60px}
+  #content .sheet-heading h2 {font-size:22px}
+  #content .gym-top h1 {font-size:clamp(29px,9vw,38px)}
+  #content .gym-top>div {width:100%}
+  #content .gym-top .eyebrow {letter-spacing:.07em}
+  #content .welcome {background-position:60% center}
+  #content .welcome:before {background:linear-gradient(90deg,#580e26,#63132fe0 60%,#65223766)}
+}
+
+/* Inside the workbook and personal word lists */
+#content .bk-paper {
+  position:relative;
+  background:var(--ruled),#fffcf4;
+  border-left:8px solid var(--wine);
+  box-shadow:var(--stack);
+}
+#content .bk-spread article {
+  border-radius:3px;
+  background:#f6e1d9;
+  outline:1px dashed #aa7c76;outline-offset:-6px;
+}
+#content .bk-spread article+article {background:#dceaf5;outline-color:#7192ae}
+#content .bk-line {border-bottom-style:dashed}
+#content .bk-task:not(.bk-ok) {background:#fffaf0;border-radius:4px 14px 4px 4px;box-shadow:0 3px #d8caba}
+#content .my-word,#content .lex .st-row {
+  border-radius:3px 14px 3px 3px;
+  box-shadow:var(--stack);
+  background-color:#fffcf5;
+  border-top:4px solid #aac2d9;
+}
+#content :is(.my-word,.st-row):nth-child(3n+2) {border-top-color:#bd7784}
+#content .training-plan:before {background:var(--wine)}
+#content .my-layout .training-plan:before {
+  background:url(assets/slovo-clip.svg) center/contain no-repeat;
+  width:43px;height:53px;top:-29px;right:9%;
+  clip-path:none;rotate:7deg;pointer-events:none;
+  filter:drop-shadow(1px 3px 2px #4f253448);
+}
+#content .my-layout {row-gap:36px}
+#content .watch-layout .panel:first-child .subtitle-head {
+  border-bottom:1px dashed #9c7980;padding-bottom:12px;
+}
+#content .watch-layout .panel:last-child .subtitle-head .tag {
+  background:#f0d7dc;color:#641733;rotate:3deg;
+}
+#content .panel:has(.link-form) {
+  border:1px solid #dacac2;
+  border-left:9px solid var(--wine);
+  background:var(--squared),#fffaf0;
+  background-blend-mode:normal;
+}
+#content .watch-layout .panel:has(.player-box) {
+  border-top:10px solid transparent;
+  background-blend-mode:normal;
+  background:linear-gradient(#fffaf0,#fffaf0) padding-box,
+    repeating-linear-gradient(90deg,#50243a 0 7px,#fff9e8 7px 15px,#50243a 15px 20px) border-box;
+}
+#content .gym-mode:after {pointer-events:none}
+#content .gym-start>div:first-child small {display:inline-block;background:var(--ivory);color:#74142e;padding:7px 16px;border-radius:25px;outline:1px dashed #984e5e;outline-offset:-4px;rotate:-2deg}
+#content .chapter-route small {color:#852043}
+#content .grammar-list {margin-top:4px}
+#content .bk-cover~.welcome {margin-top:40px}
+@media(min-width:950px) {
+  #content .bk-paper {padding-left:56px}
+  #content .bk-paper:before {
+    content:"";position:absolute;inset:20px auto 20px -24px;
+    width:44px;background:url(assets/slovo-ring.svg) center/100% auto space;
+    pointer-events:none;
+  }
+}

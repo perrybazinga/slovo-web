@@ -272,6 +272,11 @@ function render() {
   document.querySelectorAll('.top-categories button').forEach(button => { const active = button.dataset.page === page; button.classList.toggle('active', active); if (active) button.setAttribute('aria-current', 'page'); else button.removeAttribute('aria-current'); });
   chapters.sync();
   updateWordCount(); content.innerHTML = page === 'home' ? home() : page === 'lessons' ? lessonsPage() : page === 'sheets' ? studySheets() : page === 'watch' ? watch() : page === 'words' ? dictionary() : page === 'vocab' ? vocabulary() : page === 'grammar' ? grammar() : practice();
+  const cover = content.querySelector('.bk-cover, .welcome');
+  const coverArt = {watch:'Technology', words:'Stories', vocab:'Travel', sheets:'Concepts', lessons:'Study', grammar:'Descriptions'};
+  if (cover && coverArt[page]) {
+    cover.insertAdjacentHTML('beforeend', `<div class="postmark" aria-hidden="true">${study.stamp(coverArt[page])}<span>SLOVO</span></div>`);
+  }
   if (page === 'watch') {
     $('#source-form').onsubmit = event => { event.preventDefault(); try { const url = new URL($('#source-input').value); if (url.protocol !== 'https:' || !(url.hostname === 'godeaf.one' || url.hostname.endsWith('.godeaf.one'))) throw Error(); source = url.href; localStorage.setItem(sourceKey, source); render(); flash('Ссылка сохранена'); } catch { alert('Введите ссылку HTTPS на страницу godeaf.one.'); } };
     $('#video-file').onchange = e => { const f = e.target.files[0]; if (!f) return; if (videoURL) URL.revokeObjectURL(videoURL); watchPosition=0; videoURL = URL.createObjectURL(f); videoName = f.name; render(); };

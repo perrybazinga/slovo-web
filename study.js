@@ -264,92 +264,91 @@ const study = (() => {
       .join('')}</select>${btn('learn', 'Начать занятие →', true)}</div>`;
   // Topic keys are stable across all three nested frequency ranges.
   const themes = [
-    [
-      'Истории',
-      'Stories',
-      'M12 6Q6 3 2 5V19Q6 17 12 20Q18 17 22 19V5Q18 3 12 6V20',
-    ],
-    [
-      'Путешествия',
-      'Travel',
-      'M3 8H21V20H3ZM8 8V5Q8 4 9 4H15Q16 4 16 5V8M7 8V20M17 8V20',
-    ],
-    [
-      'Общение',
-      'Conversation',
-      'M4 17Q1 14 2 10Q3 3 12 3Q22 3 22 12Q21 20 9 19L4 22ZM7 9H17M7 13H14',
-    ],
-    ['Работа', 'Work', 'M3 7H21V20H3ZM8 7V4H16V7M3 12Q12 16 21 12M12 12V16'],
-    ['Природа и животные', 'Nature', 'M3 21L15 10M6 18Q1 6 21 3Q20 22 6 18'],
-    [
-      'Еда и напитки',
-      'Food & drink',
-      'M3 9H17V14Q17 20 10 20Q3 20 3 14ZM17 10H20Q24 15 17 16M7 6L8 3M12 6L13 3',
-    ],
-    ['Дом и быт', 'Home', 'M2 11L12 3L22 11M5 9V21H19V9M10 21V14H14V21'],
-    [
-      'Люди и отношения',
-      'People',
-      'M9 4A4 4 0 1 1 8.99 4M2 21Q3 10 16 16L17 21M16 5Q22 8 16 12M19 15L22 20',
-    ],
-    [
-      'Характер и чувства',
-      'Feelings',
-      'M12 21L3 12C-2 4 8 1 12 7C16 1 26 4 21 12Z',
-    ],
-    ['Учёба', 'Study', 'M2 9L12 4L22 9L12 14ZM6 12V17Q12 22 18 17V12M22 9V17'],
-    [
-      'Одежда и внешность',
-      'Style',
-      'M12 10Q16 7 13 4Q10 2 9 6M12 10L2 17V19H22V17Z',
-    ],
-    ['Тело и здоровье', 'Health', 'M9 3H15V9H21V15H15V21H9V15H3V9H9Z'],
-    [
-      'Деньги и покупки',
-      'Shopping',
-      'M5 8H19L21 21H3ZM9 11V6A3 3 0 0 1 15 6V11',
-    ],
-    [
-      'Спорт и игры',
-      'Sport',
-      'M12 2A10 10 0 1 1 11.99 2M2 12H22M12 2V22M5 5Q12 12 5 19M19 5Q12 12 19 19',
-    ],
-    ['Технологии', 'Technology', 'M2 4H22V17H2ZM12 17V21M7 21H17'],
-    [
-      'Время и числа',
-      'Time & numbers',
-      'M12 2A10 10 0 1 1 11.99 2M12 6V12L16 15',
-    ],
-    [
-      'Общество',
-      'Society',
-      'M2 9L12 3L22 9ZM6 12V18M12 12V18M18 12V18M3 21H21',
-    ],
-    [
-      'Закон и безопасность',
-      'Law',
-      'M12 2L21 6Q22 17 12 22Q2 17 3 6ZM8 12L11 15L16 9',
-    ],
-    ['Действия', 'Actions', 'M3 12H21M13 4L21 12L13 20'],
-    ['Описание', 'Descriptions', 'M4 16L17 3L21 7L8 20L3 21ZM14 6L18 10'],
-    [
-      'Связки',
-      'Connectors',
-      'M10 8L14 4A5 5 0 1 1 21 11L17 15M14 16L10 20A5 5 0 1 1 3 13L7 9M8 16L16 8',
-    ],
-    ['Наречия', 'Adverbs', 'M3 7H21M3 12H17M3 17H13'],
-    [
-      'Предлоги',
-      'Prepositions',
-      'M12 22Q-3 4 12 3Q27 4 12 22M12 7A3 3 0 1 1 11.99 7',
-    ],
-    [
-      'Местоимения и артикли',
-      'Pronouns & articles',
-      'M3 19L10 4L17 19M6 13H14M19 10V19',
-    ],
-    ['Понятия и явления', 'Concepts', 'M9 17Q-1 6 12 3Q25 6 15 17ZM9 21H15'],
+    ['Истории', 'Stories'],
+    ['Путешествия', 'Travel'],
+    ['Общение', 'Conversation'],
+    ['Работа', 'Work'],
+    ['Природа и животные', 'Nature'],
+    ['Еда и напитки', 'Food & drink'],
+    ['Дом и быт', 'Home'],
+    ['Люди и отношения', 'People'],
+    ['Характер и чувства', 'Feelings'],
+    ['Учёба', 'Study'],
+    ['Одежда и внешность', 'Style'],
+    ['Тело и здоровье', 'Health'],
+    ['Деньги и покупки', 'Shopping'],
+    ['Спорт и игры', 'Sport'],
+    ['Технологии', 'Technology'],
+    ['Время и числа', 'Time & numbers'],
+    ['Общество', 'Society'],
+    ['Закон и безопасность', 'Law'],
+    ['Действия', 'Actions'],
+    ['Описание', 'Descriptions'],
+    ['Связки', 'Connectors'],
+    ['Наречия', 'Adverbs'],
+    ['Предлоги', 'Prepositions'],
+    ['Местоимения и артикли', 'Pronouns & articles'],
+    ['Понятия и явления', 'Concepts'],
   ];
+  // Each miniature uses a shared palette over the same perforated paper.
+  const stamp = (() => {
+    const cream = '#fff8df', red = '#b92d48', blue = '#7495b8', gold = '#edb76a';
+    const ink = (fill, d) => `<path fill="${fill}" d="${d}"/>`;
+    const line = d => ink('none', d);
+    const dot = (x,y,r,fill) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}"/>`;
+    const motifs = {
+      Stories: ink(red,'M6 17L25 20L44 17V40L25 43L6 40Z') +
+        ink(cream,'M25 18Q18 12 9 14V36Q18 34 25 40Q32 34 41 36V14Q32 12 25 18Z') +
+        line('M25 18V40M13 21l8 2m-8 3 8 2m8-5 7-2m-7 7 6-2') + ink(red,'M31 14V9H37V19L34 16L31 19Z'),
+      Travel: line('M18 18V11H31V18M12 41v2m26-2v2') +
+        ink(gold,'M9 17H41Q45 17 45 21V36Q45 40 41 40H9Q5 40 5 36V21Q5 17 9 17Z') +
+        ink(red,'M12 17h4v23h-4zM34 17h4v23h-4z') + ink(cream,'M19 26l10-4 3 8-10 4Z'),
+      Conversation: ink(blue,'M38 20Q46 21 45 30T39 38L41 44L31 39H23Q15 38 15 31Z') +
+        ink(cream,'M14 10H28Q38 10 38 21T28 32H20L10 38L12 31Q5 30 5 21T14 10Z') + [14,21,28].map(x=>dot(x,21,1.6,red)).join(''),
+      Work: line('M18 16V10H32V16') + ink(red,'M6 17H44V40H6Z') +
+        ink(blue,'M5 16H45V27L25 32L5 27Z') + ink(gold,'M22 27h6v7h-6Z'),
+      Nature: dot(34,12,6,gold) + ink(blue,'M5 38L22 11L30 26L37 19L46 38Z') +
+        ink(cream,'M15 22L22 11L29 24L22 20L20 24Z') + ink('#678273','M5 34Q22 27 45 40H5Z') +
+        ink('#39685e','M12 13L5 25H8L3 33H21L16 25H19Z') + line('M12 30V42'),
+      'Food & drink': ink(gold,'M5 38Q25 47 45 38Z') + line('M35 21Q47 17 43 27Q42 31 34 31M16 15c5-4-4-5 1-9m8 9c6-4-4-6 2-10') +
+        ink(red,'M8 19H37Q36 39 23 39Q9 39 8 19Z') + ink(cream,'M22 33Q12 25 19 24L22 26Q28 21 28 27Z'),
+      Home: ink(cream,'M10 22L25 10L40 22V41H10Z') + ink(red,'M4 23L25 6L46 23L42 26L25 13L8 26Z') +
+        ink(blue,'M16 41V28H24V41M29 27h7v7h-7Z') + line('M6 41H44'),
+      People: ink(blue,'M20 40Q21 27 33 27Q45 27 46 40Z') + dot(33,19,7,gold) +
+        ink(red,'M4 40Q4 25 17 25Q30 25 30 40Z') + dot(17,16,8,cream) + line('M12 27l5 6 5-6'),
+      Feelings: ink(cream,'M5 16H45V40H5Z') + line('M5 40L23 24H27L45 40M5 16L25 31L45 16') +
+        ink(red,'M25 25C3 11 19 3 25 11C31 3 47 11 25 25Z'),
+      Study: ink(blue,'M12 22V34Q25 44 38 34V22Z') + ink(red,'M3 19L25 9L47 19L25 29Z') +
+        line('M25 19L42 22V35') + dot(42,36,2,gold) + dot(25,19,2,gold),
+      Style: ink(red,'M16 9L21 7Q25 16 29 7L34 9L45 20L38 27L34 23V42H16V23L12 27L5 20Z') +
+        ink(cream,'M16 29H34V34H16Z') + line('M16 38H34M21 13Q25 18 29 13'),
+      Health: ink(cream,'M25 43C-14 16 13 0 25 15C37 0 64 16 25 43Z') + ink(red,'M22 18h6v6h6v6h-6v6h-6v-6h-6v-6h6Z'),
+      Shopping: ink(blue,'M11 17H39L44 42H6Z') + ink(cream,'M11 17H32L36 42H6Z') +
+        line('M16 21V13A6 6 0 0 1 28 13V21') + ink(red,'M27 21L34 20L39 28L32 32L26 25Z'),
+      Sport: dot(25,25,18,gold) + line('M7 25H43M25 7V43M12 13Q27 25 12 37M38 13Q23 25 38 37'),
+      Technology: ink(blue,'M8 10H42V35H8Z') + ink(cream,'M12 14H38V31H12ZM8 35H42L47 40H3Z') +
+        ink(red,'M21 17L31 24L26 25L24 30Z'),
+      'Time & numbers': ink(red,'M6 17Q6 2 20 7ZM30 7Q44 2 44 17Z') + line('M16 39L12 44M34 39L38 44') +
+        dot(25,26,16,cream) + line('M25 14V26L33 30M13 26H15M35 26H37M25 36V38') + dot(25,26,2,red),
+      Society: ink(cream,'M9 20H41V37H9Z') + ink(red,'M5 19L25 7L45 19Z') +
+        dot(25,14,2,gold) + line('M14 20V37M20 20V37M30 20V37M36 20V37') + ink(blue,'M5 37H45V42H5Z'),
+      Law: ink(blue,'M25 6L42 13Q42 35 25 44Q8 35 8 13Z') + ink(cream,'M25 11L37 16Q37 32 25 38Q13 32 13 16Z') + line('M19 24L24 29L32 19'),
+      Actions: ink(gold,'M28 5L10 29H23L19 45L40 19H27Z') + line('M6 17H12M10 10L15 13M37 33H44M34 38L39 42'),
+      Descriptions: ink(gold,'M8 42L11 31L34 8L42 16L19 39Z') + ink(red,'M30 12L37 5L45 13L38 20Z') +
+        line('M11 31L19 39M9 38L12 41M16 32L33 15M23 42H43'),
+      Connectors: ink(blue,'M19 22L29 12A9 9 0 0 1 42 25L32 35L28 31L38 21A3.5 3.5 0 0 0 33 16L23 26Z') +
+        ink(red,'M31 28L21 38A9 9 0 0 1 8 25L18 15L22 19L12 29A3.5 3.5 0 0 0 17 34L27 24Z') + line('M17 33L33 17'),
+      Adverbs: ink(cream,'M6 34A19 19 0 0 1 44 34Z') + line('M11 27H14M16 19L18 22M25 16V19M35 19L33 22M40 27H37') +
+        ink(red,'M21 33L34 23L28 34Z') + dot(25,33,3,gold) + line('M10 40H40'),
+      Prepositions: ink(cream,'M5 27L17 23L32 27L44 23V39L32 43L17 39L5 43Z') + line('M17 24V39M32 27V43') +
+        ink(red,'M25 34Q5 8 25 6Q45 8 25 34Z') + dot(25,16,4,cream),
+      'Pronouns & articles': ink(blue,'M21 15L41 10L46 37L26 41Z') + ink(cream,'M6 10H29V39H6Z') +
+        line('M11 32L17 17H18L24 32M14 27H21M34 22Q40 20 40 26L41 31M40 26Q33 26 35 30Q37 33 40 29'),
+      Concepts: ink(gold,'M19 34Q18 29 14 25A14 14 0 1 1 36 25Q32 29 31 34Z') + ink(cream,'M19 34H31L29 42H21Z') +
+        line('M22 33L20 20L25 24L30 20L28 33M20 38H30M6 12L3 10M44 12L47 10M5 22H2M45 22H48'),
+    };
+    return name => `<i class="postal" aria-hidden="true"><svg viewBox="0 0 50 50">${motifs[name]}</svg></i>`;
+  })();
   let topic = '',
     range = 5000,
     needle = '';
@@ -376,7 +375,7 @@ const study = (() => {
     const groups = new Map(themes.map(([name, en]) => [name, []]));
     for (const word of bank.slice(0, range)) groups.get(word.topic).push(word);
     const cards = themes
-      .map(([name, en, path], i) => {
+      .map(([name, en], i) => {
         const group = groups.get(name);
         const match = norm(name + ' ' + en).includes(needle)
           ? group
@@ -392,7 +391,7 @@ const study = (() => {
             ...match.slice(0, 3),
           ]),
         ];
-        return `<button data-study="topic-${i}" class="theme-card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg><span><small>${en}</small><strong>${name}</strong><em>${preview
+        return `<button data-study="topic-${i}" class="theme-card">${stamp(en)}<span><small>${en}</small><strong>${name}</strong><em>${preview
           .slice(0, 3)
           .map((w) => esc(w.word))
           .join(' · ')}</em></span><b>${match.length}</b></button>`;
@@ -1739,6 +1738,7 @@ ${example(w)}
     example,
     folders,
     gallery,
+    stamp,
     list,
     dashboard,
     dailyCard,
