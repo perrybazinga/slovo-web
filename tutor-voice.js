@@ -91,7 +91,7 @@ function tutorVoice(box, isBusy) {
      input.value=text;
      if(review.checked||text.length>input.maxLength){
        note.textContent=text.length>input.maxLength?'Сократите сообщение до 500 знаков.':'Проверьте текст и нажмите ↑';
-       input.focus();
+       input.focus({preventScroll:true});
      }else{
        note.textContent='';form.requestSubmit();
      }

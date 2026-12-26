@@ -5,7 +5,7 @@
  box.hidden=true;
  box.setAttribute('aria-label','Разговор на английском');
  box.innerHTML=`
- <div class="tu-head">${open.innerHTML}<strong>Slovo AI</strong>
+ <div class="tu-head">${open.innerHTML}<strong>Slovo AI</strong><strong class="tu-name">Томас Шелби</strong>
  <select aria-label="Уровень английского"><option>A1</option><option selected>A2</option><option>B1</option><option>B2</option><option>C1</option></select>
  <button class="tu-new" title="Новый разговор" aria-label="Новый разговор">↻</button>
  <button class="tu-close" aria-label="Свернуть чат">×</button></div>
@@ -48,13 +48,60 @@
    status.textContent='';
    start.hidden=true;
  }
+ // Mobile Safari pans the visual viewport without resizing the layout viewport.
+ const mobile=matchMedia('(max-width: 760px), (max-height: 510px) and (pointer: coarse)');
+ const viewport=window.visualViewport;
+ let pageY=null,frame=0;
+ function unlockPage(){
+   if(pageY===null)return;
+   document.documentElement.classList.remove('tu-full');
+   document.body.style.removeProperty('--tu-page-top');
+   window.scrollTo({top:pageY,behavior:'instant'});
+   pageY=null;
+   box.classList.remove('tu-tight');
+   for(const name of ['top','height','width','left'])box.style.removeProperty('--tu-'+name);
+ }
+ function fit(){
+   frame=0;
+   if(box.hidden||!mobile.matches){unlockPage();return}
+   const follow=feed.scrollHeight-feed.clientHeight-feed.scrollTop<45;
+   if(pageY===null){
+     pageY=window.scrollY;
+     document.body.style.setProperty('--tu-page-top',-pageY+'px');
+     document.documentElement.classList.add('tu-full');
+   }
+   const height=viewport?.height||innerHeight;
+   const width=viewport?.width||innerWidth;
+   box.style.setProperty('--tu-top',(viewport?.offsetTop||0)+'px');
+   box.style.setProperty('--tu-left',(viewport?.offsetLeft||0)+'px');
+   box.style.setProperty('--tu-height',height+'px');
+   box.style.setProperty('--tu-width',width+'px');
+   box.classList.toggle('tu-tight',height<580||innerHeight-height>120);
+   if(follow)bottom();
+ }
+ function scheduleFit(){
+   if(!box.hidden&&!frame)frame=requestAnimationFrame(fit);
+ }
+ viewport?.addEventListener('resize',scheduleFit);
+ viewport?.addEventListener('scroll',scheduleFit);
+ window.addEventListener('resize',scheduleFit);
+ mobile.addEventListener('change',scheduleFit);
  function show(visible){
    if(visible)voice?.warm();else voice?.stop();
+   if(!visible&&box.contains(document.activeElement))document.activeElement.blur();
    hideTranslation();box.hidden=!visible;
    open.setAttribute('aria-expanded',String(visible));
-   if(visible){input.focus({preventScroll:true});bottom()}
-   else (returnTo.isConnected?returnTo:open).focus({preventScroll:true});
+   cancelAnimationFrame(frame);frame=0;
+   fit();
+   if(visible){
+     (mobile.matches?$('.tu-close'):input).focus({preventScroll:true});
+     bottom();
+   }else (returnTo.isConnected?returnTo:open).focus({preventScroll:true});
  }
+ // A tap on Send should not dismiss and immediately reopen the keyboard.
+ send.addEventListener('pointerdown',e=>{
+   if(mobile.matches&&document.activeElement===input)e.preventDefault();
+ });
  function bottom(){feed.scrollTop=feed.scrollHeight}
  function add(parent,tag,text,cls=''){
    const el=document.createElement(tag);
@@ -171,7 +218,7 @@
    if(!topic){
      const chips=add(feed,'div','','tu-chips');
      for(const [name,q] of [['Кино','What was the last movie you watched?'],['Поездки','Where would you love to travel and why?'],['Работа','What do you do for work?']]){
-       add(chips,'button',name).onclick=()=>{chips.remove();history=[];feed.replaceChildren();assistant(q);input.focus()};
+       add(chips,'button',name).onclick=()=>{chips.remove();history=[];feed.replaceChildren();assistant(q);input.focus({preventScroll:true})};
      }
    }
    return true;
@@ -179,7 +226,7 @@
  reset();
  open.onclick=()=>{returnTo=open;show(box.hidden)};
  $('.tu-close').onclick=()=>show(false);
- $('.tu-new').onclick=()=>{if(reset())input.focus()};
+ $('.tu-new').onclick=()=>{if(reset())input.focus({preventScroll:true})};
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!box.hidden&&!document.querySelector('dialog[open]'))show(false)});
  document.addEventListener('click',e=>{
    const trigger=e.target.closest('[data-tutor]');
@@ -259,7 +306,7 @@
    busy=send.disabled=$('.tu-new').disabled=true;voice?.sync();
    try{
    $('.tu-chips')?.remove();
-   input.value='';input.focus();
+   input.value='';if(!mobile.matches||document.activeElement===input)input.focus({preventScroll:true});
    const userBubble=add(feed,'div','','tu-user');
    markWords(userBubble,text);
    const feedback=add(feed,'div','','tu-tip');

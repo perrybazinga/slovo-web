@@ -72,3 +72,56 @@
 #slovo-tutor .tu-translation{position:absolute;z-index:3;max-width:80%;background:#492635;color:#fffaf0;border:1px solid #fff3e4;border-radius:10px;padding:7px 12px;box-shadow:0 4px 13px #41172b33;pointer-events:none;overflow-wrap:anywhere;font-size:14px}
 #slovo-tutor .tu-quote{display:block;color:#533643;font:italic 16px/1.35 Georgia,serif;text-decoration:none;margin-top:6px}
 #slovo-tutor .tu-info [role=status]:not(:empty){display:block;margin-top:6px}
+
+/* The phone chat owns the visible area while the keyboard is present. */
+#slovo-tutor .tu-name {display:none}
+html.tu-full,html.tu-full body {overflow:hidden;overscroll-behavior:none}
+html.tu-full body {position:fixed;inset:var(--tu-page-top) 0 auto;width:100%}
+.tu-full #slovo-tutor {
+  inset:var(--tu-top) auto auto var(--tu-left);
+  width:var(--tu-width);height:var(--tu-height);
+  min-height:0;max-height:none;max-width:none;
+  margin:0;border:0;border-radius:0;box-shadow:none;
+  padding-inline:env(safe-area-inset-left,0px) env(safe-area-inset-right,0px);
+}
+.tu-full #slovo-tutor > :not(.tu-feed) {flex-shrink:0}
+.tu-full #slovo-tutor .tu-head {
+  padding:calc(4px + env(safe-area-inset-top,0px)) 8px 4px 14px;
+  gap:4px;
+}
+.tu-full #slovo-tutor .tu-head button {width:42px;height:42px;padding:0}
+.tu-full #slovo-tutor .tu-head select {font-size:16px;padding:6px;min-height:36px}
+.tu-full #slovo-tutor .tu-head strong {font-size:20px;line-height:1.1}
+.tu-full #slovo-tutor .tu-feed {
+  min-height:0;flex:1 1 0;overflow-y:auto;overflow-x:hidden;
+  padding:12px;scroll-padding-bottom:12px;
+}
+.tu-full #slovo-tutor .tu-feed>:last-child {margin-bottom:0}
+.tu-full #slovo-tutor .tu-teacher {width:86px}
+.tu-full #slovo-tutor .tu-info {gap:6px}
+.tu-full #slovo-tutor .tu-quote {font-size:14px;margin-top:3px}
+.tu-full #slovo-tutor .tu-voice {padding:4px 12px;font-size:12px}
+.tu-full #slovo-tutor .tu-voice label {min-height:32px;gap:6px}
+.tu-full #slovo-tutor .tu-voice input {width:18px;height:18px;min-height:0;flex:none}
+.tu-full #slovo-tutor form {
+  padding:6px 10px calc(9px + env(safe-area-inset-bottom,0px));
+  align-items:center;gap:7px;
+}
+.tu-full #slovo-tutor form button {flex:none;width:44px;height:44px}
+.tu-full #slovo-tutor textarea {
+  box-sizing:border-box;font:16px/22px system-ui;min-height:44px;
+  height:44px;max-height:88px;padding:10px 12px;
+  border:1px solid #d5c3bb;border-radius:20px;background:#fffcf8;
+  overflow:auto;overscroll-behavior:contain;
+}
+.tu-full #slovo-tutor textarea:focus {outline:1px solid #872044;outline-offset:-1px}
+.tu-full #slovo-tutor.tu-tight .tu-head :is(svg,strong:first-of-type),
+.tu-full #slovo-tutor.tu-tight .tu-info :is(.tu-teacher,strong,.tu-quote),
+.tu-full #slovo-tutor.tu-tight .tu-info:not(:has(.tu-start:not([hidden]),[role=status]:not(:empty))) {display:none}
+.tu-full #slovo-tutor.tu-tight .tu-name {display:block;font-size:18px}
+.tu-full #slovo-tutor.tu-tight .tu-info {max-height:18%;overflow:auto;padding-inline:12px}
+.tu-full #slovo-tutor.tu-tight .tu-info>div {margin-block:auto}
+.tu-full #slovo-tutor.tu-tight form {padding-block:3px 6px}
+.tu-full #slovo-tutor.tu-tight .tu-feed {padding:8px 12px}
+.tu-full #slovo-tutor.tu-tight :is(.tu-answer,.tu-user) {padding:8px 12px}
+.tu-full #slovo-tutor.tu-tight .tu-voice {padding-block:0;max-height:22%;overflow:auto}
