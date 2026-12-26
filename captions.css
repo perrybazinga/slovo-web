@@ -22,3 +22,33 @@
 .film-dictation .dict-status {font-size:13px;margin:12px 0 4px;color:#66473b}
 .film-dictation form[hidden] {display:none}
 .film-dictation .mem-prompt {margin:8px 0}
+
+.cinema-menu {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0}
+.cinema-menu button {
+  text-align:left;display:grid;gap:4px;padding:17px 20px;position:relative;
+  border:1px solid #d5bd98;border-radius:4px 18px 4px 4px;box-shadow:0 3px 0 #dcc7a9;
+  background:linear-gradient(95deg,#17263bf7,#192d48ba 60%,#17263b44),url(assets/jp-fuji.jpg) center/cover;color:#fff9eb
+}
+.cinema-menu button:nth-child(2) {background-image:linear-gradient(95deg,#421324fa,#601632b8 60%,#39172d44),url(assets/jp-canal.jpg)}
+.cinema-menu button:last-child {color:#61213a;background:#fff8ea}
+.cinema-menu button[aria-pressed=true],.cinema-menu button:hover {outline:2px solid #a36939;outline-offset:2px}
+.cinema-menu small {font:600 11px/1.4 system-ui;letter-spacing:.07em;text-transform:uppercase}
+.cinema-menu strong {font:600 26px/1.15 Georgia,serif}
+.cinema-menu span {font-size:14px}
+.other-cinema {margin:24px 0}
+.other-cinema summary {cursor:pointer}
+.watch-layout .subtitle-head {gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.watch-layout .subtitle-head h2 {margin:0;font-size:30px}
+#film-status:empty {display:none}
+.phrase-range {margin-top:8px;padding:10px;background:#fff9ee;border:1px solid #dec79e;border-radius:12px;color:#42232d}
+.phrase-range [data-token] {padding:6px;border-radius:5px;border:0;background:#eaded1;color:#412636;margin:3px 0;max-width:100%;overflow-wrap:anywhere}
+.phrase-range [aria-pressed=true] {color:white;background:#81243e}
+@media(max-width:760px) {
+  .cinema-menu {grid-template-columns:1fr;gap:9px}
+  .cinema-menu button {padding:11px 14px;grid-template-columns:auto 1fr;align-items:center}
+  .cinema-menu small {text-align:right;font-size:10px}
+  .cinema-menu strong {grid-area:1/1;font-size:20px}
+  .cinema-menu span {display:none}
+}
+body:has([data-chapter="watch"] #player) #corgi-pet, #film-retry[hidden] {display:none!important}
+.watch-layout .notice a {color:#78304a}

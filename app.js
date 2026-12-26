@@ -192,7 +192,43 @@ function vocabulary() {
   return `${heading('СЛОВА НА КАЖДЫЙ ДЕНЬ','Популярные слова','Выберите частотную папку или тему. Сохраняйте слова и возвращайтесь к ним по расписанию.')}${study.folders()}${conversationShelf()}${study.gallery()}<p class="notice">Словарь и прогресс хранятся в этом браузере. <a href="FREQUENCY.md" target="_blank" rel="noopener">Источники слов и примеров ↗</a></p><div class="panel vocabulary-panel"><div class="subtitle-head"><div><div class="eyebrow">КАРТОЧКИ / ${pool.length} СЛОВ</div><h2>Повторяем в своём темпе</h2></div><span class="tag">${pool.length?vocabularyIndex % pool.length + 1:0} / ${pool.length}</span></div><div class="practice-modes">${categories.map(c=>`<button data-vocab-category="${escapeHTML(c)}" class="${c===vocabularyCategory?'active':''}" aria-pressed="${c===vocabularyCategory}">${escapeHTML(c)}</button>`).join('')}</div>${talk?conversationProgress(talk.items):''}${word?`<button class="vocabulary-card ${vocabularyFlipped?'flipped':''}" type="button" data-vocab-flip aria-pressed="${vocabularyFlipped}"><span class="vocab-label">${vocabularyFlipped?'ПЕРЕВОД':'АНГЛИЙСКИЙ'}</span><strong>${escapeHTML(vocabularyFlipped?word.translation:word.word)}</strong><span class="vocab-example">${escapeHTML(vocabularyFlipped?(word.contextTranslation||word.context):word.context)}</span><span class="vocab-hint">${vocabularyFlipped?'Нажмите, чтобы увидеть слово':'Нажмите, чтобы увидеть перевод'} ↻</span></button><div class="vocabulary-actions">${conversationSets.some(set=>set.category===word.category)?study.markButton(word,'learned-'+usefulWords.indexOf(word)):''}<button class="secondary" data-vocab-prev>← Назад</button><button class="secondary" data-vocab-speak>◖ Прослушать</button><button class="secondary" data-vocab-save>＋ В мой словарь</button><button class="primary" data-vocab-next>Дальше →</button></div>`:`<p>Все карточки выучены!</p><button class="secondary" data-vocab-list="${escapeHTML(vocabularyCategory)}">Вернуться к списку</button>` }</div>`;
 }
 function time(t) { return `${String(Math.floor(t / 60)).padStart(2,'0')}:${String(Math.floor(t % 60)).padStart(2,'0')}`; }
-function watch() { return `${heading('ИСТОРИИ НА АНГЛИЙСКОМ','Ваш просмотр','Смотрите интересные истории, замечайте новые слова и сохраняйте их с контекстом.')}<section class="panel"><div class="subtitle-head"><div><div class="eyebrow">ВАША ИСТОРИЯ</div><h2 style="margin-top:7px">Фильм на GoDeaf</h2></div><span class="tag">GO DEAF ↗</span></div><p class="link-caption">Вставьте ссылку, сохраните её и откройте страницу фильма на GoDeaf.</p><form id="source-form" class="link-form"><input id="source-input" type="url" placeholder="https://14dec.godeaf.one/…" value="${escapeHTML(source)}" aria-label="Ссылка на фильм" required><button class="primary">Сохранить ссылку <span>↗</span></button></form><p class="link-caption">Фильм откроется в новой вкладке на GoDeaf. Для работы с субтитрами можно выбрать своё видео ниже.</p>${source ? `<div class="source-box"><span>${escapeHTML(source)}</span><a class="source-link" href="${escapeHTML(source)}" target="_blank" rel="noopener noreferrer">Открыть на GoDeaf ↗</a></div>` : ''}</section><div class="watch-layout"><section class="panel"><div class="subtitle-head"><div><div class="eyebrow">УСТРАИВАЙТЕСЬ УДОБНЕЕ</div><h2 style="margin-top:7px">Время смотреть</h2></div><span class="tag">ВАШЕ ВИДЕО</span></div><p class="subtitle-help">Если у вас есть видеофайл, откройте его здесь и занимайтесь с субтитрами рядом.</p><div class="player-box">${videoURL ? `<video id="player" controls src="${videoURL}"></video>` : `<div class="empty-player"><div class="play-circle">▶</div><strong>История ждёт вас</strong><p>Выберите видео на компьютере<br>или откройте фильм по сохранённой ссылке</p></div>`}<div id="video-captions" class="caption-overlay"></div></div><div class="player-foot"><div class="upload-row"><label class="upload">＋ Выбрать видео<input id="video-file" type="file" accept="video/*"></label><label class="upload">＋ English SRT/VTT<input id="subtitle-file" type="file" accept=".srt,.vtt,text/vtt"></label><label class="upload">＋ Русский SRT/VTT<input id="subtitle-ru-file" type="file" accept=".srt,.vtt,text/vtt"></label></div></div><p class="notice">${videoName ? `Видео: ${escapeHTML(videoName)}. ` : ''}${subtitleName ? `Субтитры: ${escapeHTML(subtitleName)}.` : 'Поддерживаются субтитры SRT и VTT.'} Видео и субтитры хранятся только на время открытой страницы.</p></section><section class="panel"><div class="subtitle-head"><div><div class="eyebrow">СЛУШАЙТЕ И ЗАПОМИНАЙТЕ</div><h2 style="margin-top:7px">Субтитры</h2></div><span class="tag">${cues.length ? 'ВАШИ' : 'ПРИМЕР'}</span></div><p class="subtitle-help">Нажмите на слово или на ＋ рядом со строкой, чтобы сохранить её целиком.</p>${readingRoom.markup()}${!cues.length ? '<p class="notice">Это пример. Загрузите файл субтитров для вашей истории.</p>' : ''}${!videoURL && cues.length ? '<p class="notice">При просмотре на другом сайте перемотка и подсветка строк здесь недоступны.</p>' : ''}</section></div>`; }
+let film = null;
+function selectMovie(next) {
+  $('#player')?.pause();
+  $('#player')?.remove();
+  if (videoURL.startsWith('blob:')) URL.revokeObjectURL(videoURL);
+  film = next;
+  watchPosition = 0;
+  videoURL = film?.url || '';
+  videoName = subtitleName = '';
+  cues = film ? parse(film.en) : [];
+  ruCues = film ? parse(film.ru) : [];
+  render();
+}
+function watch() {
+  return `${heading('КИНОЗАЛ YAPSLAY','Просмотр','Выберите фильм с двойными субтитрами или откройте своё видео.')}
+    <div class="cinema-menu">${films.map((f,i)=>`
+      <button data-film="${i}" aria-pressed="${film===f}">
+        <small>${f.genre} · EN + RU</small><strong>${f.title}</strong><span>${f.description}</span>
+      </button>`).join('')}
+      <button data-film="own" aria-pressed="${!film}"><small>С компьютера или телефона</small><strong>Своё видео</strong><span>Видео и субтитры SRT / VTT</span></button>
+    </div>
+    <div class="watch-layout"><section class="panel">
+      <div class="subtitle-head"><h2>${film?.title || 'Своё видео'}</h2>
+      ${film ? '<button class="secondary" id="first-line">К первой реплике ▶</button>' : ''}</div>
+      <div class="player-box">${videoURL ? `<video id="player" controls playsinline preload="metadata" src="${videoURL}"></video>` : `<div class="empty-player"><div class="play-circle">▶</div><strong>Выберите фильм выше</strong><p>Или загрузите видео и субтитры ниже</p></div>`}<div id="video-captions" class="caption-overlay"></div></div>
+      ${film ? `<p id="film-status" role="status" class="notice"></p><button id="film-retry" class="secondary" hidden>Загрузить ещё раз</button>
+        <p class="notice">© ${film.year} <a href="${film.site}" target="_blank" rel="noopener">Blender Foundation</a> · <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a> · Видео с Internet Archive<br>
+        Субтитры · <a href="${film.subs}" target="_blank" rel="noopener">EN${film===films[0]?' · авторы Wikimedia Commons':''}</a> · <a href="${film.rus}" target="_blank" rel="noopener">RU</a>${film===films[0]?' (исправлены опечатки) · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">EN CC BY-SA 4.0</a>':''}</p>
+        <label class="upload">Открыть свою копию фильма с этими субтитрами<input id="film-copy" type="file" accept="video/*"></label>` : `<div class="player-foot"><div class="upload-row"><label class="upload">＋ Выбрать видео<input id="video-file" type="file" accept="video/*"></label><label class="upload">＋ English SRT/VTT<input id="subtitle-file" type="file" accept=".srt,.vtt,text/vtt"></label><label class="upload">＋ Русский SRT/VTT<input id="subtitle-ru-file" type="file" accept=".srt,.vtt,text/vtt"></label></div></div>
+      <p class="notice">${escapeHTML([videoName,subtitleName].filter(Boolean).join(' · '))} Файлы доступны до перезагрузки страницы или смены фильма.</p>`}
+    </section>
+    <section class="panel"><div class="subtitle-head"><h2>Субтитры</h2><span class="tag">${cues.length ? 'Реплик · '+cues.length : 'ПРИМЕР'}</span></div>
+      <p class="subtitle-help">Нажмите на слово для перевода. «Часть фразы» выделит несколько слов, а ＋ сохранит всю реплику.</p>
+      ${readingRoom.markup()}
+    </section></div>
+    <details class="other-cinema"><summary>Ссылка на фильм в GoDeaf</summary><section class="panel"><div class="subtitle-head"><div><div class="eyebrow">ВАША ИСТОРИЯ</div><h2 style="margin-top:7px">Фильм на GoDeaf</h2></div><span class="tag">GO DEAF ↗</span></div><p class="link-caption">Вставьте ссылку, сохраните её и откройте страницу фильма на GoDeaf.</p><form id="source-form" class="link-form"><input id="source-input" type="url" placeholder="https://14dec.godeaf.one/…" value="${escapeHTML(source)}" aria-label="Ссылка на фильм" required><button class="primary">Сохранить ссылку <span>↗</span></button></form><p class="link-caption">Фильм откроется в новой вкладке на GoDeaf. Чтобы пользоваться помощником YapSlay поверх фильма, откройте эту ссылку в Google Chrome с установленным расширением.</p>${source ? `<div class="source-box"><span>${escapeHTML(source)}</span><a class="source-link" href="${escapeHTML(source)}" target="_blank" rel="noopener noreferrer">Открыть на GoDeaf ↗</a></div>` : ''}</section></details>`;
+}
 function dictionary() { return study.savedPage(); }
 function practice() {
   return grammarQuiz ? grammarLab.view() : study.dashboard();
@@ -275,9 +311,35 @@ function render() {
   updateWordCount(); content.innerHTML = page === 'home' ? home() : page === 'lessons' ? lessonsPage() : page === 'sheets' ? studySheets() : page === 'watch' ? watch() : page === 'words' ? dictionary() : page === 'vocab' ? vocabulary() : page === 'grammar' ? grammar() : practice();
   if (page === 'watch') {
     $('#source-form').onsubmit = event => { event.preventDefault(); try { const url = new URL($('#source-input').value); if (url.protocol !== 'https:' || !(url.hostname === 'godeaf.one' || url.hostname.endsWith('.godeaf.one'))) throw Error(); source = url.href; learnerStore.setItem(sourceKey, source); render(); flash('Ссылка сохранена'); } catch { alert('Введите ссылку HTTPS на страницу godeaf.one.'); } };
-    $('#video-file').onchange = e => { const f = e.target.files[0]; if (!f) return; if (videoURL) URL.revokeObjectURL(videoURL); watchPosition=0; videoURL = URL.createObjectURL(f); videoName = f.name; render(); };
-    $('#subtitle-file').onchange = async e => { const f = e.target.files[0]; if (!f) return; const parsed = parse(await f.text()); if (!parsed.length) { alert('Не удалось прочитать субтитры. Попробуйте файл SRT или VTT.'); return; } cues = parsed; subtitleName = f.name; const player = $('#player'); const position = player?.currentTime || 0; const wasPlaying = player && !player.paused; render(); const newPlayer = $('#player'); if (newPlayer) { newPlayer.currentTime = position; if (wasPlaying) newPlayer.play().catch(() => {}); } flash('Субтитры загружены'); };
-    $('#subtitle-ru-file').onchange = async e => { const f=e.target.files[0]; if (!f) return; const parsed=parse(await f.text()); if (!parsed.length) { alert('Не удалось прочитать субтитры.'); return; } ruCues=parsed; flash('Русские субтитры загружены'); readingRoom.updateRu(); };
+    document.querySelectorAll('[data-film]').forEach(button => button.onclick = () => {
+      const next = films[button.dataset.film] || null;
+      if (next !== film) selectMovie(next);
+      if (!next) $('#video-file').click();
+    });
+    if (film) {
+      const player = $('#player'), status = $('#film-status');
+      const retry = $('#film-retry');
+      retry.onclick = () => {
+        retry.hidden = true;
+        status.textContent = '';
+        const position = player.currentTime;
+        player.load();
+        if (position) player.currentTime = position;
+      };
+      player.onerror = () => {
+        retry.hidden = false;
+        status.textContent = 'Видео недоступно. Проверьте соединение или откройте свою копию ниже. Субтитры и словарь работают отдельно.';
+      };
+      if (player.error) player.onerror();
+      $('#first-line').onclick = () => {
+        readingRoom.stop();
+        player.currentTime = cues[0].start;
+        player.play().catch(() => { if (!player.error) status.textContent = 'Нажмите ▶ на видео для запуска.'; });
+      };
+    }
+    ($('#video-file') || $('#film-copy')).onchange = e => { const f = e.target.files[0]; if (!f) return; if (videoURL.startsWith('blob:')) URL.revokeObjectURL(videoURL); watchPosition=0; videoURL = URL.createObjectURL(f); videoName = f.name; render(); };
+    if (!film) $('#subtitle-file').onchange = async e => { const f = e.target.files[0]; if (!f) return; const parsed = parse(await f.text()); if (!parsed.length) { alert('Не удалось прочитать субтитры. Попробуйте файл SRT или VTT.'); return; } cues = parsed; subtitleName = f.name; const player = $('#player'); const position = player?.currentTime || 0; const wasPlaying = player && !player.paused; render(); const newPlayer = $('#player'); if (newPlayer) { newPlayer.currentTime = position; if (wasPlaying) newPlayer.play().catch(() => {}); } flash('Субтитры загружены'); };
+    if (!film) $('#subtitle-ru-file').onchange = async e => { const f=e.target.files[0]; if (!f) return; const parsed=parse(await f.text()); if (!parsed.length) { alert('Не удалось прочитать субтитры.'); return; } ruCues=parsed; flash('Русские субтитры загружены'); readingRoom.updateRu(); };
     readingRoom.init();
     const current=$('#player');
     if(current && watchPosition>0) current.currentTime=watchPosition;
