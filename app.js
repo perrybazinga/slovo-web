@@ -208,6 +208,7 @@ function watch() {
       </button>`).join('')}
       <button data-film="own" aria-pressed="${!film}"><small>С компьютера или телефона</small><strong>Своё видео</strong><span>Видео и субтитры SRT / VTT</span></button>
     </div>
+    ${filmShelf.html()}
     <div class="watch-layout"><section class="panel">
       <div class="subtitle-head"><h2>${film?.title || 'Своё видео'}</h2>
       ${film ? '<button class="secondary" id="first-line">К первой реплике ▶</button>' : ''}</div>
@@ -341,6 +342,7 @@ function render() {
     ($('#video-file') || $('#film-copy')).onchange = e => { const f = e.target.files[0]; if (!f) return; if (videoURL.startsWith('blob:')) URL.revokeObjectURL(videoURL); watchPosition=0; videoURL = URL.createObjectURL(f); videoName = f.name; render(); };
     if (!film) $('#subtitle-file').onchange = async e => { const f = e.target.files[0]; if (!f) return; const parsed = parse(await f.text()); if (!parsed.length) { alert('Не удалось прочитать субтитры. Попробуйте файл SRT или VTT.'); return; } cues = parsed; subtitleName = f.name; const player = $('#player'); const position = player?.currentTime || 0; const wasPlaying = player && !player.paused; render(); const newPlayer = $('#player'); if (newPlayer) { newPlayer.currentTime = position; if (wasPlaying) newPlayer.play().catch(() => {}); } flash('Субтитры загружены'); };
     if (!film) $('#subtitle-ru-file').onchange = async e => { const f=e.target.files[0]; if (!f) return; const parsed=parse(await f.text()); if (!parsed.length) { alert('Не удалось прочитать субтитры.'); return; } ruCues=parsed; flash('Русские субтитры загружены'); readingRoom.updateRu(); };
+    filmShelf.init();
     readingRoom.init();
     const current=$('#player');
     if(current && watchPosition>0) current.currentTime=watchPosition;
