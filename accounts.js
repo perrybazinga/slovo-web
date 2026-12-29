@@ -1,9 +1,10 @@
 // Populate only with the public project URL and publishable key after applying the migration.
 const yapAccount = (() => {
-  const url='', publicKey='';
+  const url='https://rcwvgdtsjwzhhaapchde.supabase.co', publicKey='sb_publishable_0XCc2qziNk2LMKEc35wLJg_QhQ-qJO2';
   if (!url || !publicKey) return null;
   // Confirmation links return to the sign-in form. Never leave credentials in shared URLs.
-  if(location.hash.startsWith('#access_token='))history.replaceState(null,'',location.pathname);
+  const confirmed=location.hash.startsWith('#access_token=');
+  if(confirmed)history.replaceState(null,'',location.pathname);
   const sessionKey='yap.auth.v1', cacheKey='yap.account.v1';
   const synced=new Set(['slovo_words_v1','slovo-folders-v1','slovo-mastery-v1','slovo-study-v1',
     'slovo_grammar_progress_v1','slovo.workbook.v1','slovo-grammar-recall-v1','slovo.courses.v1',
@@ -37,6 +38,7 @@ const yapAccount = (() => {
     if(v===undefined)delete current.payload[k];else current.payload[k]=String(v);
     if(synced.has(k)){
       current.dirty=true;
+      if(conflict){persist();return}
       say('Сохраняю…');
       clearTimeout(timer);
       timer=setTimeout(sync,450);
@@ -67,9 +69,9 @@ const yapAccount = (() => {
         const payload=Object.fromEntries(Object.entries(current.payload).filter(([k])=>synced.has(k)));
         const revision=current.revision+1;
         const {data,error}=await table().update({payload,revision}).eq('owner',current.owner)
-          .eq('revision',current.revision).select('revision').maybeSingle();
+          .eq('revision',current.revision).select('revision');
         if(error)throw error;
-        if(!data){
+        if(data?.[0]?.revision!==revision){
           conflict=true;
           say('Прогресс изменён на другом устройстве. Скачайте копию перед выходом и войдите заново.');
           return;
@@ -119,9 +121,14 @@ const yapAccount = (() => {
       <label>Пароль<input type="password" name="password" minlength="8" autocomplete="current-password" required></label>
       <button value="login">Войти</button> <button value="register">Регистрация</button>
       <p aria-live="polite"></p>
-      <small>Аккаунт сохраняет словарь, прогресс и список фильмов в Supabase. Данные гостя остаются в браузере. Для переноса используйте экспорт и импорт в «Моём словаре».</small>
+      <small>Пока письма для регистрации доступны только команде проекта. Остальные могут заниматься без входа.</small>
+      <small>Словарь, прогресс и список фильмов сохраняются в Supabase. При первом входе можно перенести данные гостя.</small>
       </form><h3>Без входа · на этом устройстве</h3>`;
     status=block.querySelector('p');
+    if(confirmed){
+      say('Почта подтверждена. Войдите в аккаунт.');
+      queueMicrotask(()=>{if(!panel.open)panel.showModal()});
+    }
     block.querySelector('form').onsubmit=async e=>{
       e.preventDefault();
       if(busy)return;
@@ -133,6 +140,8 @@ const yapAccount = (() => {
         const db=await client();
         const {data,error}=register?await db.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname}}):
           await db.auth.signInWithPassword({email,password});
+        if(error?.status===429){say('Слишком много попыток. Попробуйте позже.');return}
+        if(error?.code==='email_address_not_authorized'){say('Для этого адреса пока недоступна отправка писем. Можно заниматься без входа.');return}
         if(error){say(register?'Регистрация не удалась. Проверьте почту и пароль или попробуйте позже.':'Проверьте почту, пароль и подтверждение регистрации.');return}
         form.reset();
         if(!data.session){say('Проверьте почту. После подтверждения вернитесь сюда и войдите.');return}
@@ -143,7 +152,16 @@ const yapAccount = (() => {
         if(!row.data)row=await db.from('yap_progress').insert({owner,payload:{}}).select('payload,revision').single();
         if(row.error)throw row.error;
         const payload=Object.fromEntries(Object.entries(row.data.payload).filter(([k,v])=>synced.has(k)&&typeof v==='string'));
-        sessionStorage.setItem(cacheKey,JSON.stringify({owner,email,payload,revision:row.data.revision,dirty:false}));
+        let dirty=false;
+        if(!Object.keys(payload).length){
+          const guest=Object.fromEntries([...synced].map(k=>[k,learnerStore.getItem(k)]).filter(([,v])=>v!==null));
+          if(Object.keys(guest).some(k=>!['slovo.monstera.v1','slovo-last-grammar-level'].includes(k)) &&
+            confirm('Это пустой аккаунт. Скопировать в него словарь и прогресс из профиля «'+learnerStore.name+'» на этом устройстве? Если профиль чужой, нажмите «Отмена», чтобы начать с нуля.')){
+            Object.assign(payload,guest);
+            dirty=true;
+          }
+        }
+        sessionStorage.setItem(cacheKey,JSON.stringify({owner,email,payload,revision:row.data.revision,dirty}));
         reset();
       }catch{say('Не удалось загрузить аккаунт. Проверьте подключение и повторите вход.')}
       finally{busy=false}

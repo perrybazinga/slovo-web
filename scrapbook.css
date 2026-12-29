@@ -938,3 +938,8 @@ dialog.access-picker {padding:24px;overflow:auto}
 .yap-login button:first-of-type {background:#7b1735;color:white}
 .yap-login p:empty {display:none}
 .yap-login h3 {margin-top:18px}
+dialog.access-picker .yap-login form {padding:12px 0 0;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+dialog.access-picker .yap-login form button {padding:10px 4px;min-height:42px}
+dialog.access-picker .yap-login form small {color:#644d49;font-size:13px;line-height:1.45}
+dialog.access-picker h2:not(#access-heading) {font-size:21px;padding-top:16px;border-top:1px solid #e1ccbd}
+dialog.access-picker .yap-login h3 {font-size:16px;border-top:1px solid #e1ccbd;padding-top:14px}

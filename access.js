@@ -25,6 +25,7 @@
   const trigger=document.querySelector('.access-open');
   trigger.title=learnerStore.name+' · Профили и ссылка на YapSlay';
   if(yapAccount){
+    panel.querySelector('#access-heading').textContent=yapAccount.current?'Мой аккаунт':'Вход в YapSlay';
     trigger.setAttribute('aria-label',yapAccount.current?'Мой аккаунт':'Войти или зарегистрироваться');
     trigger.title=trigger.getAttribute('aria-label');
   }
