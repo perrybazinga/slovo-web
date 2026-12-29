@@ -929,3 +929,12 @@ dialog.access-picker {padding:24px;overflow:auto}
 .learning-tabs small {display:block;font:500 13px/1.35 system-ui;margin-top:5px}
 @media(max-width:760px){.simple-desk {grid-template-columns:100%;gap:16px}.quick-pages {gap:9px}#content .quick-pages button{padding:12px 16px}.quick-pages strong{font-size:21px;margin:0}#content .learning-tabs button{font-size:18px;padding:10px 6px}.learning-tabs small{font-size:11px}}
 .simple-desk .folio:after {display:none}
+.access-picker [hidden] {display:none!important}
+.yap-login {overflow-wrap:anywhere}
+.yap-login form {display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.yap-login form :is(label,p,small) {grid-column:1/-1}
+.yap-login input {display:block;width:100%;margin-top:5px;font-size:16px;border:1px solid #ccb5a4;padding:10px;border-radius:10px}
+.yap-login button {border:none;border-radius:18px;background:#dbe7f0;color:#42283a;padding:10px;font-weight:650}
+.yap-login button:first-of-type {background:#7b1735;color:white}
+.yap-login p:empty {display:none}
+.yap-login h3 {margin-top:18px}

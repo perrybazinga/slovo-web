@@ -1,6 +1,6 @@
 // Local workspaces separate data, not access. Keep the original keys for the
 // existing learner. A switch reloads all modules, including pending exercises.
-const learnerStore = (() => {
+const learnerStore = yapAccount?.store || (() => {
   const listKey='slovo.profiles.v1', tabKey='slovo.learner.tab';
   const profiles=()=>{
     try {

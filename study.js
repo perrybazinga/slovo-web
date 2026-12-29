@@ -255,7 +255,7 @@ const study = (() => {
         <h2 id="learned-title"></h2><button data-scope class="secondary"></button>
         <input type="search" aria-label="Поиск по выученным" placeholder="Слово или перевод">
         <ul></ul><button class="secondary" data-copy-progress>Скачать копию прогресса</button>
-        <small>Профиль «${esc(learnerStore.name)}» в этом браузере. Для переноса откройте «Мой словарь» → «Импорт и экспорт».</small></div>`;
+        <small>Профиль «${esc(learnerStore.name)}»${yapAccount?.current?'':' в этом браузере'}. Для переноса откройте «Мой словарь» → «Импорт и экспорт».</small></div>`;
       document.body.append(learnedDialog);
       learnedDialog.querySelector('.close').onclick=()=>learnedDialog.close();
       learnedDialog.querySelector('[data-scope]').onclick=()=>{onlyCollection=!onlyCollection;drawLearned()};
