@@ -6,6 +6,7 @@ const chapters = (() => {
     label:[...tab.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join('').trim(),
     kind:'Раздел'
   }));
+  sections.push({id:'grammar',label:'Грамматика',kind:'Обучение'});
   function sync() {
     const tab = document.querySelector('.top-categories .active');
     if (!tab) return;

@@ -173,7 +173,7 @@ const navigatorSlovo=(()=>{
       const container=document.createElement('section');
       container.className='sl-recent';
       group(container,'Вернуться к материалам',last(lessons()).slice(0,3));
-      if(container.children.length) $('.folio')?.after(container);
+      if(container.children.length) $('.simple-desk')?.after(container);
     }
   }
   return {sync};

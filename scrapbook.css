@@ -910,3 +910,22 @@ dialog.access-picker {padding:24px;overflow:auto}
   }
   #content .bk-cover~.welcome {padding-top:78px}
 }
+
+.simple-desk {display:grid;grid-template-columns:1.55fr 1fr;gap:24px;align-items:stretch}
+#content .simple-desk .folio {display:block;min-width:0;margin:0;border:4px solid #841c38;overflow:hidden;border-radius:20px;box-shadow:0 4px #dec9b0}
+#content .simple-desk .plan-leaf {height:100%;padding:clamp(18px,2.4vw,36px);container-type:inline-size}
+.quick-pages {display:grid;gap:14px}
+#content .quick-pages button {text-align:left;color:#fff9eb;border:0;border-radius:15px;padding:20px 24px;font-size:15px;box-shadow:0 3px #d5b99d;background:linear-gradient(90deg,#35122dee,transparent 125%),url(assets/jp-studio.jpg) center/cover}
+#content .quick-pages button:nth-child(2){background-image:linear-gradient(90deg,#1d3049f7,transparent 125%),url(assets/jp-library.jpg)}
+#content .quick-pages button:last-child{background-image:linear-gradient(90deg,#392529f5,transparent 125%),url(assets/jp-garden.jpg)}
+#content .quick-pages button:hover {outline:2px solid #9a6037;outline-offset:2px}
+.quick-pages strong {display:block;font:600 clamp(24px,2.4vw,36px)/1.2 Georgia,serif;margin-bottom:6px}
+.desk-extra {margin:18px auto;max-width:100%;color:#76213b}
+.desk-extra summary {padding:12px 0;border-bottom:1px solid #d5be9e;cursor:pointer;font-size:17px;font-weight:650}
+.desk-extra .radio-leaf {max-width:660px;margin:12px auto}
+.learning-tabs {display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+#content .learning-tabs button {padding:12px;border:1px solid #cab4a2;background:#fffbf3;border-radius:14px;color:#75213a;font:600 23px/1.1 Georgia,serif}
+#content .learning-tabs button[aria-pressed=true] {background:#7a1d36;color:#fff9eb}
+.learning-tabs small {display:block;font:500 13px/1.35 system-ui;margin-top:5px}
+@media(max-width:760px){.simple-desk {grid-template-columns:100%;gap:16px}.quick-pages {gap:9px}#content .quick-pages button{padding:12px 16px}.quick-pages strong{font-size:21px;margin:0}#content .learning-tabs button{font-size:18px;padding:10px 6px}.learning-tabs small{font-size:11px}}
+.simple-desk .folio:after {display:none}

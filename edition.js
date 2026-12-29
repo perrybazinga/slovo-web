@@ -58,7 +58,7 @@ const edition = (() => {
     const { lesson, level, step, complete, done, max } = course.route();
     scene = course.visible().indexOf(lesson);
     index = 0;
-    return `<div class="folio">
+    return `<div class="simple-desk"><div class="folio">
       <section class="plan-leaf">
         <div class="ed-label">YAP SLAY &nbsp; / &nbsp; МОЙ АНГЛИЙСКИЙ</div>
         <div class="sp-heading"><h1 id="home-title">Истории, которые<br>учат <em>говорить.</em></h1>${listener()}</div>
@@ -68,9 +68,13 @@ const edition = (() => {
         <div class="sp-heading lesson-grow"><div><h2>${esc(lesson.title)}</h2><p>${esc(lesson.description)}</p></div>${monstera.render()}</div>
         <div class="ed-actions"><button class="primary" data-thematic-open="${lesson.id}">${complete ? 'Повторить' : step ? 'Продолжить' : 'Начать урок'} →</button><button data-go="lessons">Все уроки</button></div>
       </section>
-      <section class="radio-leaf" aria-label="Аудиопрактика">${radio()}</section>
     </div>
-    <div class="ed-links"><button data-go="words"><b aria-hidden="true">01</b>Мой словарь · <span id="ed-count">${words.length}</span></button><button data-go="practice"><b aria-hidden="true">02</b>Тренажёры</button><button data-go="grammar"><b aria-hidden="true">03</b>Грамматика</button></div>`;
+    <div class="quick-pages">
+      <button data-go="watch"><strong>Кинозал</strong>Фильмы с субтитрами</button>
+      <button data-go="words"><strong>Мой словарь</strong>Сохранено · <span id="ed-count">${words.length}</span></button>
+      <button data-go="practice"><strong>Тренажёры</strong>Повторить слова</button>
+    </div></div>
+    <details class="desk-extra"><summary>Аудиопрактика</summary><section class="radio-leaf" aria-label="Аудиопрактика">${radio()}</section></details>`;
   }
   function radio() {
     const l = course.visible()[scene];
