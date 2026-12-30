@@ -421,7 +421,7 @@ wordFolders.saved(entry);
 saveWords();
 $('#word-dialog').close();
 if(page==='words')render();
-else if(page==='vocab'&&study.size)study.refresh();
+else if(page==='vocab'&&$('.lex #st-rows'))study.refresh();
 flash('Сохранено · '+(folder||'Без папки'));
 });
 initialSection();

@@ -214,6 +214,9 @@ const study = (() => {
     const next=readMarks();
     if(next.size===marks.size&&[...next].every(k=>marks.has(k)))return;
     marks=next;
+    refreshMasteryViews();
+  }
+  function refreshMasteryViews(){
     if(page==='words')render();
     if(page==='vocab'){
       if($('.lex #st-rows'))refresh();
@@ -228,43 +231,85 @@ const study = (() => {
   window.addEventListener('pageshow',syncMarks);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncMarks()});
 
-  let learnedDialog, onlyCollection=false;
-  function drawLearned(){
+  let learnedDialog, onlyCollection=false, visibleLearned=[];
+  const indexIcon=path=>`<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg>`;
+  function drawLearned(reset=false){
+    const find=s=>learnedDialog.querySelector(s);
+    const saved=new Set(words.map(id));
     const catalog=new Map([...bank,...usefulWords,...words].map(w=>[id(w),w]));
     const all=[...marks].reverse().map(k=>{
       const [word,translation]=JSON.parse(k);
       return catalog.get(k)||{word,translation};
     });
-    const inScope=onlyCollection?scope().filter(mastered):all;
-    const search=norm(learnedDialog.querySelector('input').value);
-    const matches=inScope.filter(w=>norm(w.word+' '+w.translation).includes(search));
-    const toggle=learnedDialog.querySelector('[data-scope]');
-    toggle.hidden=!$('.lex #st-rows');
-    toggle.textContent=onlyCollection?'Все выученные · '+all.length:'Только эта подборка';
-    learnedDialog.querySelector('h2').textContent=(onlyCollection?'В подборке':'Все выученные')+' · '+inScope.length;
-    learnedDialog.querySelector('ul').innerHTML=matches.map(w=>
-      `<li><strong lang="en">${esc(w.word)}</strong><span>${esc(w.translation)}</span></li>`
-    ).join('') || '<li>'+(search?'Совпадений нет':'Здесь появятся слова и фразы, которые вы отметите галочкой.')+'</li>';
+    const collection=$('.lex #st-rows')?scope().filter(mastered):null;
+    const inScope=onlyCollection&&collection?collection:all;
+    const search=norm(find('input').value);
+    visibleLearned=inScope.filter(w=>norm(w.word+' '+w.translation).includes(search));
+    find('[data-tabs]').hidden=!collection;
+    find('[data-all]').textContent='Все · '+all.length;
+    find('[data-scope]').textContent='В подборке · '+(collection?.length||0);
+    find('[data-scope]').setAttribute('aria-pressed',String(onlyCollection));
+    find('[data-all]').setAttribute('aria-pressed',String(!onlyCollection));
+    find('#learned-title').textContent='Выученные · '+inScope.length;
+    const list=find('ul'),top=reset?0:list.scrollTop;
+    list.innerHTML=visibleLearned.map((w,i)=>{
+      const added=saved.has(id(w));
+      return `<li><div><strong lang="en">${esc(w.word)}</strong><span>${esc(w.translation)}</span></div>
+        <button data-repeat="${i}" aria-label="Вернуть в изучение · ${esc(w.word)}">${indexIcon('M4 10a8 8 0 1 1 1 7M4 4v6h6')}Снова учить</button>
+        <button data-collect="${i}" ${added?'disabled':''}>${added?indexIcon('M4 12l5 5L20 6')+'В словаре':indexIcon('M12 5v14M5 12h14')+'В словарь'}</button></li>`;
+    }).join('') || '<li>'+(search?'Совпадений нет':'Здесь появятся слова и фразы, которые вы отметите галочкой.')+'</li>';
+    list.scrollTop=top;
+  }
+  function returnToStudy(entry,button){
+    button.disabled=true;
+    const apply=()=>{
+      const next=readMarks();
+      next.delete(id(entry));
+      writeMarks(next);
+      refreshMasteryViews();
+      learnedDialog.querySelector('[role=status]').textContent='Снова в изучении · '+entry.word;
+    };
+    const failed=()=>{
+      button.disabled=false;
+      learnedDialog.querySelector('[role=status]').textContent='Не удалось обновить отметку';
+    };
+    if(navigator.locks)navigator.locks.request(learnerStore.key(masteryKey),apply).catch(failed);
+    else try{apply()}catch{failed()}
   }
   function showLearned(){
     if(!learnedDialog){
       learnedDialog=document.createElement('dialog');
       learnedDialog.className='learned-index';
       learnedDialog.setAttribute('aria-labelledby','learned-title');
-      learnedDialog.innerHTML=`<div><button class="close" aria-label="Закрыть">×</button>
-        <h2 id="learned-title"></h2><button data-scope class="secondary"></button>
-        <input type="search" aria-label="Поиск по выученным" placeholder="Слово или перевод">
-        <ul></ul><button class="secondary" data-copy-progress>Скачать копию прогресса</button>
-        <small>Профиль «${esc(learnerStore.name)}»${yapAccount?.current?'':' в этом браузере'}. Для переноса откройте «Мой словарь» → «Импорт и экспорт».</small></div>`;
+      learnedDialog.innerHTML=`<div>
+        <div class="li-cover"><h2 id="learned-title"></h2><button class="close" aria-label="Закрыть">×</button></div>
+        <div class="li-tools"><label>${indexIcon('M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6')}<input type="search" aria-label="Поиск по выученным" placeholder="Слово или перевод"></label>
+        <div data-tabs><button data-all></button><button data-scope></button></div></div>
+        <ul></ul>
+        <div class="li-foot"><small role="status"></small><button data-copy-progress title="Для переноса откройте «Мой словарь» → «Импорт и экспорт»">${indexIcon('M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4')}Скачать копию прогресса</button></div></div>`;
       document.body.append(learnedDialog);
-      learnedDialog.querySelector('.close').onclick=()=>learnedDialog.close();
-      learnedDialog.querySelector('[data-scope]').onclick=()=>{onlyCollection=!onlyCollection;drawLearned()};
-      learnedDialog.querySelector('input').oninput=drawLearned;
-      learnedDialog.querySelector('[data-copy-progress]').onclick=()=>learningTransfer.download(true);
+      const find=s=>learnedDialog.querySelector(s);
+      find('.close').onclick=()=>learnedDialog.close();
+      find('[data-tabs]').onclick=e=>{
+        if(!e.target.closest('button'))return;
+        onlyCollection=e.target.hasAttribute('data-scope');
+        drawLearned(true);
+      };
+      find('input').oninput=()=>drawLearned(true);
+      find('[data-copy-progress]').onclick=()=>learningTransfer.download(true);
+      find('ul').onclick=e=>{
+        const button=e.target.closest('button');
+        if(!button||button.disabled)return;
+        if(button.hasAttribute('data-repeat'))return returnToStudy(visibleLearned[button.dataset.repeat],button);
+        const w=visibleLearned[button.dataset.collect];
+        $('#word-dialog').addEventListener('close',()=>drawLearned(),{once:true});
+        openWord(w.word,w.context||'',null,w.translation);
+      };
     }
     onlyCollection=!!$('.lex #st-rows');
     learnedDialog.querySelector('input').value='';
-    drawLearned();
+    learnedDialog.querySelector('[role=status]').textContent='Профиль · '+learnerStore.name;
+    drawLearned(true);
     learnedDialog.showModal();
   }
   function pendingFirst(items, search) {
