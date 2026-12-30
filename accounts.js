@@ -9,7 +9,7 @@ const yapAccount = (() => {
   const synced=new Set(['slovo_words_v1','slovo-folders-v1','slovo-mastery-v1','slovo-study-v1',
     'slovo_grammar_progress_v1','slovo.workbook.v1','slovo-grammar-recall-v1','slovo.courses.v1',
     'slovo-grammar-lab-1','slovo.monstera.v1','slovo-last-grammar-level','slovo-skip-known',
-    'slovo.scene.1','yap.movies.v1']);
+    'slovo.scene.1','yap.movies.v1','yap.friends.v1']);
   const cache=JSON.parse(sessionStorage.getItem(cacheKey)||'null');
   const current=cache?.owner===JSON.parse(sessionStorage.getItem(sessionKey)||'null')?.user?.id ? cache : null;
   let sdk, timer, status, busy=false, conflict=false, stopped=false;

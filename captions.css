@@ -68,3 +68,20 @@ body:has([data-chapter="watch"] #player) #corgi-pet, #film-retry[hidden] {displa
 .movie-results button {border-radius:50%;width:40px;height:40px;border:1px solid #c59b85;color:#771837;background:#fffaf6;font-size:20px}
 #content .movie-library button[aria-pressed=true] {background:#7c1d38;color:white}
 @media(max-width:600px){.movie-tools>*{flex:1 1 100%}.movie-pages span{width:100%}}
+
+.screen-picks,.perk-scene {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.screen-picks article {background:linear-gradient(115deg,#edf4fa,#dae5f1);border:1px solid #b5c5d5;border-radius:6px 22px 6px 6px;padding:16px 20px}
+.screen-picks article+article {background:linear-gradient(115deg,#fff7ed,#f6dfe0);border-color:#e4c4bf}
+.screen-picks small {font-weight:700;letter-spacing:.13em;color:#683044}
+.screen-picks article h2 {margin:4px 0 10px;font-size:30px}
+.episode-picker {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.episode-picker select {width:auto;min-width:0;padding:8px 26px 8px 10px}
+.episode-picker a {margin-left:auto;background:#811c39;color:#fff;text-decoration:none;padding:10px 16px;border-radius:24px;font-weight:700}
+.episode-picker a:hover {background:#63122d}
+.screen-picks>p,.screen-picks>details {grid-column:1/-1}
+.screen-picks p {margin:4px 0;font-size:14px;line-height:1.55}
+.screen-picks summary {cursor:pointer;font-weight:700;color:#791836}
+#content .screen-picks .secondary {padding:7px 12px;margin-top:8px;font-size:14px}
+.perk-scene iframe {width:100%;aspect-ratio:16/9;border:0;border-radius:12px}
+@media(max-width:850px){.screen-picks,.perk-scene{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.episode-picker a{width:100%;text-align:center}.episode-picker select{flex:1}.screen-picks article{padding:12px}}
