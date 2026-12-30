@@ -93,7 +93,7 @@ const yapAccount = (() => {
       panel.querySelectorAll('.learner-controls,details,.learner-warning').forEach(el=>el.hidden=true);
       block.innerHTML=`<strong></strong><p aria-live="polite"></p><button data-sync>Сохранить сейчас</button>
         <button data-signout>Выйти</button>`;
-      block.querySelector('strong').textContent=current.email;
+      block.querySelector('strong').textContent=(current.login || current.email);
       status=block.querySelector('p');
       block.querySelector('[data-sync]').onclick=sync;
       block.querySelector('[data-signout]').onclick=async()=>{
@@ -117,11 +117,11 @@ const yapAccount = (() => {
       return;
     }
     block.innerHTML=`<form>
-      <label>Электронная почта<input type="email" name="email" autocomplete="email" required></label>
-      <label>Пароль<input type="password" name="password" minlength="8" autocomplete="current-password" required></label>
+      <label>Логин<input name="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="128" placeholder="Например, luna_27" required></label>
+      <label>Пароль<input type="password" name="password" placeholder="Не менее 8 символов" minlength="8" autocomplete="current-password" required></label>
       <button value="login">Войти</button> <button value="register">Регистрация</button>
       <p aria-live="polite"></p>
-      <small>Пока письма для регистрации доступны только команде проекта. Остальные могут заниматься без входа.</small>
+      <small>Для регистрации придумайте логин из 3–30 латинских букв, цифр или знаков _ и -. Сохраните пароль — восстановить его по почте нельзя.</small>
       <small>Словарь, прогресс и список фильмов сохраняются в Supabase. При первом входе можно перенести данные гостя.</small>
       </form><h3>Без входа · на этом устройстве</h3>`;
     status=block.querySelector('p');
@@ -134,17 +134,23 @@ const yapAccount = (() => {
       if(busy)return;
       busy=true;
       say('Подключаюсь…');
-      const form=e.target, email=form.elements.email.value.trim(),password=form.elements.password.value;
+      const form=e.target, login=form.elements.username.value.trim().toLowerCase(),password=form.elements.password.value;
       const register=e.submitter?.value==='register';
       try{
+        // Map names to non-deliverable identifiers. Keep access for existing email accounts.
+        const legacy=!register && /^[^@ ]+@[^@ ]+\.[^@ ]+$/.test(login);
+        if(!legacy&&!/^[a-z0-9_-]{3,30}$/.test(login)){
+          say('Логин должен содержать от 3 до 30 символов. Используйте латинские буквы, цифры, _ или -.');return;
+        }
+        const email=legacy?login:login+'@accounts.yapslay.invalid';
         const db=await client();
-        const {data,error}=register?await db.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname}}):
+        const {data,error}=register?await db.auth.signUp({email,password}):
           await db.auth.signInWithPassword({email,password});
         if(error?.status===429){say('Слишком много попыток. Попробуйте позже.');return}
-        if(error?.code==='email_address_not_authorized'){say('Для этого адреса пока недоступна отправка писем. Можно заниматься без входа.');return}
-        if(error){say(register?'Регистрация не удалась. Проверьте почту и пароль или попробуйте позже.':'Проверьте почту, пароль и подтверждение регистрации.');return}
+        if(error?.code==='user_already_exists'||error?.code==='email_exists'){say('Логин уже занят. Выберите другой или нажмите «Войти».');return}
+        if(error){say(register?'Не удалось зарегистрироваться. Попробуйте другой логин или повторите позже.':'Проверьте логин и пароль.');return}
         form.reset();
-        if(!data.session){say('Проверьте почту. После подтверждения вернитесь сюда и войдите.');return}
+        if(!data.session){say('Не удалось открыть аккаунт. Попробуйте войти позже.');return}
         const owner=data.user.id;
         const table=db.from('yap_progress');
         let row=await table.select('payload,revision').eq('owner',owner).maybeSingle();
@@ -161,14 +167,14 @@ const yapAccount = (() => {
             dirty=true;
           }
         }
-        sessionStorage.setItem(cacheKey,JSON.stringify({owner,email,payload,revision:row.data.revision,dirty}));
+        sessionStorage.setItem(cacheKey,JSON.stringify({owner,login,payload,revision:row.data.revision,dirty}));
         reset();
       }catch{say('Не удалось загрузить аккаунт. Проверьте подключение и повторите вход.')}
       finally{busy=false}
     };
   }
   return {current,attach,store:current&&{
-    name:current.email,shared:true,choose:false,showProfiles(){},
+    name:(current.login || current.email),shared:true,choose:false,showProfiles(){},
     key:k=>'yap.'+current.owner+'.'+k,
     getItem:k=>current.payload[k]??null,setItem:change,removeItem:k=>change(k,undefined)
   }};
