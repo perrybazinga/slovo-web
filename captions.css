@@ -85,3 +85,23 @@ body:has([data-chapter="watch"] #player) #corgi-pet, #film-retry[hidden] {displa
 .perk-scene iframe {width:100%;aspect-ratio:16/9;border:0;border-radius:12px}
 @media(max-width:850px){.screen-picks,.perk-scene{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.episode-picker a{width:100%;text-align:center}.episode-picker select{flex:1}.screen-picks article{padding:12px}}
+
+.external-catalog {margin:20px 0 12px;border:1px solid #d5b698;border-radius:14px;padding:14px 18px;background:#fffbf3}
+.external-catalog>summary {cursor:pointer;color:#771837;font-weight:700}
+.external-catalog>p {font-size:14px}
+.watch-layout {scroll-margin-top:82px}
+.cinema-menu button:nth-child(3) {background-image:linear-gradient(95deg,#14302efa,#21463dcf 60%,#203f3866),url(assets/jp-bamboo.jpg)}
+.cinema-menu button:nth-child(4) {background-image:linear-gradient(95deg,#25375afa,#263557db 60%,#39172d66),url(assets/jp-torii.jpg)}
+@media(min-width:901px){
+  .cinema-menu {grid-template-columns:repeat(4,minmax(0,1fr))}
+  .cinema-menu button:last-child {grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:12px;padding:10px;min-height:0}
+  .cinema-menu button:last-child strong {font-size:19px}
+}
+@media(max-width:900px){
+  .cinema-menu {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cinema-menu button:last-child {grid-column:1/-1}
+  .cinema-menu button {grid-template-columns:1fr}
+  .cinema-menu small {text-align:left}
+  .cinema-menu span {display:block;font-size:12px}
+}
+@media(max-width:540px){.cinema-menu {grid-template-columns:1fr}}

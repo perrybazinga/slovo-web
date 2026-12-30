@@ -194,28 +194,29 @@ function selectMovie(next) {
   if (videoURL.startsWith('blob:')) URL.revokeObjectURL(videoURL);
   film = next;
   watchPosition = 0;
-  videoURL = film?.url || '';
+  videoURL = film?.alt || film?.url || '';
   videoName = subtitleName = '';
   cues = film ? parse(film.en) : [];
   ruCues = film ? parse(film.ru) : [];
   render();
 }
 function watch() {
-  return `${heading('КИНОЗАЛ YAPSLAY','Просмотр','Выберите фильм с двойными субтитрами или откройте своё видео.')}
+  return `${heading('КИНОЗАЛ YAPSLAY','Просмотр','Бесплатно в YapSlay · Английские и русские субтитры')}
     <div class="cinema-menu">${films.map((f,i)=>`
       <button data-film="${i}" aria-pressed="${film===f}">
         <small>${f.genre} · EN + RU</small><strong>${f.title}</strong><span>${f.description}</span>
       </button>`).join('')}
       <button data-film="own" aria-pressed="${!film}"><small>С компьютера или телефона</small><strong>Своё видео</strong><span>Видео и субтитры SRT / VTT</span></button>
     </div>
-    ${filmShelf.html()}
     <div class="watch-layout"><section class="panel">
       <div class="subtitle-head"><h2>${film?.title || 'Своё видео'}</h2>
       ${film ? '<button class="secondary" id="first-line">К первой реплике ▶</button>' : ''}</div>
       <div class="player-box">${videoURL ? `<video id="player" controls playsinline preload="metadata" src="${videoURL}"></video>` : `<div class="empty-player"><div class="play-circle">▶</div><strong>Выберите фильм выше</strong><p>Или загрузите видео и субтитры ниже</p></div>`}<div id="video-captions" class="caption-overlay"></div></div>
       ${film ? `<p id="film-status" role="status" class="notice"></p><button id="film-retry" class="secondary" hidden>Загрузить ещё раз</button>
-        <p class="notice">© ${film.year} <a href="${film.site}" target="_blank" rel="noopener">Blender Foundation</a> · <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a> · Видео с Internet Archive<br>
-        Субтитры · <a href="${film.subs}" target="_blank" rel="noopener">EN${film===films[0]?' · авторы Wikimedia Commons':''}</a> · <a href="${film.rus}" target="_blank" rel="noopener">RU</a>${film===films[0]?' (исправлены опечатки) · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">EN CC BY-SA 4.0</a>':''}</p>
+        ${film.alt && !videoURL.startsWith('blob:') ? '<button id="film-quality" class="secondary"></button>' : ''}
+        ${film.license ? `<p class="notice">© ${film.year} <a href="${film.site}" target="_blank" rel="noopener">Blender Foundation</a> · <a href="https://creativecommons.org/licenses/${film.license}/" target="_blank" rel="noopener">CC ${film.license.replace('/',' ').toUpperCase()}</a><br>
+        Субтитры участников Wikimedia Commons · <a href="${film.subs}" target="_blank" rel="noopener">EN</a> · <a href="${film.rus}" target="_blank" rel="noopener">RU</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></p>` : `<p class="notice">© ${film.year} <a href="${film.site}" target="_blank" rel="noopener">Blender Foundation</a> · <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a> · Видео с Internet Archive<br>
+        Субтитры · <a href="${film.subs}" target="_blank" rel="noopener">EN${film===films[0]?' · авторы Wikimedia Commons':''}</a> · <a href="${film.rus}" target="_blank" rel="noopener">RU</a>${film===films[0]?' (исправлены опечатки) · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">EN CC BY-SA 4.0</a>':''}</p>`}
         <label class="upload">Открыть свою копию фильма с этими субтитрами<input id="film-copy" type="file" accept="video/*"></label>` : `<div class="player-foot"><div class="upload-row"><label class="upload">＋ Выбрать видео<input id="video-file" type="file" accept="video/*"></label><label class="upload">＋ English SRT/VTT<input id="subtitle-file" type="file" accept=".srt,.vtt,text/vtt"></label><label class="upload">＋ Русский SRT/VTT<input id="subtitle-ru-file" type="file" accept=".srt,.vtt,text/vtt"></label></div></div>
       <p class="notice">${escapeHTML([videoName,subtitleName].filter(Boolean).join(' · '))} Файлы доступны до перезагрузки страницы или смены фильма.</p>`}
     </section>
@@ -223,6 +224,7 @@ function watch() {
       <p class="subtitle-help">Нажмите на слово для перевода. «Часть фразы» выделит несколько слов, а ＋ сохранит всю реплику.</p>
       ${readingRoom.markup()}
     </section></div>
+    ${filmShelf.html()}
     <details class="other-cinema"><summary>Ссылка на фильм в GoDeaf</summary><section class="panel"><div class="subtitle-head"><div><div class="eyebrow">ВАША ИСТОРИЯ</div><h2 style="margin-top:7px">Фильм на GoDeaf</h2></div><span class="tag">GO DEAF ↗</span></div><p class="link-caption">Вставьте ссылку, сохраните её и откройте страницу фильма на GoDeaf.</p><form id="source-form" class="link-form"><input id="source-input" type="url" placeholder="https://14dec.godeaf.one/…" value="${escapeHTML(source)}" aria-label="Ссылка на фильм" required><button class="primary">Сохранить ссылку <span>↗</span></button></form><p class="link-caption">Фильм откроется в новой вкладке на GoDeaf. Чтобы пользоваться помощником YapSlay поверх фильма, откройте эту ссылку в Google Chrome с установленным расширением.</p>${source ? `<div class="source-box"><span>${escapeHTML(source)}</span><a class="source-link" href="${escapeHTML(source)}" target="_blank" rel="noopener noreferrer">Открыть на GoDeaf ↗</a></div>` : ''}</section></details>`;
 }
 function dictionary() { return study.savedPage(); }
@@ -317,6 +319,7 @@ function render() {
       const next = films[button.dataset.film] || null;
       if (next !== film) selectMovie(next);
       if (!next) $('#video-file').click();
+      else $('.watch-layout').scrollIntoView({block:'start'});
     });
     if (film) {
       const player = $('#player'), status = $('#film-status');
@@ -328,7 +331,29 @@ function render() {
         player.load();
         if (position) player.currentTime = position;
       };
+      const quality=$('#film-quality');
+      const updateQuality=()=>{
+        if(quality) quality.textContent=videoURL===film.url?'Медленно? Переключить на 360p':'Переключить на 480p';
+      };
+      updateQuality();
+      let triedAlternative=false;
+      function switchQuality(){
+        const position=player.currentTime;
+        const playing=!player.paused;
+        triedAlternative=true;
+        retry.hidden=true;
+        videoURL=videoURL===film.url?film.alt:film.url;
+        player.src=videoURL;
+        if(position)player.currentTime=position;
+        if(playing)player.play().catch(()=>{});
+        updateQuality();
+      }
+      if(quality)quality.onclick=switchQuality;
       player.onerror = () => {
+        if (quality && !triedAlternative) {
+          switchQuality();
+          return;
+        }
         retry.hidden = false;
         status.textContent = 'Видео недоступно. Проверьте соединение или откройте свою копию ниже. Субтитры и словарь работают отдельно.';
       };

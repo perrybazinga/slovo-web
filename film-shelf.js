@@ -15,7 +15,7 @@ const filmShelf=(()=>{
       <div class="episode-picker">
         <select aria-label="Сезон Друзей">${options(counts.length,'Сезон')}</select>
         <select aria-label="Серия Друзей"></select>
-        <a target="_blank" rel="noopener noreferrer">Смотреть ↗</a>
+        <a target="_blank" rel="noopener noreferrer">На WatchEnglish ↗</a>
       </div>
       <button class="secondary" data-note>＋ Фраза из серии</button>
     </article>
@@ -23,7 +23,7 @@ const filmShelf=(()=>{
       <small>HOME ALONE · A2 · 6+</small>
       <h2>Один дома</h2>
       <div class="episode-picker"><span>1990 · 1 ч 43 мин</span>
-        <a href="https://watchenglish.tv/movies/один-дома?play=1" target="_blank" rel="noopener noreferrer">Смотреть ↗</a>
+        <a href="https://watchenglish.tv/movies/один-дома?play=1" target="_blank" rel="noopener noreferrer">На WatchEnglish ↗</a>
       </div>
       <button class="secondary" data-note>＋ Фраза из фильма</button>
     </article>
@@ -80,7 +80,9 @@ const filmShelf=(()=>{
       openWord(word,'Friends · Central Perk',null,translation);
     });
   }
-  const html=()=>`${picks()}<details class="movie-library">
+  const html=()=>`<details class="external-catalog"><summary>WatchEnglish · Возможна подписка ↗</summary>
+    <p>Это внешний сервис. Даже если начало фильма доступно бесплатно, для продолжения может потребоваться оплата.</p>
+    ${picks()}<details class="movie-library">
     <summary>Каталог WatchEnglish · ${records.length.toLocaleString('ru-RU')} фильмов ↗</summary>
     <p>Фильмы открываются на WatchEnglish в новой вкладке. Там действуют условия сервиса. Для сохранения слов в YapSlay выберите фильм выше или загрузите своё видео.</p>
     <div class="movie-tools">
@@ -91,9 +93,14 @@ const filmShelf=(()=>{
     </div>
     <div class="movie-pages"><span role="status"></span><button class="secondary" data-prev>Назад</button><button class="secondary" data-next>Далее →</button></div>
     <div class="movie-results"></div>
-  </details>`;
+  </details></details>`;
   function init(){
     initPicks();
+    const external=$('.external-catalog');
+    external.ontoggle=()=>{
+      if(external.open)$('#player')?.pause();
+      else external.querySelector('.screen-picks details').open=false;
+    };
     const root=$('.movie-library'),find=root.querySelector('input'),[years,sort]=root.querySelectorAll('select');
     const later=root.querySelector('[data-saved]'),prev=root.querySelector('[data-prev]'),next=root.querySelector('[data-next]');
     offset=0;
