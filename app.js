@@ -202,6 +202,7 @@ function selectMovie(next) {
 }
 function watch() {
   return `${heading('КИНОЗАЛ YAPSLAY','Просмотр','Бесплатно в YapSlay · Английские и русские субтитры')}
+    ${filmShelf.studio()}
     <div class="cinema-menu">${films.map((f,i)=>`
       <button data-film="${i}" aria-pressed="${film===f}">
         <small>${f.genre} · EN + RU</small><strong>${f.title}</strong><span>${f.description}</span>
@@ -449,7 +450,17 @@ if(page==='words')render();
 else if(page==='vocab'&&$('.lex #st-rows'))study.refresh();
 flash('Сохранено · '+(folder||'Без папки'));
 });
-initialSection();
+function openFriendsLink(){
+  if(location.hash!=='#friends')return false;
+  history.replaceState(history.state,'',location.pathname+location.search);
+  go('watch');
+  const lab=$('.friends-lab');
+  lab.open=true;
+  lab.scrollIntoView({block:'start'});
+  return true;
+}
+window.addEventListener('hashchange',openFriendsLink);
+if(!openFriendsLink())initialSection();
 
 // Filter only the visible list so the search field keeps focus while typing.
 document.addEventListener('input', event => {
